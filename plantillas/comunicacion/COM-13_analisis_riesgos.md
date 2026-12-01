@@ -4,12 +4,16 @@ titulo: Análisis y control de riesgos
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-e, MDR-ANEXO-I, AEMPS-5.2]
+requisitos: [SGC-e, MDR-ANEXO-I, AEMPS-5.2, ISO14971-5, ISO14971-6-7, ISOTS24971-2, IEC62304-7]
 campos:
   - id: COM13.peligros
     pregunta: "Completa la tabla de peligros. Como mínimo: falso negativo, falso positivo, datos de entrada erróneos o ausentes, paciente equivocado, deriva, sesgo de automatización, uso fuera de finalidad, caída del sistema y ciberseguridad. ¿Hay un análisis de riesgos existente que pueda subir?"
     obligatorio: true
     evidencias: [análisis de riesgos existente, FMEA]
+  - id: COM13.riesgos_ml
+    pregunta: "Si el producto usa ML: ¿se han analizado los riesgos específicos de ISO/TS 24971-2 (calidad y representatividad de datos, errores de etiquetado, sobreajuste, cambio de distribución, sesgo, falta de interpretabilidad, interacción humano-IA, reentrenamiento)? Si no usa ML, marca NO APLICA."
+    obligatorio: true
+    evidencias: [COM-30, COM-31, COM-32]
   - id: COM13.verificacion_controles
     pregunta: "¿Cómo se ha verificado que cada medida de control funciona (prueba, validación, evaluación de usabilidad)?"
     obligatorio: true
@@ -36,8 +40,25 @@ campos:
 | R08 | Indisponibilidad o fallo de integración no detectado | | | | | | | | |
 | R09 | Acceso no autorizado o manipulación (ciberseguridad) | | | | | | | | |
 | R10 | Rendimiento inferior en un subgrupo de pacientes | | | | | | | | |
+| R11 | Fallo o cambio de versión de un SOUP o modelo de terceros (IEC 62304 §7.1.2) | | | | | | | | |
+| R12 | Introducción de defectos al modificar el software (IEC 62304 §7.4) | | | | | | | | |
 
-## 2. Verificación de las medidas de control
+## 2. Riesgos específicos de aprendizaje automático (ISO/TS 24971-2)
+
+[[PENDIENTE COM13.riesgos_ml]]
+
+| ID | Origen ML | Ejemplo de secuencia | Medida de control típica |
+|---|---|---|---|
+| ML01 | Datos no representativos o con sesgo de selección | Rendimiento peor en una subpoblación infrarrepresentada | Análisis de representatividad (COM-30), rendimiento por subgrupos (COM-31), limitaciones en las IFU |
+| ML02 | Errores o inconsistencia en el etiquetado | El modelo aprende una definición de resultado incorrecta | Protocolo de etiquetado, concordancia entre etiquetadores |
+| ML03 | Fuga de información o sobreajuste | Rendimiento sobreestimado en el desarrollo | Partición por paciente o temporal, validación externa |
+| ML04 | Cambio de distribución (deriva de datos o de concepto) | Degradación silenciosa en uso | Seguimiento de entradas y rendimiento (COM-60) |
+| ML05 | Entradas fuera de dominio | Salida sin sentido aparente | Detección de entradas fuera de rango, aviso al usuario |
+| ML06 | Interpretabilidad insuficiente | El usuario no puede detectar salidas erróneas | Explicaciones, incertidumbre, formación |
+| ML07 | Confianza excesiva o insuficiente del usuario | Sesgo de automatización o alertas ignoradas | Diseño de la interfaz, evaluación humano-IA (COM-50) |
+| ML08 | Reentrenamiento no controlado | Cambio de comportamiento no validado | Modelo bloqueado; reentrenamiento como cambio (PR-02) |
+
+## 3. Verificación de las medidas de control
 
 [[PENDIENTE COM13.verificacion_controles]]
 

@@ -4,7 +4,7 @@ titulo: Seguimiento, medición, análisis de datos y mejora
 capa: institucional
 prioridad: 3
 se_presenta_aemps: false
-requisitos: [SGC-m]
+requisitos: [SGC-m, ISO13485-8.2, ISO13485-8.4-8.5]
 campos:
   - id: PR12.indicadores
     pregunta: "¿Qué indicadores del SGC se miden (más allá de los de cada producto)?"

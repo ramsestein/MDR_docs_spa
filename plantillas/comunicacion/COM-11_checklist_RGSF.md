@@ -68,7 +68,7 @@ campos:
 
 ## Normas y especificaciones aplicadas
 
-Las de la ficha institucional ({{calidad.normas_referencia}}), más las específicas del producto que se indiquen en COM-20 y COM-51.
+Las declaradas por el hospital en INS-05 ({{calidad.normas_referencia}}), más las específicas del producto que se indiquen en COM-20 y COM-51. En cada fila, indica si la norma usada está armonizada (presunción de conformidad) o se aplica como estado de la técnica (ver normativa/normas.yaml).
 
 ## Conclusión
 

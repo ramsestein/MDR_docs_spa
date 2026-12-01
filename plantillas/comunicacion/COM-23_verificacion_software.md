@@ -4,7 +4,7 @@ titulo: Plan e informe de verificación del software
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-g, MDR-ANEXO-I, AEMPS-5.2]
+requisitos: [SGC-g, MDR-ANEXO-I, AEMPS-5.2, IEC62304-5.4-5.5, IEC62304-5.6-5.7, MDCG2020-1-TEC]
 campos:
   - id: COM23.estrategia
     pregunta: "¿Qué pruebas se han hecho (unitarias, integración, sistema, regresión, pruebas con datos reales en entorno de validación)?"

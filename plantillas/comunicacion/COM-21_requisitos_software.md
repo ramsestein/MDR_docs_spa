@@ -4,8 +4,12 @@ titulo: Especificación de requisitos del software
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-g, MDR-ANEXO-I]
+requisitos: [SGC-g, MDR-ANEXO-I, IEC62304-5.2, IEC82304-1-4, ISO13485-7.2]
 campos:
+  - id: COM21.requisitos_uso
+    pregunta: "Requisitos de uso del producto (IEC 82304-1 §4): ¿qué necesitan los usuarios para usarlo de forma segura y eficaz en su entorno (tareas, contexto, integración, disponibilidad)? Son la base de la validación."
+    obligatorio: true
+    evidencias: [especificación de usuario, entrevistas con clínicos]
   - id: COM21.funcionales
     pregunta: "¿Qué requisitos funcionales tiene (entradas, cálculo, salidas, presentación, alertas)?"
     obligatorio: true
@@ -29,6 +33,10 @@ campos:
 **Producto:** {{producto.nombre}} v{{producto.version}}
 
 Cada requisito lleva un identificador (REQ-xxx) que se traza a las pruebas (COM-23) y, si procede, a un riesgo (COM-13).
+
+## 0. Requisitos de uso del producto (validación)
+
+[[PENDIENTE COM21.requisitos_uso]]
 
 ## 1. Requisitos funcionales
 

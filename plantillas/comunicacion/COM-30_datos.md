@@ -5,7 +5,7 @@ capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
 solo_ia: true
-requisitos: [SGC-g, AEMPS-5.3, RGPD-25-32]
+requisitos: [SGC-g, AEMPS-5.3, RGPD-25-32, GMLP-3, GMLP-4, GMLP-5]
 campos:
   - id: COM30.origen
     pregunta: "¿De dónde salen los datos (sistemas, periodo, centros) y con qué base jurídica y aprobación (CEIm, protección de datos)?"

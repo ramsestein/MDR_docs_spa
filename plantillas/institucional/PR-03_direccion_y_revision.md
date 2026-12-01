@@ -4,7 +4,7 @@ titulo: Responsabilidad de la dirección, objetivos y revisión del sistema
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-c, SGC-m]
+requisitos: [SGC-c, SGC-m, ISO13485-5]
 campos:
   - id: PR03.objetivos
     pregunta: "¿Qué objetivos de calidad medibles se fijan para el software sanitario in-house (p. ej. % de productos con revisión anual a tiempo, tiempo de cierre de CAPA)?"

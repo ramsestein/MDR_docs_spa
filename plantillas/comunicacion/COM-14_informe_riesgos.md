@@ -4,7 +4,7 @@ titulo: Informe de gestión de riesgos y beneficio-riesgo
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-e, MDR-ANEXO-I]
+requisitos: [SGC-e, MDR-ANEXO-I, ISO14971-8-9]
 campos:
   - id: COM14.riesgo_residual
     pregunta: "¿Cuál es el riesgo residual global y es aceptable según los criterios de PR-05?"

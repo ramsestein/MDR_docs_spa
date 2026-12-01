@@ -4,7 +4,7 @@ titulo: Informe de validación clínica
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-f, AEMPS-5.3, MDR-ANEXO-I]
+requisitos: [SGC-f, AEMPS-5.3, MDR-ANEXO-I, MDCG2020-1-CLI, GMLP-7, GMLP-8, IEC82304-1-6]
 campos:
   - id: COM41.poblacion
     pregunta: "¿Qué población se incluyó finalmente (n, características) y se parece a la prevista?"

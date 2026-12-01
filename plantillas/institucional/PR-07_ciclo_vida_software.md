@@ -4,7 +4,7 @@ titulo: Ciclo de vida del software sanitario
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-b, SGC-g, MDR-5.5-g, AEMPS-5.2]
+requisitos: [SGC-b, SGC-g, MDR-5.5-g, AEMPS-5.2, ISO13485-7.1, ISO13485-7.3, ISO13485-7.5, IEC62304-4, IEC62304-6, IEC62304-8, IEC62304-9]
 campos:
   - id: PR07.modelo_desarrollo
     pregunta: "¿Qué metodología de desarrollo se usa (ágil, iterativa)? ¿Cómo se integran en ella los entregables de IEC 62304?"
@@ -45,9 +45,22 @@ Para cada producto se determina la **clase de seguridad del software** (A, B o C
 | Arquitectura y SOUP | COM-22 |
 | Verificación | COM-23 |
 | Liberación y versión | COM-24 |
-| Datos y modelo (si es IA) | COM-30, COM-31 |
+| Mantenimiento y resolución de problemas | COM-25 |
+| Datos, modelo y buenas prácticas de ML (si es IA) | COM-30, COM-31, COM-32 |
 | Usabilidad | COM-50 |
 | Ciberseguridad | COM-51 |
+| Integración en la infraestructura TI | COM-53 |
+
+Rigor según la clase de seguridad (IEC 62304):
+
+| Actividad | A | B | C |
+|---|---|---|---|
+| Plan de desarrollo, requisitos, verificación de sistema, liberación, mantenimiento, configuración, resolución de problemas | Sí | Sí | Sí |
+| Arquitectura e identificación de SOUP con sus requisitos | — | Sí | Sí |
+| Diseño detallado | — | — | Sí (por unidad) |
+| Verificación de unidades e integración | — | Sí | Sí, con criterios adicionales |
+
+Para modelos de aprendizaje automático, los procesos de ingeniería de datos y de construcción del modelo se integran en este ciclo siguiendo ISO/IEC 5338, IEC PAS 63621 (gestión de datos) y PR-13. La segunda edición de IEC 62304 (software de salud, niveles de rigor I y II, ciclo de IA) sigue en borrador: no se aplica hasta que se publique.
 
 ## 2. Herramientas
 
@@ -61,9 +74,11 @@ Para cada producto se determina la **clase de seguridad del software** (A, B o C
 
 [[PENDIENTE PR07.liberacion]]
 
-## 5. Mantenimiento y resolución de problemas
+## 5. Mantenimiento, gestión de la configuración y resolución de problemas (IEC 62304 §6, §8, §9)
 
 [[PENDIENTE PR07.mantenimiento]]
+
+Cada producto concreta su plan de mantenimiento en COM-25.
 
 ## Fuentes
 

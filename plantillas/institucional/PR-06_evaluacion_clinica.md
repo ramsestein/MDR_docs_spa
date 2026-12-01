@@ -4,7 +4,7 @@ titulo: Validación clínica y seguimiento de la experiencia clínica
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-f, MDR-5.5-h, AEMPS-5.4]
+requisitos: [SGC-f, MDR-5.5-h, AEMPS-5.4, MDCG2020-1-VCA, MDCG2020-1-TEC, MDCG2020-1-CLI]
 campos:
   - id: PR06.niveles_evidencia
     pregunta: "¿Qué evidencia mínima se exige antes de poner un producto en servicio (validación técnica, retrospectiva, prospectiva en modo silencioso, estudio de impacto)? ¿Depende de la clase?"

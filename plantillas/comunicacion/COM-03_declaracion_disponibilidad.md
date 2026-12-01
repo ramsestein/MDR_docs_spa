@@ -38,7 +38,7 @@ ______________________
 
 | Apartado de la instrucción | Dónde está en este expediente |
 |---|---|
-| 5.1 Instalación (para software: infraestructura y entornos) | PR-04 apdo. 3; COM-22; COM-51 |
-| 5.2 Proceso de fabricación (SGC, riesgos, diseño y validación del software, trazabilidad, proveedores, archivo) | INS-01, PR-01 a PR-13; COM-12 a COM-14; COM-20 a COM-24 |
-| 5.3 Diseño y rendimiento (descripción, finalidad, RGSF y normas, datos preclínicos y clínicos, ciberseguridad, etiquetado e IFU) | COM-01, COM-10, COM-11, COM-30, COM-31, COM-40, COM-41, COM-51, COM-52 |
-| 5.4 Seguimiento de la experiencia clínica | PR-06, PR-08, PR-10; COM-60; REG-01, REG-03, REG-07 |
+| 5.1 Instalación (para software: infraestructura y entornos) | PR-04 apdo. 3; PR-14; COM-22; COM-51; COM-53 |
+| 5.2 Proceso de fabricación (SGC, riesgos, diseño y validación del software, trazabilidad, proveedores, archivo) | INS-01, INS-05, PR-01 a PR-14; COM-12 a COM-14; COM-20 a COM-25 |
+| 5.3 Diseño y rendimiento (descripción, finalidad, RGSF y normas, datos preclínicos y clínicos, ciberseguridad, etiquetado e IFU) | COM-01, COM-10, COM-11, COM-30 a COM-32, COM-40 a COM-42, COM-50, COM-51, COM-52 |
+| 5.4 Seguimiento de la experiencia clínica | PR-06, PR-08, PR-10; COM-25; COM-60; REG-01, REG-03, REG-07 |

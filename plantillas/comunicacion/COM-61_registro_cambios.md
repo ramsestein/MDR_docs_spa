@@ -4,7 +4,7 @@ titulo: Registro de versiones y cambios del producto
 capa: comunicacion
 prioridad: 3
 se_presenta_aemps: false
-requisitos: [RD-9.10, AEMPS-12-CE, SGC-a]
+requisitos: [RD-9.10, AEMPS-12-CE, SGC-a, IEC62304-8]
 campos:
   - id: COM61.historial
     pregunta: "¿Hay versiones anteriores en uso o cambios desde la última comunicación? (Si es la primera versión, indícalo.)"

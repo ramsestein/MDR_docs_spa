@@ -4,7 +4,7 @@ titulo: Manual del sistema de gestión de la calidad para software sanitario in-
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [MDR-5.5-b, MDR-5.5-g, SGC-a, SGC-c, RD-9.1, AEMPS-5.2]
+requisitos: [MDR-5.5-b, MDR-5.5-g, SGC-a, SGC-c, RD-9.1, AEMPS-5.2, ISO13485-4.1, ISO13485-4.2, ISO13485-5]
 campos:
   - id: INS01.alcance
     pregunta: "¿Qué abarca el SGC in-house: qué servicios o unidades diseñan, desarrollan y usan software sanitario propio?"
@@ -84,6 +84,8 @@ Limitaciones del alcance, derivadas de la normativa:
 | l | CAPA | PR-11 |
 | m | Seguimiento, medición, análisis y mejora | PR-12 |
 | — | Control de documentos y registros, archivo | PR-01 |
+| — | Seguridad de la información y red TI (ENS, ISO 27001, IEC 80001-1) | PR-14 |
+| — | Normas y guías aplicadas, certificaciones | INS-05 |
 
 ## 6. Integración con otros sistemas de gestión
 

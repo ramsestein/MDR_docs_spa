@@ -43,13 +43,17 @@ Después abre una sesión con el modelo en la raíz del repositorio y dile, por 
 ```
 AGENTS.md                     # instrucciones para el modelo (alcance, convenciones, flujo)
 normativa/
-  requisitos.yaml             # registro de requisitos (MDR, RD 192/2023, instrucción AEMPS, AI Act, RGPD)
+  requisitos.yaml             # 107 requisitos: legales (MDR, RD 192/2023, AEMPS, AI Act, RGPD) y cláusulas de
+                              # normas y guías (ISO 13485, ISO 14971, ISO/TS 24971-2, IEC 62304, 82304-1,
+                              # 62366-1, 81001-5-1, 80001-1, ENS, MDCG 2020-1, GMLP, TRIPOD+AI, DECIDE-AI)
+  normas.yaml                 # catálogo de normas: versión, armonización MDR, certificable, plantillas
+  certificaciones.md          # qué es obligatorio, qué está armonizado, qué certificar
   MATRIZ_TRAZABILIDAD.md      # generada: requisito → documento
   fuentes.md                  # normativa, guías y normas técnicas (APA)
 plantillas/
-  institucional/              # INS-00 a INS-04, PR-01 a PR-13
+  institucional/              # INS-00 a INS-05, PR-01 a PR-14
   registros/                  # REG-01 a REG-07 (formularios de funcionamiento)
-  comunicacion/               # COM-00 a COM-71
+  comunicacion/               # COM-00 a COM-71 (incluye mantenimiento, GMLP, TRIPOD+AI, integración TI)
 expedientes/                  # trabajo real (ignorado por git por defecto)
 herramientas/mdr.py
 ```

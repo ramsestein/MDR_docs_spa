@@ -4,7 +4,7 @@ titulo: Plan de gestión de riesgos
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-e, AEMPS-5.2]
+requisitos: [SGC-e, AEMPS-5.2, ISO14971-4, IEC62304-7]
 campos:
   - id: COM12.alcance
     pregunta: "¿Qué abarca el análisis (versión, componentes, integración, fases del ciclo de vida)?"

@@ -4,7 +4,7 @@ titulo: Seguimiento tras la puesta en servicio y revisión anual
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-i, MDR-5.5-h, AEMPS-5.4, MDR-5.5-c]
+requisitos: [SGC-i, MDR-5.5-h, AEMPS-5.4, MDR-5.5-c, ISO14971-10, ISO13485-8.2]
 campos:
   - id: PR08.fuentes_datos
     pregunta: "¿De qué fuentes se obtienen datos de seguimiento (métricas automáticas de rendimiento, registros de uso, feedback, incidentes, auditorías de casos)?"

@@ -4,7 +4,7 @@ titulo: Plan de validación clínica
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-f, AEMPS-5.3]
+requisitos: [SGC-f, AEMPS-5.3, MDCG2020-1-VCA, MDCG2020-1-CLI, GMLP-8, IEC82304-1-6, ISO13485-7.3]
 campos:
   - id: COM40.asociacion
     pregunta: "¿Qué evidencia hay de que la salida tiene relación clínica válida con la condición (literatura, guías, fisiopatología)?"

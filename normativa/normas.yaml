@@ -1,0 +1,164 @@
+# Catálogo de normas técnicas, guías y referencias de buenas prácticas
+# para software sanitario e IA fabricados in-house.
+#
+# armonizada_mdr: si la norma está citada en el DOUE como armonizada para el MDR
+#   (presunción de conformidad). Ninguna norma es obligatoria para un producto in-house;
+#   las no armonizadas se aplican como "estado del arte" (RGSF 17.2 exige el estado del arte).
+# certificable: si existe certificación de tercera parte del sistema de gestión.
+# Comprobar siempre la versión vigente y el estado de armonización antes de citarla.
+
+- id: ISO13485
+  titulo: "UNE-EN ISO 13485:2018 (EN ISO 13485:2016 + A11:2021) Productos sanitarios. Sistemas de gestión de la calidad"
+  armonizada_mdr: true
+  certificable: true
+  rol: "Referencia del SGC in-house (modelo del art. 10.9 MDR). Certificación voluntaria."
+  plantillas: [INS-01, PR-01, PR-02, PR-03, PR-04, PR-07, PR-08, PR-09, PR-10, PR-11, PR-12]
+
+- id: ISO14971
+  titulo: "UNE-EN ISO 14971:2020 (EN ISO 14971:2019 + A11:2021) Aplicación de la gestión de riesgos a los productos sanitarios"
+  armonizada_mdr: true
+  certificable: false
+  rol: "Proceso de gestión de riesgos (anexo I sección 3 MDR). Guía de aplicación: ISO/TR 24971:2020."
+  plantillas: [PR-05, COM-12, COM-13, COM-14]
+
+- id: ISOTS24971-2
+  titulo: "ISO/TS 24971-2:2026 Guía de aplicación de la ISO 14971. Parte 2: Aprendizaje automático en IA"
+  armonizada_mdr: false
+  certificable: false
+  rol: "Riesgos específicos de ML por cláusula de la ISO 14971. No aplica a LLM ni IA generativa. Sucede en la práctica a AAMI TIR34971 / BS AAMI 34971:2023."
+  plantillas: [PR-05, PR-13, COM-13]
+
+- id: IEC62304
+  titulo: "UNE-EN 62304:2007/A1:2016 (IEC 62304:2006 + AMD1:2015) Software de dispositivos médicos. Procesos del ciclo de vida del software"
+  armonizada_mdr: false
+  certificable: false
+  rol: "Ciclo de vida del software (RGSF 17.2), aplicado como estado del arte. La 2.ª edición (software de salud, niveles de rigor I/II, IA) sigue en borrador; no usarla hasta su publicación."
+  plantillas: [PR-07, COM-20, COM-21, COM-22, COM-23, COM-24, COM-25]
+
+- id: IEC82304-1
+  titulo: "UNE-EN 82304-1:2017 Software de salud. Parte 1: Requisitos generales para la seguridad del producto"
+  armonizada_mdr: false
+  certificable: false
+  rol: "Requisitos de producto para software que corre en plataformas genéricas: requisitos de uso, validación, identificación, documentos de acompañamiento y actividades post-comercialización (incluida la retirada)."
+  plantillas: [COM-21, COM-41, COM-52, COM-25, COM-60]
+
+- id: IEC62366-1
+  titulo: "UNE-EN 62366-1:2015/A1:2020 Aplicación de la ingeniería de usabilidad a los productos sanitarios"
+  armonizada_mdr: false
+  certificable: false
+  rol: "Proceso de ingeniería de usabilidad (RGSF 5 y 14.6 reducción de errores de uso)."
+  plantillas: [COM-50]
+
+- id: IEC81001-5-1
+  titulo: "UNE-EN IEC 81001-5-1:2022 Seguridad, eficacia y protección del software de salud. Parte 5-1: Protección. Actividades del ciclo de vida del producto"
+  armonizada_mdr: false
+  certificable: false
+  rol: "Ciberseguridad en el ciclo de vida del software (RGSF 17.2, 17.4, 18.8), aplicada como estado del arte."
+  plantillas: [COM-51, COM-25]
+
+- id: IEC80001-1
+  titulo: "UNE-EN IEC 80001-1:2021 Gestión de riesgos de redes TI que incorporan productos sanitarios. Parte 1"
+  armonizada_mdr: false
+  certificable: false
+  rol: "Responsabilidades de la organización sanitaria al conectar software sanitario a su infraestructura TI. Muy relevante en in-house: el hospital es a la vez fabricante y operador de la red."
+  plantillas: [PR-14, COM-53]
+
+- id: ISO27001
+  titulo: "UNE-EN ISO/IEC 27001:2023 Seguridad de la información, ciberseguridad y protección de la privacidad. Sistemas de gestión"
+  armonizada_mdr: false
+  certificable: true
+  rol: "SGSI del hospital; los controles se reutilizan en COM-51."
+  plantillas: [PR-14]
+
+- id: ENS
+  titulo: "Real Decreto 311/2022, Esquema Nacional de Seguridad"
+  armonizada_mdr: false
+  certificable: true
+  rol: "Obligatorio para los sistemas de información del sector público y de las entidades privadas que les prestan servicios. Los sistemas de categoría MEDIA o ALTA requieren certificación de conformidad; los de categoría BÁSICA admiten autoevaluación."
+  plantillas: [PR-14, COM-51]
+
+- id: ISO42001
+  titulo: "ISO/IEC 42001:2023 Sistemas de gestión de la inteligencia artificial"
+  armonizada_mdr: false
+  certificable: true
+  rol: "Gobierno organizativo de la IA. Complementa, no sustituye, al SGC de producto sanitario."
+  plantillas: [PR-13]
+
+- id: ISO23894
+  titulo: "ISO/IEC 23894:2023 Inteligencia artificial. Orientación sobre gestión de riesgos"
+  armonizada_mdr: false
+  certificable: false
+  rol: "Gestión de riesgos de IA a nivel organizativo; útil junto a ISO 42001."
+  plantillas: [PR-13]
+
+- id: ISO5338
+  titulo: "ISO/IEC 5338:2023 Inteligencia artificial. Procesos del ciclo de vida del sistema de IA"
+  armonizada_mdr: false
+  certificable: false
+  rol: "Procesos específicos de IA (ingeniería de datos, adquisición de conocimiento) que se integran con IEC 62304."
+  plantillas: [PR-07, PR-13]
+
+- id: IECPAS63621
+  titulo: "IEC PAS 63621:2026 Productos sanitarios con IA. Gestión de datos"
+  armonizada_mdr: false
+  certificable: false
+  rol: "Ciclo de vida de los datos de entrenamiento, prueba y validación: idoneidad, calidad, anotación, trazabilidad, versionado, representatividad y sesgo."
+  plantillas: [PR-13, COM-30]
+
+- id: EN18286
+  titulo: "EN 18286:2026 Inteligencia artificial. Sistema de gestión de la calidad para fines regulatorios del AI Act"
+  armonizada_mdr: false
+  certificable: false
+  rol: "Norma armonizada del AI Act (art. 17) para proveedores de IA de alto riesgo. No exigible a un producto in-house que no es de alto riesgo; referencia útil."
+  plantillas: [PR-13]
+
+- id: UNE179003
+  titulo: "UNE 179003:2013 Servicios sanitarios. Gestión de riesgos para la seguridad del paciente"
+  armonizada_mdr: false
+  certificable: true
+  rol: "Gestión de riesgos asistenciales del hospital; enlaza los incidentes del software con el sistema de seguridad del paciente."
+  plantillas: [PR-10]
+
+# --- Guías regulatorias ---
+- id: MDCG2020-1
+  titulo: "MDCG 2020-1 Evaluación clínica (MDR) / del funcionamiento (IVDR) del software producto sanitario"
+  tipo: guia
+  rol: "Tres pilares de la evidencia: asociación clínica válida, rendimiento técnico y rendimiento clínico."
+  plantillas: [PR-06, COM-40, COM-41]
+
+- id: MDCG2019-16
+  titulo: "MDCG 2019-16 rev.1 Ciberseguridad de los productos sanitarios"
+  tipo: guia
+  rol: "Requisitos de ciberseguridad del anexo I e información de seguridad para los operadores TI."
+  plantillas: [COM-51]
+
+- id: IMDRF-N88
+  titulo: "IMDRF/AIML WG/N88 FINAL:2025 Buenas prácticas de aprendizaje automático (GMLP): 10 principios"
+  tipo: guia
+  rol: "Lista de comprobación de buenas prácticas de ML."
+  plantillas: [COM-32]
+
+- id: TEAMNB-AI
+  titulo: "Team-NB / IG-NB. Cuestionario sobre IA en productos sanitarios, v1 (2024)"
+  tipo: guia
+  rol: "Lo que preguntan los organismos notificados sobre IA; útil como autoevaluación aunque in-house no haya organismo notificado."
+  plantillas: [COM-32]
+
+# --- Guías de comunicación de resultados (reporting) ---
+- id: TRIPOD+AI
+  titulo: "TRIPOD+AI (Collins et al., BMJ 2024): 27 ítems para modelos de predicción con regresión o ML"
+  tipo: reporting
+  rol: "Informe de desarrollo y validación de modelos predictivos (sustituye a TRIPOD 2015)."
+  plantillas: [COM-42]
+
+- id: DECIDE-AI
+  titulo: "DECIDE-AI (Vasey et al., BMJ / Nat Med 2022): evaluación clínica temprana en vivo de sistemas de apoyo a la decisión con IA"
+  tipo: reporting
+  rol: "Estudios piloto o en modo silencioso / primeros usos clínicos, factores humanos."
+  plantillas: [COM-42]
+
+- id: SPIRIT-CONSORT-AI
+  titulo: "SPIRIT-AI y CONSORT-AI (2020): protocolos e informes de ensayos clínicos con intervenciones de IA"
+  tipo: reporting
+  rol: "Solo si se hace un ensayo de impacto."
+  plantillas: [COM-42]

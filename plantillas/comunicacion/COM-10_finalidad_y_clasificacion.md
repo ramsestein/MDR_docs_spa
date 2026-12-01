@@ -4,7 +4,7 @@ titulo: Finalidad prevista, calificación y clasificación
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [RD-9.3, AEMPS-5.3, MDR-5.5-f, MDR-5.5-a, RD-9.6-7]
+requisitos: [RD-9.3, AEMPS-5.3, MDR-5.5-f, MDR-5.5-a, RD-9.6-7, ISO14971-5]
 campos:
   - id: COM10.calificacion
     pregunta: "¿Por qué es producto sanitario? (Finalidad médica sobre pacientes individuales y acción sobre los datos más allá de almacenar, comunicar o buscar; MDCG 2019-11.) Si ya existe un informe previo de calificación, súbelo."

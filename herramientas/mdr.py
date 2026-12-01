@@ -230,7 +230,7 @@ def estado_expediente(directorio: Path) -> str:
         L += [f"## Pendientes · prioridad {prio}", ""]
         for d, (cid, preg, oblig) in items:
             nota = "" if oblig else " _(opcional)_"
-            if usa_ia is False and d.id in ("COM-30", "COM-31"):
+            if usa_ia is False and d.id in ("COM-30", "COM-31", "COM-32"):
                 nota += " _(el producto no usa IA: marcar NO APLICA)_"
             L.append(f"- **{cid}** ({d.id}){nota}: {preg}")
         L.append("")
@@ -337,12 +337,28 @@ def cmd_trazabilidad(_args) -> None:
                 problemas.append(f"{fm['id']}: campo {c} sin marcador PENDIENTE en el cuerpo")
             for c in marc - decl:
                 problemas.append(f"{fm['id']}: marcador {c} sin campo en la cabecera")
+    # catálogo de normas: las plantillas citadas deben existir
+    normas_ruta = RAIZ / "normativa" / "normas.yaml"
+    ids_plantillas = {leer_md(p)[0].get("id") for p in PLANTILLAS.rglob("*.md")}
+    if normas_ruta.exists():
+        for n in yaml.safe_load(normas_ruta.read_text(encoding="utf-8")) or []:
+            for pl in n.get("plantillas", []) or []:
+                if pl not in ids_plantillas:
+                    problemas.append(f"normas.yaml {n['id']}: plantilla inexistente {pl}")
+
+    titulos = {"legal": "Requisitos legales (vinculantes)", "norma": "Normas técnicas (estado de la técnica)",
+               "guia": "Guías regulatorias y de buenas prácticas", "reporting": "Guías de comunicación de resultados"}
     L = ["# Matriz de trazabilidad requisito → documento", "",
-         "Generada con `python3 herramientas/mdr.py trazabilidad`. No editar a mano.", "",
-         "| Requisito | Fuente | Resumen | Capa | Documentos |", "|---|---|---|---|---|"]
-    for i, r in ids.items():
-        docs = ", ".join(sorted(set(cobertura[i]))) or "**SIN CUBRIR**"
-        L.append(f"| {i} | {r['fuente']} | {r['resumen']} | {r['capa']} | {docs} |")
+         "Generada con `python3 herramientas/mdr.py trazabilidad`. No editar a mano.", ""]
+    for tipo, titulo in titulos.items():
+        filas = [(i, r) for i, r in ids.items() if r.get("tipo", "legal") == tipo]
+        if not filas:
+            continue
+        L += [f"## {titulo}", "", "| Requisito | Fuente | Resumen | Capa | Documentos |", "|---|---|---|---|---|"]
+        for i, r in filas:
+            docs = ", ".join(sorted(set(cobertura[i]))) or "**SIN CUBRIR**"
+            L.append(f"| {i} | {r['fuente']} | {r['resumen']} | {r['capa']} | {docs} |")
+        L.append("")
     (RAIZ / "normativa" / "MATRIZ_TRAZABILIDAD.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     sin = [i for i, v in cobertura.items() if not v]
     print(f"Requisitos: {len(ids)} · sin cubrir: {len(sin)} · ids desconocidos: {len(desconocidos)} · "

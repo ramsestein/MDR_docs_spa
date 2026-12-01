@@ -4,7 +4,7 @@ titulo: Plan de seguimiento del producto en uso
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-i, MDR-5.5-h, AEMPS-5.4, MDR-5.5-c]
+requisitos: [SGC-i, MDR-5.5-h, AEMPS-5.4, MDR-5.5-c, GMLP-10, IEC82304-1-8, ISO14971-10]
 campos:
   - id: COM60.indicadores
     pregunta: "¿Qué indicadores se monitorizan en uso real (rendimiento, calibración, subgrupos, distribución de entradas, uso, disponibilidad) y con qué periodicidad?"

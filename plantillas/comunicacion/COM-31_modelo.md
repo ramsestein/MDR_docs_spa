@@ -5,7 +5,7 @@ capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
 solo_ia: true
-requisitos: [SGC-g, AEMPS-5.3, AIA-6.1]
+requisitos: [SGC-g, AEMPS-5.3, AIA-6.1, GMLP-6, MDCG2020-1-TEC]
 campos:
   - id: COM31.arquitectura
     pregunta: "¿Qué tipo de modelo es, qué variables de entrada usa y cómo se preprocesan?"

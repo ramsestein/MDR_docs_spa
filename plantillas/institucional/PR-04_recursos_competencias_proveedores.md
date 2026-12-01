@@ -4,7 +4,7 @@ titulo: Recursos, competencias y control de proveedores
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-d, RD-9.4, AEMPS-5.1, AEMPS-5.2, AIA-4]
+requisitos: [SGC-d, RD-9.4, AEMPS-5.1, AEMPS-5.2, AIA-4, ISO13485-6, ISO13485-7.4, ISO13485-4.1]
 campos:
   - id: PR04.perfiles
     pregunta: "¿Qué perfiles intervienen (desarrollo, ciencia de datos, clínicos, calidad, seguridad) y qué competencia mínima se exige a cada uno?"
@@ -22,6 +22,10 @@ campos:
     pregunta: "¿Qué proveedores intervienen (nube, librerías, modelos preentrenados, servicios de etiquetado)? ¿Cómo se seleccionan y evalúan?"
     obligatorio: true
     evidencias: [contratos, listado de proveedores]
+  - id: PR04.validacion_herramientas
+    pregunta: "¿Qué herramientas de software se usan para desarrollar, probar, entrenar, desplegar o gestionar la calidad (CI/CD, frameworks de ML, registro de experimentos, gestor documental)? ¿Cómo se validan para su uso previsto, con un esfuerzo proporcional al riesgo (ISO 13485 §4.1.6 y §7.5.6)?"
+    obligatorio: true
+    evidencias: [inventario de herramientas, informes de validación]
   - id: PR04.frontera_subcontratacion
     pregunta: "¿Algún tercero diseña, desarrolla, entrena o valida el producto? (Si es así, puede ser subcontratación prohibida.)"
     obligatorio: true
@@ -52,7 +56,13 @@ Datos de la ficha: entornos: {{infraestructura.entornos}} · producción: {{infr
 
 Cada proveedor crítico se evalúa antes de usarlo y se reevalúa periódicamente (REG-06). Los componentes de software de terceros se gestionan además como SOUP en COM-22.
 
-## 5. Frontera con la subcontratación (RD 192/2023 art. 9.4)
+## 5. Validación de herramientas de software (ISO 13485 §4.1.6 y §7.5.6)
+
+[[PENDIENTE PR04.validacion_herramientas]]
+
+Inventario mínimo: herramienta, versión, uso, impacto en la calidad o la seguridad del producto, método de validación (p. ej. pruebas de aceptación, uso extendido con evidencia, verificación de salidas), fecha y responsable. Referencia útil: ISO/TR 80002-2.
+
+## 6. Frontera con la subcontratación (RD 192/2023 art. 9.4)
 
 [[PENDIENTE PR04.frontera_subcontratacion]]
 

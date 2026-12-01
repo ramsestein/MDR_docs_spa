@@ -4,7 +4,7 @@ titulo: Control de documentos, registros y archivo
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [AEMPS-5.2, MDR-5.5-g, MDR-5.5-d]
+requisitos: [AEMPS-5.2, MDR-5.5-g, MDR-5.5-d, ISO13485-4.2]
 campos:
   - id: PR01.repositorio
     pregunta: "¿Dónde se guardan los documentos y registros del SGC y de cada producto (gestor documental, repositorio Git, intranet)? ¿Quién tiene acceso?"

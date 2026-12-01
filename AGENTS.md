@@ -27,7 +27,8 @@ No reclasifiques ni "arregles" la clase por tu cuenta. Señala el problema y dej
 ```
 plantillas/institucional/   # se rellena UNA vez por hospital
 plantillas/comunicacion/    # se rellena UNA vez por producto y servicio (cada comunicación a la AEMPS)
-normativa/                  # requisitos.yaml (registro de requisitos) y fuentes.md
+normativa/                  # requisitos.yaml (legales + cláusulas de normas y guías), normas.yaml (catálogo y armonización),
+                            # certificaciones.md, fuentes.md (APA), MATRIZ_TRAZABILIDAD.md (generada)
 expedientes/                # instancias de trabajo (copias rellenadas de las plantillas)
   institucional/
   comunicaciones/<slug>/
@@ -109,6 +110,8 @@ Tras cada ronda, ejecuta `mdr.py estado` y resume a la persona:
 - **No inventes.** Ni métricas, ni fechas, ni nombres, ni normas aplicadas, ni resultados. Si falta, queda pendiente.
 - **No rebajes el rigor para cerrar campos.** Una justificación débil (p. ej. de "no hay alternativa en el mercado") se señala como débil.
 - **Coherencia.** La finalidad prevista, la clase, la población, los usuarios y la versión deben ser idénticos en todos los documentos (vienen de la ficha).
-- **IA.** Si el producto incluye modelos de aprendizaje automático, COM-30, COM-31 y COM-71 son obligatorios. Si es software determinista, márcalos NO APLICA con motivo.
+- **IA.** Si el producto incluye modelos de aprendizaje automático, COM-30, COM-31, COM-32 y COM-71 y la sección ML de COM-13 son obligatorios. Si es software determinista, márcalos NO APLICA con motivo. COM-42 (TRIPOD+AI) aplica a cualquier modelo predictivo, sea de regresión o de ML.
+- **Normas.** Ninguna norma es obligatoria para in-house, pero los RGSF exigen el estado de la técnica. Usa `normativa/normas.yaml` para saber qué norma está armonizada (presunción de conformidad) y cuál se aplica como estado de la técnica, y refleja la versión en INS-05. No cites borradores (p. ej. la 2.ª edición de IEC 62304) como si estuvieran vigentes.
+- **Certificaciones.** Son voluntarias para in-house, salvo el ENS en el sector público. Si la persona pregunta, remite a `normativa/certificaciones.md`.
 - **Cambios.** Cualquier cambio tras la comunicación (reentrenamiento, nueva variable, nueva población, cambio de umbral) se registra en COM-61 y puede requerir actualizar la comunicación a la AEMPS (RD art. 9.10).
 - **Idioma:** español. Referencias en formato APA.

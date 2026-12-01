@@ -4,7 +4,7 @@ titulo: Acciones correctivas y preventivas (CAPA)
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-l, MDR-5.5-h]
+requisitos: [SGC-l, MDR-5.5-h, ISO13485-8.4-8.5]
 campos:
   - id: PR11.origenes
     pregunta: "¿Qué puede originar una CAPA (incidentes, reclamaciones, auditorías, desviaciones del seguimiento de rendimiento, revisión anual)?"

@@ -211,3 +211,89 @@
   fuente: "RGPD arts. 25 y 32; ENS"
   resumen: "Protección de datos desde el diseño y seguridad del tratamiento"
   capa: comunicacion
+
+# =====================================================================
+# NORMAS TÉCNICAS Y GUÍAS (tipo: norma | guia | reporting; no vinculantes)
+# Representan el estado del arte (RGSF 17.2) y lo que espera un evaluador.
+# Ver normativa/normas.yaml para versión y estado de armonización.
+# =====================================================================
+
+# --- UNE-EN ISO 13485 (armonizada) ---
+- {id: ISO13485-4.1, tipo: norma, fuente: "ISO 13485 §4.1", resumen: "Requisitos generales del SGC, procesos externalizados y validación del software usado en el SGC (§4.1.6)", capa: institucional}
+- {id: ISO13485-4.2, tipo: norma, fuente: "ISO 13485 §4.2", resumen: "Documentación: manual, expediente del producto (§4.2.3), control de documentos y registros", capa: ambas}
+- {id: ISO13485-5, tipo: norma, fuente: "ISO 13485 §5", resumen: "Responsabilidad de la dirección: política, objetivos, responsabilidades, representante, revisión por la dirección", capa: institucional}
+- {id: ISO13485-6, tipo: norma, fuente: "ISO 13485 §6", resumen: "Recursos: competencia y formación, infraestructura, ambiente de trabajo", capa: institucional}
+- {id: ISO13485-7.1, tipo: norma, fuente: "ISO 13485 §7.1", resumen: "Planificación de la realización del producto, incluida la gestión de riesgos", capa: ambas}
+- {id: ISO13485-7.2, tipo: norma, fuente: "ISO 13485 §7.2", resumen: "Determinación y revisión de requisitos del producto; comunicación con usuarios", capa: comunicacion}
+- {id: ISO13485-7.3, tipo: norma, fuente: "ISO 13485 §7.3", resumen: "Diseño y desarrollo: planificación, entradas, salidas, revisión, verificación, validación, transferencia, cambios y expediente de diseño", capa: ambas}
+- {id: ISO13485-7.4, tipo: norma, fuente: "ISO 13485 §7.4", resumen: "Compras y control de proveedores", capa: institucional}
+- {id: ISO13485-7.5, tipo: norma, fuente: "ISO 13485 §7.5", resumen: "Producción y servicio: validación de procesos y del software de producción (§7.5.6), identificación y trazabilidad (§7.5.8-7.5.9)", capa: ambas}
+- {id: ISO13485-8.2, tipo: norma, fuente: "ISO 13485 §8.2", resumen: "Retroalimentación, tratamiento de reclamaciones, notificación a autoridades, auditoría interna, seguimiento de procesos y producto", capa: institucional}
+- {id: ISO13485-8.3, tipo: norma, fuente: "ISO 13485 §8.3", resumen: "Control del producto no conforme, también tras la puesta en servicio", capa: institucional}
+- {id: ISO13485-8.4-8.5, tipo: norma, fuente: "ISO 13485 §8.4-8.5", resumen: "Análisis de datos y mejora (acciones correctivas y preventivas)", capa: institucional}
+
+# --- UNE-EN ISO 14971 (armonizada) + ISO/TS 24971-2 ---
+- {id: ISO14971-4, tipo: norma, fuente: "ISO 14971 §4", resumen: "Proceso, responsabilidad de la dirección, política de aceptabilidad, competencia, plan y expediente de gestión de riesgos", capa: ambas}
+- {id: ISO14971-5, tipo: norma, fuente: "ISO 14971 §5", resumen: "Análisis de riesgos: uso previsto y mal uso previsible, características de seguridad, peligros y situaciones peligrosas, estimación", capa: comunicacion}
+- {id: ISO14971-6-7, tipo: norma, fuente: "ISO 14971 §6-7", resumen: "Evaluación y control del riesgo (diseño, protección, información), verificación de eficacia, riesgos derivados de las medidas", capa: comunicacion}
+- {id: ISO14971-8-9, tipo: norma, fuente: "ISO 14971 §8-9", resumen: "Evaluación del riesgo residual global, beneficio-riesgo e informe de gestión de riesgos", capa: comunicacion}
+- {id: ISO14971-10, tipo: norma, fuente: "ISO 14971 §10", resumen: "Actividades de producción y postproducción: recogida y revisión de información", capa: ambas}
+- {id: ISOTS24971-2, tipo: norma, fuente: "ISO/TS 24971-2:2026", resumen: "Riesgos específicos de ML (datos, sesgo, sobreajuste, deriva, interpretabilidad, interacción humano-IA) aplicados a cada cláusula de la ISO 14971", capa: comunicacion}
+
+# --- UNE-EN 62304 (estado del arte) ---
+- {id: IEC62304-4, tipo: norma, fuente: "IEC 62304 §4", resumen: "Requisitos generales: SGC, gestión de riesgos y clasificación de seguridad del software (A/B/C)", capa: comunicacion}
+- {id: IEC62304-5.1, tipo: norma, fuente: "IEC 62304 §5.1", resumen: "Plan de desarrollo del software (normas, métodos, herramientas, integración, verificación, configuración, documentación)", capa: comunicacion}
+- {id: IEC62304-5.2, tipo: norma, fuente: "IEC 62304 §5.2", resumen: "Análisis de requisitos del software, incluidos los de control de riesgos, y su verificación", capa: comunicacion}
+- {id: IEC62304-5.3, tipo: norma, fuente: "IEC 62304 §5.3", resumen: "Diseño de la arquitectura: elementos, interfaces, SOUP (requisitos funcionales y de hardware/software), segregación", capa: comunicacion}
+- {id: IEC62304-5.4-5.5, tipo: norma, fuente: "IEC 62304 §5.4-5.5", resumen: "Diseño detallado (clases B y C) e implementación y verificación de unidades con criterios de aceptación", capa: comunicacion}
+- {id: IEC62304-5.6-5.7, tipo: norma, fuente: "IEC 62304 §5.6-5.7", resumen: "Pruebas de integración y de sistema, regresión y registro de resultados", capa: comunicacion}
+- {id: IEC62304-5.8, tipo: norma, fuente: "IEC 62304 §5.8", resumen: "Liberación: verificación completa, anomalías residuales conocidas evaluadas, versión documentada y archivada, entrega fiable", capa: comunicacion}
+- {id: IEC62304-6, tipo: norma, fuente: "IEC 62304 §6", resumen: "Proceso de mantenimiento: plan, análisis de problemas y modificaciones, implementación de modificaciones", capa: ambas}
+- {id: IEC62304-7, tipo: norma, fuente: "IEC 62304 §7", resumen: "Gestión de riesgos del software: contribución a situaciones peligrosas, riesgos de SOUP, verificación de medidas, cambios", capa: comunicacion}
+- {id: IEC62304-8, tipo: norma, fuente: "IEC 62304 §8", resumen: "Gestión de la configuración: identificación de elementos y SOUP, control de cambios, historial", capa: ambas}
+- {id: IEC62304-9, tipo: norma, fuente: "IEC 62304 §9", resumen: "Resolución de problemas: informes, investigación, tendencias, verificación de la resolución", capa: ambas}
+
+# --- UNE-EN 82304-1 ---
+- {id: IEC82304-1-4, tipo: norma, fuente: "IEC 82304-1 §4", resumen: "Requisitos de uso del producto, evaluación inicial de riesgos y su verificación", capa: comunicacion}
+- {id: IEC82304-1-6, tipo: norma, fuente: "IEC 82304-1 §6", resumen: "Validación del producto de software de salud frente a los requisitos de uso (plan, ejecución, informe)", capa: comunicacion}
+- {id: IEC82304-1-7, tipo: norma, fuente: "IEC 82304-1 §7", resumen: "Identificación del producto y documentos de acompañamiento (instrucciones de uso, descripción técnica)", capa: comunicacion}
+- {id: IEC82304-1-8, tipo: norma, fuente: "IEC 82304-1 §8", resumen: "Actividades post-comercialización: mantenimiento, revalidación, comunicación de seguridad y retirada del producto", capa: comunicacion}
+
+# --- UNE-EN 62366-1 ---
+- {id: IEC62366-1-5.1-5.4, tipo: norma, fuente: "IEC 62366-1 §5.1-5.4", resumen: "Especificación de uso, características de la interfaz relacionadas con la seguridad, peligros conocidos y escenarios de uso relacionados con peligros", capa: comunicacion}
+- {id: IEC62366-1-5.5-5.7, tipo: norma, fuente: "IEC 62366-1 §5.5-5.7", resumen: "Selección de escenarios para evaluación sumativa, especificación de la interfaz y plan de evaluación", capa: comunicacion}
+- {id: IEC62366-1-5.8-5.9, tipo: norma, fuente: "IEC 62366-1 §5.8-5.9", resumen: "Evaluación formativa y sumativa de la usabilidad; expediente de ingeniería de usabilidad", capa: comunicacion}
+
+# --- UNE-EN IEC 81001-5-1 y MDCG 2019-16 ---
+- {id: IEC81001-5-1-REQ, tipo: norma, fuente: "IEC 81001-5-1 (requisitos y diseño)", resumen: "Requisitos de seguridad, modelado de amenazas, diseño seguro y defensa en profundidad", capa: comunicacion}
+- {id: IEC81001-5-1-IMP, tipo: norma, fuente: "IEC 81001-5-1 (implementación y pruebas)", resumen: "Codificación segura, revisión, pruebas de mitigación de amenazas, de vulnerabilidades y de penetración", capa: comunicacion}
+- {id: IEC81001-5-1-REL, tipo: norma, fuente: "IEC 81001-5-1 (liberación y mantenimiento)", resumen: "Documentación de seguridad, lista de componentes (SBOM), gestión de vulnerabilidades y actualizaciones de seguridad", capa: ambas}
+- {id: MDCG2019-16-OPER, tipo: guia, fuente: "MDCG 2019-16 rev.1", resumen: "Información de seguridad para usuarios y operadores TI: requisitos mínimos del entorno, configuración segura, responsabilidades compartidas", capa: comunicacion}
+
+# --- UNE-EN IEC 80001-1 ---
+- {id: IEC80001-1-ORG, tipo: norma, fuente: "IEC 80001-1:2021", resumen: "La organización sanitaria aplica gestión de riesgos antes, durante y después de conectar un sistema TI de salud a su infraestructura (seguridad, eficacia y protección)", capa: institucional}
+- {id: IEC80001-1-PROD, tipo: norma, fuente: "IEC 80001-1:2021", resumen: "Evaluación de riesgos de la conexión de cada producto a la red y sistemas del hospital, con las partes implicadas", capa: comunicacion}
+
+# --- Seguridad de la información del hospital ---
+- {id: ENS-SIS, tipo: norma, fuente: "RD 311/2022 (ENS)", resumen: "Categorización del sistema y medidas de seguridad; certificación si la categoría es MEDIA o ALTA (sector público)", capa: ambas}
+
+# --- MDCG 2020-1 (evidencia clínica de software) ---
+- {id: MDCG2020-1-VCA, tipo: guia, fuente: "MDCG 2020-1 §4.2", resumen: "Asociación clínica válida entre la salida y la condición clínica", capa: comunicacion}
+- {id: MDCG2020-1-TEC, tipo: guia, fuente: "MDCG 2020-1 §4.3", resumen: "Rendimiento técnico: exactitud, fiabilidad, precisión y reproducibilidad de la salida", capa: comunicacion}
+- {id: MDCG2020-1-CLI, tipo: guia, fuente: "MDCG 2020-1 §4.4", resumen: "Rendimiento clínico: salida clínicamente relevante en la población y entorno previstos", capa: comunicacion}
+
+# --- IMDRF N88: buenas prácticas de ML (GMLP) ---
+- {id: GMLP-1, tipo: guia, fuente: "IMDRF N88 principio 1", resumen: "Experiencia multidisciplinar durante todo el ciclo de vida", capa: comunicacion}
+- {id: GMLP-2, tipo: guia, fuente: "IMDRF N88 principio 2", resumen: "Buenas prácticas de ingeniería de software y de seguridad", capa: comunicacion}
+- {id: GMLP-3, tipo: guia, fuente: "IMDRF N88 principio 3", resumen: "Participantes y conjuntos de datos representativos de la población prevista", capa: comunicacion}
+- {id: GMLP-4, tipo: guia, fuente: "IMDRF N88 principio 4", resumen: "Conjuntos de entrenamiento independientes de los de prueba", capa: comunicacion}
+- {id: GMLP-5, tipo: guia, fuente: "IMDRF N88 principio 5", resumen: "Conjuntos de referencia basados en los mejores métodos disponibles", capa: comunicacion}
+- {id: GMLP-6, tipo: guia, fuente: "IMDRF N88 principio 6", resumen: "Diseño del modelo adaptado a los datos disponibles y que refleja el uso previsto", capa: comunicacion}
+- {id: GMLP-7, tipo: guia, fuente: "IMDRF N88 principio 7", resumen: "Foco en el rendimiento del equipo humano-IA", capa: comunicacion}
+- {id: GMLP-8, tipo: guia, fuente: "IMDRF N88 principio 8", resumen: "Pruebas que demuestran el rendimiento en condiciones clínicamente relevantes", capa: comunicacion}
+- {id: GMLP-9, tipo: guia, fuente: "IMDRF N88 principio 9", resumen: "Información clara y esencial para los usuarios", capa: comunicacion}
+- {id: GMLP-10, tipo: guia, fuente: "IMDRF N88 principio 10", resumen: "Seguimiento del rendimiento de los modelos desplegados y gestión de los riesgos del reentrenamiento", capa: comunicacion}
+
+# --- Comunicación de resultados ---
+- {id: REP-TRIPOD-AI, tipo: reporting, fuente: "TRIPOD+AI (BMJ 2024)", resumen: "Informe completo de desarrollo y validación del modelo predictivo (27 ítems)", capa: comunicacion}
+- {id: REP-DECIDE-AI, tipo: reporting, fuente: "DECIDE-AI (BMJ 2022)", resumen: "Informe de la evaluación clínica temprana en vivo, incluidos factores humanos y seguridad", capa: comunicacion}

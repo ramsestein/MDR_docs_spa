@@ -4,7 +4,7 @@ titulo: Liberación de la versión
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-g, MDR-5.5-g, AEMPS-5.2]
+requisitos: [SGC-g, MDR-5.5-g, AEMPS-5.2, IEC62304-5.8, ISO13485-7.5]
 campos:
   - id: COM24.identificacion
     pregunta: "¿Qué identifica de forma única la versión liberada (etiqueta, hash del código, versión del modelo y sus pesos, umbral)?"

@@ -4,7 +4,7 @@ titulo: Gestión de riesgos
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-e, AEMPS-5.2]
+requisitos: [SGC-e, AEMPS-5.2, ISO14971-4, ISO14971-10, ISOTS24971-2]
 campos:
   - id: PR05.politica_aceptabilidad
     pregunta: "¿Cuál es la política de aceptabilidad del riesgo (matriz de probabilidad y severidad, criterios de aceptación, análisis beneficio-riesgo)?"

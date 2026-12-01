@@ -4,7 +4,7 @@ titulo: Vigilancia de incidentes y acciones correctivas de seguridad
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-k, RD-35.2, RD-35.3, AEMPS-VIG, MDR-5.5-h]
+requisitos: [SGC-k, RD-35.2, RD-35.3, AEMPS-VIG, MDR-5.5-h, ISO13485-8.2, ISO13485-8.3]
 campos:
   - id: PR10.deteccion
     pregunta: "¿Cómo detecta y comunica internamente un usuario un posible incidente con el software (canal, formulario, plazo)?"
@@ -43,7 +43,11 @@ Un incidente es **grave** si ha provocado, podría haber provocado o podría pro
 
 [[PENDIENTE PR10.medidas_inmediatas]]
 
-## 5. Registro y seguimiento
+## 5. Integración con la seguridad del paciente
+
+Los incidentes con el software se comunican también al sistema de notificación de seguridad del paciente del hospital (p. ej. el que siga la UNE 179003), para que el análisis asistencial y el regulatorio no vayan por separado.
+
+## 6. Registro y seguimiento
 
 Cada incidente se registra en REG-01. Las causas se analizan y, si procede, se abre una CAPA (REG-02). Después se actualizan la gestión de riesgos (COM-13) y la revisión anual (REG-03).
 

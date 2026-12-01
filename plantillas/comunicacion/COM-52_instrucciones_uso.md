@@ -4,7 +4,7 @@ titulo: Instrucciones de uso e identificación del producto
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [MDR-ANEXO-I, AEMPS-5.3, AIA-50]
+requisitos: [MDR-ANEXO-I, AEMPS-5.3, AIA-50, IEC82304-1-7, GMLP-9, MDCG2019-16-OPER]
 campos:
   - id: COM52.identificacion
     pregunta: "¿Cómo se identifica el producto dentro de la propia aplicación (pantalla 'Acerca de' con nombre, versión, fabricante = hospital, indicación de producto in-house, acceso a las IFU)?"

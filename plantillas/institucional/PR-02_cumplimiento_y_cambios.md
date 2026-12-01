@@ -4,7 +4,7 @@ titulo: Estrategia de cumplimiento normativo y gestión de cambios
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-a, RD-9.3, RD-9.4, RD-9.6-7, RD-9.8, RD-9.10, AEMPS-12-B, AEMPS-12-CE, MDR-5.5-a]
+requisitos: [SGC-a, RD-9.3, RD-9.4, RD-9.6-7, RD-9.8, RD-9.10, AEMPS-12-B, AEMPS-12-CE, MDR-5.5-a, ISO13485-7.3]
 campos:
   - id: PR02.puerta_entrada
     pregunta: "¿Quién y cómo confirma, antes de iniciar una comunicación, que el producto es sanitario, de clase I o IIa y elegible para in-house? ¿Queda registrado?"
