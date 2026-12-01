@@ -1,0 +1,47 @@
+# Ficha institucional: fuente única de los datos del hospital.
+# null = pendiente. Si no aplica: "NO APLICA: <motivo>".
+# Los documentos la citan como {{hospital.nombre}}, {{responsable.nombre}}, etc.
+
+hospital:
+  nombre: null                 # Denominación oficial del hospital (como figura en el catálogo del Ministerio de Sanidad)
+  entidad_juridica: null       # Entidad jurídica titular (razón social). Clave para la regla de no transferencia
+  nif: null
+  direccion: null
+  es_hospital_rd1277: null     # true/false: ¿está autorizado como hospital (RD 1277/2003)? Requisito del RD 192/2023 art. 9.1
+  web_declaracion_publica: null  # URL donde se publicará la declaración pública (anexo I)
+
+responsable:                   # Persona responsable de la fabricación in-house (RD 192/2023 art. 9.5). Una por hospital
+  nombre: null
+  cargo: null                  # Debe ocupar un puesto de responsabilidad en el hospital
+  email: null
+  telefono: null
+  fecha_designacion: null
+
+coordinador_aplicacion:        # Usuario coordinador en la aplicación de la AEMPS (alta del hospital)
+  nombre: null
+  email: null
+
+vigilancia:                    # Responsable de vigilancia de productos sanitarios del centro (RD 192/2023 art. 35.3)
+  nombre: null
+  cargo: null
+  email: null
+  comunicado_aemps: null       # true/false
+
+calidad:
+  unidad_responsable_sgc: null # Unidad o servicio que mantiene el SGC in-house
+  responsable_sgc: null
+  version_manual: null
+  fecha_aprobacion_manual: null
+  organo_aprobacion: null      # p. ej. Dirección Médica, Comisión de Tecnologías
+  normas_referencia: null      # Lista de normas usadas como referencia (ISO 13485, IEC 62304, ISO 14971…)
+  otros_sistemas_gestion: null # p. ej. ISO 9001, ISO 27001, ISO/IEC 42001, ENS
+
+unidad_desarrollo:             # Unidad que diseña y desarrolla el software (debe pertenecer a la misma entidad jurídica)
+  nombre: null
+  responsable: null
+  misma_entidad_juridica: null # true/false. Si es false, PARAR: posible subcontratación (RD art. 9.4)
+
+infraestructura:
+  entornos: null               # Descripción breve: desarrollo / validación / producción
+  ubicacion_produccion: null   # CPD propio, nube (proveedor y región), etc.
+  integracion_his: null        # Sistemas de información con los que se integra (HCE, PACS, LIS…)

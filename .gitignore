@@ -1,0 +1,7 @@
+# Expedientes reales: información interna del hospital
+expedientes/*
+!expedientes/README.md
+
+__pycache__/
+*.pyc
+.DS_Store

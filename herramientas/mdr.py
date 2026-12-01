@@ -1,0 +1,378 @@
+#!/usr/bin/env python3
+"""Herramienta de apoyo para expedientes in-house de software sanitario
+(art. 5.5 Reglamento (UE) 2017/745 y art. 9 RD 192/2023).
+
+Uso:
+  python3 herramientas/mdr.py nuevo-institucional
+  python3 herramientas/mdr.py nueva-comunicacion <slug>
+  python3 herramientas/mdr.py estado [institucional|<slug>]
+  python3 herramientas/mdr.py generar [institucional|<slug>]
+  python3 herramientas/mdr.py trazabilidad
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import shutil
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:  # pragma: no cover
+    sys.exit("Falta PyYAML: pip install pyyaml")
+
+RAIZ = Path(__file__).resolve().parent.parent
+PLANTILLAS = RAIZ / "plantillas"
+EXPEDIENTES = RAIZ / "expedientes"
+DIR_INST = EXPEDIENTES / "institucional"
+DIR_COMS = EXPEDIENTES / "comunicaciones"
+REQUISITOS = RAIZ / "normativa" / "requisitos.yaml"
+
+RE_PEND = re.compile(r"\[\[PENDIENTE\s+([\w.\-]+)\s*\]\]")
+RE_REV = re.compile(r"\[\[REVISAR\s+([\w.\-]+)\s*\]\]")
+RE_NA = re.compile(r"\[\[NO APLICA\s+([\w.\-]+)\s*(?::\s*([^\]]*))?\]\]")
+RE_VAR = re.compile(r"\{\{\s*([\w.]+)\s*\}\}")
+VARS_ESPECIALES = {"tabla_productos"}
+
+
+# ---------------------------------------------------------------- utilidades
+def leer_md(ruta: Path) -> tuple[dict, str]:
+    texto = ruta.read_text(encoding="utf-8")
+    if texto.startswith("---"):
+        partes = texto.split("---", 2)
+        if len(partes) == 3:
+            return (yaml.safe_load(partes[1]) or {}), partes[2]
+    return {}, texto
+
+
+def cargar_yaml(ruta: Path) -> dict:
+    if not ruta.exists():
+        return {}
+    return yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}
+
+
+def aplanar(d: dict, pref: str = "") -> dict:
+    out = {}
+    for k, v in (d or {}).items():
+        clave = f"{pref}{k}"
+        if isinstance(v, dict):
+            out.update(aplanar(v, clave + "."))
+        else:
+            out[clave] = v
+    return out
+
+
+def es_pendiente(valor) -> bool:
+    return valor is None or (isinstance(valor, str) and not valor.strip())
+
+
+def fmt_valor(valor) -> str:
+    if isinstance(valor, bool):
+        return "Sí" if valor else "No"
+    if isinstance(valor, list):
+        return "; ".join(str(x) for x in valor)
+    return str(valor)
+
+
+def resolver_destino(nombre: str | None) -> list[Path]:
+    if nombre in (None, "todo"):
+        dirs = [DIR_INST] if DIR_INST.exists() else []
+        if DIR_COMS.exists():
+            dirs += sorted(p for p in DIR_COMS.iterdir() if p.is_dir())
+        return dirs
+    if nombre == "institucional":
+        return [DIR_INST]
+    return [DIR_COMS / nombre]
+
+
+# ---------------------------------------------------------------- creación
+def copiar_plantillas(origenes: list[Path], destino: Path) -> None:
+    if destino.exists():
+        sys.exit(f"Ya existe {destino.relative_to(RAIZ)}; no se sobrescribe.")
+    destino.mkdir(parents=True)
+    for origen in origenes:
+        for f in sorted(origen.iterdir()):
+            if f.is_file():
+                shutil.copy2(f, destino / f.name)
+    print(f"Creado {destino.relative_to(RAIZ)} ({len(list(destino.iterdir()))} ficheros).")
+
+
+def cmd_nuevo_institucional(_args) -> None:
+    copiar_plantillas([PLANTILLAS / "institucional", PLANTILLAS / "registros"], DIR_INST)
+    print("Siguiente paso: rellenar INS-00_ficha.yaml y ejecutar `mdr.py estado institucional`.")
+
+
+def cmd_nueva_comunicacion(args) -> None:
+    slug = args.slug
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_\-]*", slug):
+        sys.exit("El slug debe ir en minúsculas, sin espacios (letras, números, - o _).")
+    if not DIR_INST.exists():
+        print("Aviso: aún no existe el expediente institucional (mdr.py nuevo-institucional).")
+    copiar_plantillas([PLANTILLAS / "comunicacion"], DIR_COMS / slug)
+    print("Siguiente paso: rellenar COM-00_ficha.yaml y ejecutar `mdr.py estado " + slug + "`.")
+
+
+# ---------------------------------------------------------------- estado
+@dataclass
+class EstadoDoc:
+    id: str
+    titulo: str
+    prioridad: int
+    se_presenta: bool
+    pendientes: list = field(default_factory=list)   # (id, pregunta, obligatorio)
+    revisar: list = field(default_factory=list)
+    no_aplica: list = field(default_factory=list)
+    completos: list = field(default_factory=list)
+    errores: list = field(default_factory=list)
+
+    @property
+    def total(self) -> int:
+        return len(self.pendientes) + len(self.revisar) + len(self.no_aplica) + len(self.completos)
+
+
+def analizar_doc(ruta: Path, vars_disp: set) -> EstadoDoc | None:
+    fm, cuerpo = leer_md(ruta)
+    if not fm or fm.get("tipo") == "formulario":
+        return None
+    est = EstadoDoc(fm.get("id", ruta.stem), fm.get("titulo", ""), int(fm.get("prioridad", 3)),
+                    bool(fm.get("se_presenta_aemps", False)))
+    pend = set(RE_PEND.findall(cuerpo))
+    rev = set(RE_REV.findall(cuerpo))
+    na = {m[0]: m[1] for m in RE_NA.findall(cuerpo)}
+    for c in fm.get("campos", []) or []:
+        cid = c["id"]
+        oblig = bool(c.get("obligatorio", True))
+        if cid in pend:
+            est.pendientes.append((cid, c.get("pregunta", ""), oblig))
+        elif cid in rev:
+            est.revisar.append((cid, c.get("pregunta", ""), oblig))
+        elif cid in na:
+            if not (na[cid] or "").strip():
+                est.errores.append(f"{cid}: NO APLICA sin motivo")
+            est.no_aplica.append((cid, na[cid], oblig))
+        else:
+            est.completos.append(cid)
+    ids_fm = {c["id"] for c in fm.get("campos", []) or []}
+    for cid in (pend | rev | set(na)) - ids_fm:
+        est.errores.append(f"{cid}: marcador sin campo declarado en la cabecera")
+    for v in set(RE_VAR.findall(cuerpo)) - vars_disp - VARS_ESPECIALES:
+        est.errores.append(f"variable desconocida {{{{{v}}}}}")
+    return est
+
+
+def comprobar_alcance(ficha: dict) -> list[str]:
+    avisos = []
+    clase = ficha.get("producto.clase")
+    if clase is not None and str(clase).strip() not in ("I", "IIa"):
+        avisos.append(f"FUERA DE ALCANCE: clase '{clase}'. En España solo I o IIa (RD 192/2023 art. 9.3).")
+    if ficha.get("producto.implantable") is True:
+        avisos.append("FUERA DE ALCANCE: producto implantable (RD 192/2023 art. 9.3).")
+    if ficha.get("comunicacion.subcontratacion") is True:
+        avisos.append("FUERA DE ALCANCE: subcontratación de la fabricación (RD 192/2023 art. 9.4).")
+    if ficha.get("comunicacion.uso_exclusivo_entidad") is False:
+        avisos.append("FUERA DE ALCANCE: uso fuera de la entidad jurídica (MDR 5.5.a).")
+    if ficha.get("hospital.es_hospital_rd1277") is False:
+        avisos.append("FUERA DE ALCANCE: el centro no es hospital (RD 192/2023 art. 9.1).")
+    if ficha.get("unidad_desarrollo.misma_entidad_juridica") is False:
+        avisos.append("FUERA DE ALCANCE: la unidad de desarrollo no pertenece a la entidad jurídica (RD 9.4).")
+    return avisos
+
+
+def ficha_de(directorio: Path) -> tuple[dict, dict]:
+    """Devuelve (ficha propia aplanada, ficha combinada con la institucional)."""
+    inst = aplanar(cargar_yaml(DIR_INST / "INS-00_ficha.yaml")) if DIR_INST.exists() else {}
+    if directorio == DIR_INST:
+        return inst, inst
+    propia = aplanar(cargar_yaml(directorio / "COM-00_ficha.yaml"))
+    if not inst:  # sin expediente institucional: usar claves de la plantilla
+        plantilla = aplanar(cargar_yaml(PLANTILLAS / "institucional" / "INS-00_ficha.yaml"))
+        inst = {k: None for k in plantilla}
+    return propia, {**inst, **propia}
+
+
+def estado_expediente(directorio: Path) -> str:
+    if not directorio.exists():
+        return f"No existe {directorio.relative_to(RAIZ)}.\n"
+    propia, combinada = ficha_de(directorio)
+    usa_ia = combinada.get("producto.usa_ia")
+    docs = [d for d in (analizar_doc(p, set(combinada)) for p in sorted(directorio.glob("*.md"))) if d]
+    nombre = "institucional" if directorio == DIR_INST else directorio.name
+    L = [f"# Estado del expediente: {nombre}", ""]
+
+    avisos = comprobar_alcance(combinada)
+    if avisos:
+        L += ["## ⛔ Guardas de alcance", ""] + [f"- {a}" for a in avisos] + [""]
+
+    ficha_pend = [k for k, v in propia.items() if es_pendiente(v)]
+    total = sum(d.total for d in docs) + len(propia)
+    hechos = sum(len(d.completos) + len(d.no_aplica) for d in docs) + (len(propia) - len(ficha_pend))
+    pct = 100 * hechos / total if total else 0
+    L += [f"**Completado:** {hechos}/{total} ({pct:.0f} %). `REVISAR` cuenta como no completado.", ""]
+
+    L += ["## Resumen por documento", "",
+          "| Doc | Prio | AEMPS | Completos | NA | Revisar | Pendientes | Título |",
+          "|---|---|---|---|---|---|---|---|"]
+    for d in docs:
+        L.append(f"| {d.id} | {d.prioridad} | {'sí' if d.se_presenta else ''} | {len(d.completos)} | "
+                 f"{len(d.no_aplica)} | {len(d.revisar)} | {len(d.pendientes)} | {d.titulo} |")
+    L.append("")
+
+    if ficha_pend:
+        L += ["## Ficha: datos pendientes", ""] + [f"- `{k}`" for k in ficha_pend] + [""]
+
+    for prio in (1, 2, 3):
+        items = [(d, c) for d in docs if d.prioridad == prio for c in d.pendientes]
+        if not items:
+            continue
+        L += [f"## Pendientes · prioridad {prio}", ""]
+        for d, (cid, preg, oblig) in items:
+            nota = "" if oblig else " _(opcional)_"
+            if usa_ia is False and d.id in ("COM-30", "COM-31"):
+                nota += " _(el producto no usa IA: marcar NO APLICA)_"
+            L.append(f"- **{cid}** ({d.id}){nota}: {preg}")
+        L.append("")
+
+    rev = [(d, c) for d in docs for c in d.revisar]
+    if rev:
+        L += ["## Esperando confirmación humana (REVISAR)", ""]
+        L += [f"- **{cid}** ({d.id})" for d, (cid, _, _) in rev] + [""]
+
+    errores = [(d, e) for d in docs for e in d.errores]
+    if errores:
+        L += ["## Errores de formato", ""] + [f"- {d.id}: {e}" for d, e in errores] + [""]
+    return "\n".join(L)
+
+
+def cmd_estado(args) -> None:
+    dirs = resolver_destino(args.destino)
+    if not dirs:
+        print("No hay expedientes. Empieza con `mdr.py nuevo-institucional`.")
+        return
+    for d in dirs:
+        informe = estado_expediente(d)
+        if d.exists():
+            (d / "ESTADO.md").write_text(informe + "\n", encoding="utf-8")
+        print(informe)
+        print()
+
+
+# ---------------------------------------------------------------- generación
+def tabla_productos() -> str:
+    filas = ["| Servicio del hospital | Identificación del producto | Tipo de producto (PS) | Clase¹ | "
+             "Finalidad, usuarios y grupo de pacientes previstos | ¿Se cumplen plenamente los RGSF aplicables? | "
+             "RGSF aplicables que no se cumplen plenamente y justificación² |",
+             "|---|---|---|---|---|---|---|"]
+    if DIR_COMS.exists():
+        for d in sorted(p for p in DIR_COMS.iterdir() if p.is_dir()):
+            f = aplanar(cargar_yaml(d / "COM-00_ficha.yaml"))
+            if f.get("comunicacion.estado") == "cesada":
+                continue
+            g = lambda k: "[[PENDIENTE ficha:" + k + "]]" if es_pendiente(f.get(k)) else fmt_valor(f.get(k))
+            finalidad = (f"{g('producto.finalidad_prevista')} Usuarios: {g('producto.usuarios_previstos')}. "
+                         f"Pacientes: {g('producto.grupo_pacientes')}.")
+            filas.append(f"| {g('comunicacion.servicio')} | {g('producto.nombre')} v{g('producto.version')} | "
+                         f"{g('producto.tipo')} | {g('producto.clase')} | {finalidad} | "
+                         f"{g('producto.rgsf_cumplidos_plenamente')} | {g('producto.rgsf_no_cumplidos')} |")
+    if len(filas) == 2:
+        filas.append("| [[PENDIENTE ficha:sin_comunicaciones]] | | | | | | |")
+    return "\n".join(filas)
+
+
+def resolver_variables(cuerpo: str, ficha: dict) -> str:
+    def sust(m):
+        k = m.group(1)
+        if k == "tabla_productos":
+            return tabla_productos()
+        v = ficha.get(k)
+        return f"[[PENDIENTE ficha:{k}]]" if es_pendiente(v) else fmt_valor(v)
+    return RE_VAR.sub(sust, cuerpo)
+
+
+def cmd_generar(args) -> None:
+    pandoc = shutil.which("pandoc")
+    for d in resolver_destino(args.destino):
+        if not d.exists():
+            print(f"No existe {d.relative_to(RAIZ)}")
+            continue
+        _, ficha = ficha_de(d)
+        salida = d / "salida"
+        salida.mkdir(exist_ok=True)
+        n = 0
+        for p in sorted(d.glob("*.md")):
+            if p.name == "ESTADO.md":
+                continue
+            fm, cuerpo = leer_md(p)
+            texto = resolver_variables(cuerpo, ficha).lstrip()
+            texto = re.sub(r"^> Nota para el agente:.*$", "", texto, flags=re.M)
+            destino = salida / p.name
+            destino.write_text(texto, encoding="utf-8")
+            if pandoc:
+                subprocess.run([pandoc, str(destino), "-o", str(destino.with_suffix(".docx"))], check=False)
+            n += 1
+        print(f"{d.relative_to(RAIZ)}/salida: {n} documentos" + (" (md + docx)" if pandoc else " (md)"))
+
+
+# ---------------------------------------------------------------- trazabilidad
+def cmd_trazabilidad(_args) -> None:
+    reqs = yaml.safe_load(REQUISITOS.read_text(encoding="utf-8"))
+    ids = {r["id"]: r for r in reqs}
+    cobertura: dict[str, list[str]] = {i: [] for i in ids}
+    desconocidos, problemas = [], []
+    for p in sorted(PLANTILLAS.rglob("*.md")):
+        fm, cuerpo = leer_md(p)
+        if not fm:
+            continue
+        for r in fm.get("requisitos", []) or []:
+            if r in cobertura:
+                cobertura[r].append(fm["id"])
+            else:
+                desconocidos.append(f"{fm['id']}: {r}")
+        if fm.get("tipo") != "formulario":
+            decl = {c["id"] for c in fm.get("campos", []) or []}
+            marc = set(RE_PEND.findall(cuerpo))
+            for c in decl - marc:
+                problemas.append(f"{fm['id']}: campo {c} sin marcador PENDIENTE en el cuerpo")
+            for c in marc - decl:
+                problemas.append(f"{fm['id']}: marcador {c} sin campo en la cabecera")
+    L = ["# Matriz de trazabilidad requisito → documento", "",
+         "Generada con `python3 herramientas/mdr.py trazabilidad`. No editar a mano.", "",
+         "| Requisito | Fuente | Resumen | Capa | Documentos |", "|---|---|---|---|---|"]
+    for i, r in ids.items():
+        docs = ", ".join(sorted(set(cobertura[i]))) or "**SIN CUBRIR**"
+        L.append(f"| {i} | {r['fuente']} | {r['resumen']} | {r['capa']} | {docs} |")
+    (RAIZ / "normativa" / "MATRIZ_TRAZABILIDAD.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    sin = [i for i, v in cobertura.items() if not v]
+    print(f"Requisitos: {len(ids)} · sin cubrir: {len(sin)} · ids desconocidos: {len(desconocidos)} · "
+          f"problemas de plantilla: {len(problemas)}")
+    for x in sin:
+        print("  SIN CUBRIR:", x)
+    for x in desconocidos:
+        print("  DESCONOCIDO:", x)
+    for x in problemas:
+        print("  PLANTILLA:", x)
+    if sin or desconocidos or problemas:
+        sys.exit(1)
+
+
+# ---------------------------------------------------------------- main
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("nuevo-institucional").set_defaults(f=cmd_nuevo_institucional)
+    p = sub.add_parser("nueva-comunicacion")
+    p.add_argument("slug")
+    p.set_defaults(f=cmd_nueva_comunicacion)
+    for nombre, f in (("estado", cmd_estado), ("generar", cmd_generar)):
+        p = sub.add_parser(nombre)
+        p.add_argument("destino", nargs="?", default=None, help="institucional | <slug> | (vacío = todo)")
+        p.set_defaults(f=f)
+    sub.add_parser("trazabilidad").set_defaults(f=cmd_trazabilidad)
+    args = ap.parse_args()
+    args.f(args)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,114 @@
+# Instrucciones para el agente
+
+Este repositorio sirve para que un modelo de lenguaje **prepare, junto a una persona del hospital, toda la documentación de un producto sanitario de software o IA fabricado in-house** (art. 5.5 del Reglamento (UE) 2017/745 y art. 9 del RD 192/2023), y le diga en todo momento **qué falta**.
+
+## 1. Alcance (no negociable)
+
+Se da por resuelto, antes de llegar aquí, que el producto:
+
+- **es** producto sanitario (software o IA con finalidad médica sobre pacientes individuales);
+- es de **clase I o IIa** (anexo VIII, regla 11 o la que corresponda);
+- se fabrica y usa **exclusivamente** en un hospital español, sin transferirse a otra entidad jurídica.
+
+**Guardas de alcance.** Si durante el trabajo aparece información que contradiga alguno de estos puntos, **para y avisa** a la persona antes de seguir rellenando:
+
+| Señal | Por qué importa |
+|---|---|
+| La finalidad o el uso real apuntan a clase IIb o III (p. ej. dirige el manejo en situación crítica, lazo cerrado, vigilancia continua de constantes vitales en UCI o quirófano) | RD 192/2023 art. 9.3: en España no se permite in-house de IIb, III ni implantables |
+| Alguna fase de diseño, desarrollo, entrenamiento o validación la ejecuta otra entidad jurídica | RD 192/2023 art. 9.4: prohibida la subcontratación de la fabricación |
+| Se prevé usar el producto en otro hospital o entidad, o cederlo | MDR art. 5.5.a; RD art. 9.6-9.7 |
+| El centro no es un hospital (RD 1277/2003) | RD art. 9.1 |
+| Existe un producto con marcado CE equivalente que cubre la necesidad | MDR art. 5.5.c |
+
+No reclasifiques ni "arregles" la clase por tu cuenta. Señala el problema y deja que decida la persona.
+
+## 2. Estructura
+
+```
+plantillas/institucional/   # se rellena UNA vez por hospital
+plantillas/comunicacion/    # se rellena UNA vez por producto y servicio (cada comunicación a la AEMPS)
+normativa/                  # requisitos.yaml (registro de requisitos) y fuentes.md
+expedientes/                # instancias de trabajo (copias rellenadas de las plantillas)
+  institucional/
+  comunicaciones/<slug>/
+herramientas/mdr.py         # crear expedientes, ver estado, generar documentos finales
+```
+
+Nunca edites `plantillas/` para rellenar un caso real: trabaja siempre sobre `expedientes/`.
+
+## 3. Convenciones de los documentos
+
+### 3.1 Fichas (fuente única de verdad)
+
+- `expedientes/institucional/INS-00_ficha.yaml` y `expedientes/comunicaciones/<slug>/COM-00_ficha.yaml` guardan los **datos estructurados** (nombres, versión, clase, servicio, personas, fechas…).
+- Los documentos Markdown los citan como variables: `{{hospital.nombre}}`, `{{producto.version}}`. Nunca copies esos valores a mano dentro de los documentos: cámbialos en la ficha.
+- Un valor `null` significa **pendiente**. Si un dato no aplica, escribe `"NO APLICA: <motivo>"`.
+
+### 3.2 Campos narrativos en Markdown
+
+Cada documento tiene una cabecera YAML con la lista de `campos` (id, pregunta, obligatorio, evidencias aceptadas) y, en el cuerpo, un marcador por campo:
+
+| Marcador | Significado |
+|---|---|
+| `[[PENDIENTE COM01.finalidad]]` | Sin rellenar |
+| `texto… [[REVISAR COM01.finalidad]]` | Rellenado por el agente a partir de documentos o inferencia; **una persona debe confirmarlo** |
+| `[[NO APLICA COM01.x: motivo]]` | No aplica, con justificación obligatoria |
+| (sin marcador) | Completo y confirmado |
+
+Reglas:
+
+1. Para rellenar, **sustituye** el marcador `[[PENDIENTE …]]` por el contenido.
+2. Si el contenido no viene literal de la persona (lo extraes de un documento, lo resumes o lo deduces), añade `[[REVISAR id]]` al final. Solo la persona puede quitar un `REVISAR` (o pedirte que lo quites tras confirmarlo).
+3. Registra en la sección **Fuentes** de cada documento de dónde sale cada dato (documento subido, conversación con fecha, etc.).
+4. `NO APLICA` sin motivo es un error.
+5. No borres la cabecera YAML ni cambies los ids.
+
+## 4. Flujo de trabajo
+
+### Paso 0. Situación
+
+```bash
+python3 herramientas/mdr.py estado            # todo
+python3 herramientas/mdr.py estado <slug>     # una comunicación
+```
+
+- Si no existe `expedientes/institucional/`, empieza por ahí (`mdr.py nuevo-institucional`). Las comunicaciones dependen de ella: persona responsable, sistema de calidad, vigilancia y declaración pública.
+- Para un producto nuevo: `mdr.py nueva-comunicacion <slug>` (slug corto, sin espacios).
+
+### Paso 1. Rellenar: dos modos que se combinan
+
+**Modo ingesta (preferente).** La persona sube documentación (protocolo, memoria del proyecto, README del repositorio, informe de validación, artículo, EIPD, análisis de riesgos…):
+
+1. Léela entera.
+2. Recorre los `campos` pendientes de **todas** las plantillas y rellena todo lo que el documento sustente, con `[[REVISAR]]`.
+3. Anota la fuente.
+4. Informa de qué campos has rellenado y qué contradicciones has detectado.
+
+**Modo entrevista.** Para lo que la documentación no cubre:
+
+1. Pregunta por orden de **prioridad** (cabecera `prioridad`: 1 = se presenta a la AEMPS; 2 = documentación que debe existir y entregarse en 15 días si se pide; 3 = registros de funcionamiento).
+2. Agrupa las preguntas por tema; **máximo 5 por turno**.
+3. Usa el texto de `pregunta` de la cabecera, adaptado al contexto.
+4. Ofrece siempre la alternativa: "o súbeme un documento que lo recoja".
+
+### Paso 2. Informe de pendientes
+
+Tras cada ronda, ejecuta `mdr.py estado` y resume a la persona:
+
+- el porcentaje completo por capa y por prioridad;
+- los pendientes obligatorios de prioridad 1;
+- los campos en `REVISAR` que esperan confirmación;
+- las incoherencias (p. ej. la finalidad de COM-01 no coincide con la de la ficha, o métricas distintas entre COM-31 y COM-41).
+
+### Paso 3. Generación
+
+`mdr.py generar <slug>` crea `salida/` con los documentos resueltos (variables sustituidas, sin cabeceras) en Markdown y, si hay pandoc, en DOCX. Los marcadores pendientes se mantienen visibles: **un documento con pendientes no está listo para firmar**.
+
+## 5. Reglas de contenido
+
+- **No inventes.** Ni métricas, ni fechas, ni nombres, ni normas aplicadas, ni resultados. Si falta, queda pendiente.
+- **No rebajes el rigor para cerrar campos.** Una justificación débil (p. ej. de "no hay alternativa en el mercado") se señala como débil.
+- **Coherencia.** La finalidad prevista, la clase, la población, los usuarios y la versión deben ser idénticos en todos los documentos (vienen de la ficha).
+- **IA.** Si el producto incluye modelos de aprendizaje automático, COM-30, COM-31 y COM-71 son obligatorios. Si es software determinista, márcalos NO APLICA con motivo.
+- **Cambios.** Cualquier cambio tras la comunicación (reentrenamiento, nueva variable, nueva población, cambio de umbral) se registra en COM-61 y puede requerir actualizar la comunicación a la AEMPS (RD art. 9.10).
+- **Idioma:** español. Referencias en formato APA.

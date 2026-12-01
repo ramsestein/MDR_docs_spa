@@ -1,0 +1,213 @@
+# Registro de requisitos aplicables a un producto sanitario de software/IA in-house (clase I o IIa) en España.
+# Cada plantilla declara en su cabecera qué requisitos cubre (campo `requisitos`).
+# `mdr.py trazabilidad` comprueba que todos están cubiertos y genera normativa/MATRIZ_TRAZABILIDAD.md.
+#
+# capa: institucional | comunicacion | ambas
+
+# --- Reglamento (UE) 2017/745 (MDR), art. 5.5 ---
+- id: MDR-5.5
+  fuente: "MDR art. 5.5 (encabezado)"
+  resumen: "Los productos in-house deben cumplir los requisitos generales de seguridad y funcionamiento (RGSF) del anexo I"
+  capa: comunicacion
+- id: MDR-5.5-a
+  fuente: "MDR art. 5.5.a"
+  resumen: "Los productos no se transfieren a otra entidad jurídica"
+  capa: ambas
+- id: MDR-5.5-b
+  fuente: "MDR art. 5.5.b"
+  resumen: "Fabricación y uso bajo un sistema de gestión de la calidad adecuado"
+  capa: institucional
+- id: MDR-5.5-c
+  fuente: "MDR art. 5.5.c"
+  resumen: "Justificación de que las necesidades del grupo de pacientes no pueden satisfacerse (o no con el nivel de rendimiento adecuado) con un producto equivalente del mercado"
+  capa: comunicacion
+- id: MDR-5.5-d
+  fuente: "MDR art. 5.5.d"
+  resumen: "Facilitar a la autoridad competente, cuando lo solicite, información sobre el uso de los productos"
+  capa: institucional
+- id: MDR-5.5-e
+  fuente: "MDR art. 5.5.e"
+  resumen: "Declaración pública: nombre y dirección del centro, datos para identificar los productos, declaración de cumplimiento de los RGSF (o cuáles no se cumplen plenamente y por qué)"
+  capa: institucional
+- id: MDR-5.5-f
+  fuente: "MDR art. 5.5.f"
+  resumen: "Documentación sobre instalaciones, proceso de fabricación, diseño y datos de rendimiento, incluida la finalidad prevista, suficientemente detallada para que la autoridad compruebe el cumplimiento de los RGSF"
+  capa: comunicacion
+- id: MDR-5.5-g
+  fuente: "MDR art. 5.5.g"
+  resumen: "Medidas para que todos los productos se fabriquen conforme a la documentación"
+  capa: ambas
+- id: MDR-5.5-h
+  fuente: "MDR art. 5.5.h"
+  resumen: "Revisar la experiencia adquirida con el uso clínico y adoptar las acciones correctivas necesarias"
+  capa: ambas
+- id: MDR-ANEXO-I
+  fuente: "MDR anexo I"
+  resumen: "Requisitos generales de seguridad y funcionamiento (incl. 17 sistemas electrónicos programables y 23 información)"
+  capa: comunicacion
+
+# --- MDR art. 10.9 como modelo de SGC (MDCG 2023-1) ---
+- id: SGC-a
+  fuente: "MDR art. 10.9.a (modelo MDCG 2023-1)"
+  resumen: "Estrategia de cumplimiento normativo, incluida la gestión de las modificaciones"
+  capa: institucional
+- id: SGC-b
+  fuente: "MDR art. 10.9.b"
+  resumen: "Identificación de los RGSF aplicables y de las opciones para cumplirlos"
+  capa: ambas
+- id: SGC-c
+  fuente: "MDR art. 10.9.c"
+  resumen: "Responsabilidad de la dirección"
+  capa: institucional
+- id: SGC-d
+  fuente: "MDR art. 10.9.d"
+  resumen: "Gestión de recursos, incluida la selección y el control de proveedores"
+  capa: institucional
+- id: SGC-e
+  fuente: "MDR art. 10.9.e; anexo I sección 3"
+  resumen: "Gestión de riesgos"
+  capa: ambas
+- id: SGC-f
+  fuente: "MDR art. 10.9.f"
+  resumen: "Evaluación clínica (adaptada: validación clínica y seguimiento de la experiencia clínica)"
+  capa: ambas
+- id: SGC-g
+  fuente: "MDR art. 10.9.g"
+  resumen: "Realización del producto: planificación, diseño, desarrollo, producción y servicio"
+  capa: ambas
+- id: SGC-i
+  fuente: "MDR art. 10.9.i"
+  resumen: "Seguimiento tras la puesta en servicio"
+  capa: ambas
+- id: SGC-j
+  fuente: "MDR art. 10.9.j"
+  resumen: "Comunicación con la autoridad competente y los usuarios"
+  capa: institucional
+- id: SGC-k
+  fuente: "MDR art. 10.9.k"
+  resumen: "Notificación de incidentes graves y acciones correctivas de seguridad"
+  capa: institucional
+- id: SGC-l
+  fuente: "MDR art. 10.9.l"
+  resumen: "Acciones correctivas y preventivas y verificación de su eficacia"
+  capa: institucional
+- id: SGC-m
+  fuente: "MDR art. 10.9.m"
+  resumen: "Seguimiento y medición, análisis de datos y mejora"
+  capa: institucional
+
+# --- Real Decreto 192/2023 ---
+- id: RD-9.1
+  fuente: "RD 192/2023 art. 9.1"
+  resumen: "Solo hospitales (RD 1277/2003) pueden fabricar in-house"
+  capa: institucional
+- id: RD-9.3
+  fuente: "RD 192/2023 art. 9.3"
+  resumen: "Prohibido fabricar in-house productos de clase IIb, III e implantables"
+  capa: comunicacion
+- id: RD-9.4
+  fuente: "RD 192/2023 art. 9.4"
+  resumen: "Prohibida la subcontratación de cualquier actividad de fabricación"
+  capa: ambas
+- id: RD-9.5
+  fuente: "RD 192/2023 art. 9.5"
+  resumen: "Designar persona responsable de los procedimientos y comunicarla a la AEMPS"
+  capa: institucional
+- id: RD-9.6-7
+  fuente: "RD 192/2023 art. 9.6 y 9.7"
+  resumen: "Prohibida la venta al público y la venta o cesión a terceros"
+  capa: ambas
+- id: RD-9.8
+  fuente: "RD 192/2023 art. 9.8"
+  resumen: "Comunicación previa a la AEMPS con persona responsable, declaración 5.5.e y documentación 5.5.c, d y f"
+  capa: comunicacion
+- id: RD-9.10
+  fuente: "RD 192/2023 art. 9.10"
+  resumen: "Comunicar a la AEMPS cualquier modificación de los datos y el cese de la actividad"
+  capa: ambas
+- id: RD-35.2
+  fuente: "RD 192/2023 art. 35.2"
+  resumen: "Los profesionales notifican los incidentes graves a la AEMPS"
+  capa: institucional
+- id: RD-35.3
+  fuente: "RD 192/2023 art. 35.3"
+  resumen: "El centro designa responsable de vigilancia y lo comunica a autoridades sanitarias y AEMPS"
+  capa: institucional
+
+# --- Instrucción AEMPS sobre comunicación de fabricación in-house ---
+- id: AEMPS-5.1
+  fuente: "Instrucción AEMPS, apdo. 5.1"
+  resumen: "Documentación de la instalación (para software: infraestructura, entornos, equipos)"
+  capa: ambas
+- id: AEMPS-5.2
+  fuente: "Instrucción AEMPS, apdo. 5.2"
+  resumen: "Documentación del proceso de fabricación: procedimientos del SGC, gestión de riesgos, diseño y validación del software, trazabilidad, proveedores, archivo"
+  capa: ambas
+- id: AEMPS-5.3
+  fuente: "Instrucción AEMPS, apdo. 5.3"
+  resumen: "Datos de diseño y rendimiento: descripción, finalidad, principio de funcionamiento, RGSF y normas, datos preclínicos/clínicos, ciberseguridad, etiquetado e instrucciones"
+  capa: comunicacion
+- id: AEMPS-5.4
+  fuente: "Instrucción AEMPS, apdo. 5.4"
+  resumen: "Seguimiento de la experiencia clínica: incidentes, reclamaciones, CAPA, vigilancia continua de equivalentes con marcado CE y evaluación anual del beneficio y de la necesidad de seguir fabricando"
+  capa: ambas
+- id: AEMPS-VIG
+  fuente: "Instrucción AEMPS, apdo. 5 (vigilancia)"
+  resumen: "Incidentes graves por NotificaPS indicando que es in-house; acciones correctivas de seguridad previstas comunicadas antes a psvigilancia@aemps.es"
+  capa: institucional
+- id: AEMPS-12-A
+  fuente: "Instrucción AEMPS, apdo. 12.A"
+  resumen: "Alta del hospital en la aplicación: coordinador, persona responsable y declaración pública única (anexo I) mantenida al día"
+  capa: institucional
+- id: AEMPS-12-B
+  fuente: "Instrucción AEMPS, apdo. 12.B y 10"
+  resumen: "Comunicación por servicio y producto: datos de instalación, servicio, producto; justificación de no alternativa; descripción; declaración de disponibilidad (anexo II); justificante de tasa"
+  capa: comunicacion
+- id: AEMPS-12-CE
+  fuente: "Instrucción AEMPS, apdo. 12.C y 12.E"
+  resumen: "Modificaciones y cese se comunican en la aplicación; la AEMPS decide si un cambio requiere nueva comunicación"
+  capa: ambas
+- id: AEMPS-TASA
+  fuente: "Instrucción AEMPS, apdo. 10; Ley de tasas (epígrafe vigente)"
+  resumen: "Tasa por comunicación; presentar en el mes siguiente al pago"
+  capa: comunicacion
+- id: AEMPS-ANEXO-I
+  fuente: "Instrucción AEMPS, anexo I"
+  resumen: "Modelo de declaración pública: hospital, dirección, forma y lugar de publicación, tabla de productos, firma de la persona responsable"
+  capa: institucional
+- id: AEMPS-ANEXO-II
+  fuente: "Instrucción AEMPS, anexo II"
+  resumen: "Modelo de declaración de disponibilidad de la documentación 5.1-5.4, entrega en 15 días"
+  capa: comunicacion
+- id: AEMPS-ANEXO-III
+  fuente: "Instrucción AEMPS, anexo III"
+  resumen: "Lista de comprobación de RGSF: aplicable sí/no, justificación y métodos, documentos y localización"
+  capa: comunicacion
+
+# --- Reglamento (UE) 2024/1689 (AI Act) ---
+- id: AIA-6.1
+  fuente: "AI Act art. 6.1; MDCG 2025-6"
+  resumen: "Justificar que el producto in-house (sin organismo notificado) no es sistema de IA de alto riesgo por el art. 6.1"
+  capa: comunicacion
+- id: AIA-5
+  fuente: "AI Act art. 5"
+  resumen: "Ausencia de prácticas de IA prohibidas"
+  capa: comunicacion
+- id: AIA-4
+  fuente: "AI Act art. 4"
+  resumen: "Alfabetización en IA del personal que opera o usa el sistema"
+  capa: ambas
+- id: AIA-50
+  fuente: "AI Act art. 50"
+  resumen: "Obligaciones de transparencia cuando apliquen (interacción con personas, contenido generado)"
+  capa: comunicacion
+
+# --- Protección de datos ---
+- id: RGPD-35
+  fuente: "RGPD art. 35; LOPDGDD"
+  resumen: "Evaluación de impacto en protección de datos cuando proceda; base jurídica del tratamiento"
+  capa: comunicacion
+- id: RGPD-25-32
+  fuente: "RGPD arts. 25 y 32; ENS"
+  resumen: "Protección de datos desde el diseño y seguridad del tratamiento"
+  capa: comunicacion

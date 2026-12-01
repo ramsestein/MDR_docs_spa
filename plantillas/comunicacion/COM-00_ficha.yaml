@@ -1,0 +1,43 @@
+# Ficha de la comunicación: fuente única de los datos del producto.
+# Una comunicación = un producto (o grupo de productos similares) de un servicio.
+# null = pendiente. Si no aplica: "NO APLICA: <motivo>".
+# Los documentos la citan como {{producto.nombre}}, {{comunicacion.servicio}}, etc.
+
+producto:
+  nombre: null                  # Nombre del producto
+  version: null                 # Versión que se pone en servicio (p. ej. 1.0.0)
+  identificador: null           # Referencia interna (código, repositorio)
+  tipo: null                    # p. ej. "Software sanitario independiente (MDSW)"
+  usa_ia: null                  # true/false: ¿incluye modelos de aprendizaje automático?
+  descripcion_breve: null       # Una o dos frases
+  finalidad_prevista: null      # Texto exacto de la finalidad prevista (se repite tal cual en todos los documentos)
+  indicaciones: null
+  contraindicaciones: null      # o limitaciones de uso
+  grupo_pacientes: null         # Población diana
+  usuarios_previstos: null      # Perfil profesional de los usuarios
+  entorno_uso: null             # Servicio, unidad, momento asistencial
+  clase: null                   # "I" o "IIa" (otro valor = fuera de alcance)
+  regla_clasificacion: null     # p. ej. "Regla 11, apartado a"
+  justificacion_clase: null     # Breve; el detalle va en COM-10
+  clase_seguridad_software: null  # A, B o C (IEC 62304)
+  implantable: false            # Debe ser false
+  rgsf_cumplidos_plenamente: null  # true/false (sale de COM-11)
+  rgsf_no_cumplidos: null       # Numeración y justificación, o "NO APLICA: todos cumplidos"
+
+comunicacion:
+  servicio: null                # Servicio del hospital que fabrica y utiliza el producto
+  responsable_servicio: null    # Persona de contacto del servicio
+  usuario_aplicacion: null      # Usuario que presenta la comunicación en la aplicación de la AEMPS
+  unidades_estimadas: null      # Estimación del uso (p. ej. pacientes/año o instalaciones), con justificación en COM-02
+  fecha_prevista_puesta_servicio: null
+  fecha_pago_tasa: null         # La comunicación debe presentarse en el mes siguiente
+  fecha_presentacion: null
+  numero_comunicacion: null     # Asignado por la aplicación
+  estado: "en preparación"      # en preparación | presentada | modificada | cesada
+  subcontratacion: false        # Debe ser false (RD 192/2023 art. 9.4)
+  uso_exclusivo_entidad: true   # Debe ser true (MDR 5.5.a)
+
+equipo:
+  responsable_tecnico: null     # Responsable del desarrollo del producto
+  responsable_clinico: null     # Responsable clínico (valida la finalidad y el uso)
+  miembros: null                # Lista de personas y rol (todas de la misma entidad jurídica)
