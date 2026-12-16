@@ -12,7 +12,7 @@
   armonizada_mdr: true
   certificable: true
   rol: "Referencia del SGC in-house (modelo del art. 10.9 MDR). Certificación voluntaria."
-  plantillas: [INS-01, PR-01, PR-02, PR-03, PR-04, PR-07, PR-08, PR-09, PR-10, PR-11, PR-12]
+  plantillas: [INS-01, PR-01, PR-02, PR-03, PR-04, PR-07, PR-08, PR-09, PR-10, PR-11, PR-12, PR-15, PR-16, COM-05]
 
 - id: ISO14971
   titulo: "UNE-EN ISO 14971:2020 (EN ISO 14971:2019 + A11:2021) Aplicación de la gestión de riesgos a los productos sanitarios"

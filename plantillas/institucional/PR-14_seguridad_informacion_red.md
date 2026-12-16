@@ -4,9 +4,10 @@ titulo: Seguridad de la información y gestión de riesgos de la red TI con prod
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [IEC80001-1-ORG, ENS-SIS, IEC81001-5-1-REL, RGPD-25-32]
+requisitos: [IEC80001-1-ORG, ENS-SIS, IEC81001-5-1-REL, RGPD-25-32, ISO13485-7.5.10]
 campos:
   - id: PR14.marco_seguridad
+    cubre: [ISO13485-7.5.10]
     pregunta: "¿Qué marco de seguridad de la información tiene el hospital (ENS y su categoría, ISO 27001, política de seguridad)? ¿Está certificado?"
     obligatorio: true
     evidencias: [certificado ENS, certificado ISO 27001, política de seguridad]

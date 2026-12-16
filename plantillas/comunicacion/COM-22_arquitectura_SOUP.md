@@ -4,13 +4,14 @@ titulo: Arquitectura del software, entorno de ejecución y SOUP
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-g, SGC-d, AEMPS-5.1, AEMPS-5.2, MDR-ANEXO-I, IEC62304-5.3, IEC62304-5.4-5.5, IEC81001-5-1-REL]
+requisitos: [SGC-g, SGC-d, AEMPS-5.1, AEMPS-5.2, MDR-ANEXO-I, IEC62304-5.3, IEC62304-5.4-5.5, IEC81001-5-1-REL, ISO13485-7.4.3, ISO13485-7.5.3]
 campos:
   - id: COM22.arquitectura
     pregunta: "Describe la arquitectura: componentes, flujo de datos desde la fuente (HCE, monitores…) hasta la presentación al usuario. ¿Hay un diagrama?"
     obligatorio: true
     evidencias: [diagrama de arquitectura]
   - id: COM22.entorno
+    cubre: [ISO13485-7.5.3]
     pregunta: "¿Dónde y cómo corre en producción (servidor, contenedor, nube y región), con qué requisitos mínimos de hardware y red?"
     obligatorio: true
     evidencias: [documentación de despliegue]
@@ -19,6 +20,7 @@ campos:
     obligatorio: true
     evidencias: [documentación de diseño]
   - id: COM22.soup
+    cubre: [ISO13485-7.4.3]
     pregunta: "Lista de SOUP: librerías, frameworks, modelos preentrenados y servicios de terceros, con versión, función y riesgo asociado. (Puede salir del fichero de dependencias.)"
     obligatorio: true
     evidencias: [requirements.txt, package.json, SBOM]

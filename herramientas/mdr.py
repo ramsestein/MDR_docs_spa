@@ -8,6 +8,7 @@ Uso:
   python3 herramientas/mdr.py estado [institucional|<slug>]
   python3 herramientas/mdr.py generar [institucional|<slug>]
   python3 herramientas/mdr.py trazabilidad
+  python3 herramientas/mdr.py autoauditoria [institucional|<slug>]
 """
 from __future__ import annotations
 
@@ -35,7 +36,8 @@ RE_PEND = re.compile(r"\[\[PENDIENTE\s+([\w.\-]+)\s*\]\]")
 RE_REV = re.compile(r"\[\[REVISAR\s+([\w.\-]+)\s*\]\]")
 RE_NA = re.compile(r"\[\[NO APLICA\s+([\w.\-]+)\s*(?::\s*([^\]]*))?\]\]")
 RE_VAR = re.compile(r"\{\{\s*([\w.]+)\s*\}\}")
-VARS_ESPECIALES = {"tabla_productos"}
+RE_CUBRE = re.compile(r"<!--\s*cubre:\s*([^>]*?)\s*-->")
+VARS_ESPECIALES = {"tabla_productos", "tabla_aplicabilidad_iso13485"}
 
 
 # ---------------------------------------------------------------- utilidades
@@ -52,6 +54,26 @@ def cargar_yaml(ruta: Path) -> dict:
     if not ruta.exists():
         return {}
     return yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}
+
+
+def cargar_requisitos() -> list[dict]:
+    return yaml.safe_load(REQUISITOS.read_text(encoding="utf-8")) or []
+
+
+def cobertura_doc(fm: dict, cuerpo: str) -> dict[str, list[str]]:
+    """Requisitos cubiertos a nivel de campo (`cubre` en la cabecera) o de texto fijo (ancla en el cuerpo).
+
+    Devuelve {requisito: [lugares]}: el id del campo, o 'texto' si es un ancla en el cuerpo.
+    """
+    out: dict[str, list[str]] = {}
+    for c in fm.get("campos", []) or []:
+        for r in c.get("cubre", []) or []:
+            out.setdefault(r, []).append(c["id"])
+    for m in RE_CUBRE.findall(cuerpo):
+        for r in (x.strip() for x in m.split(",")):
+            if r:
+                out.setdefault(r, []).append("texto")
+    return out
 
 
 def aplanar(d: dict, pref: str = "") -> dict:
@@ -281,11 +303,27 @@ def tabla_productos() -> str:
     return "\n".join(filas)
 
 
+ETIQ_APLIC = {"aplica": "Aplica", "adaptada": "Aplica adaptada", "no_aplica": "No aplica"}
+
+
+def tabla_aplicabilidad_iso13485() -> str:
+    filas = ["| Requisito | Contenido | Aplicabilidad | Justificación |", "|---|---|---|---|"]
+    for r in cargar_requisitos():
+        if not r["id"].startswith("ISO13485-"):
+            continue
+        filas.append(f"| {r['fuente'].replace('ISO 13485 ', '')} | {r['resumen']} | "
+                     f"{ETIQ_APLIC.get(r.get('aplicabilidad', 'aplica'), r.get('aplicabilidad'))} | "
+                     f"{r.get('justificacion') or '—'} |")
+    return "\n".join(filas)
+
+
 def resolver_variables(cuerpo: str, ficha: dict) -> str:
     def sust(m):
         k = m.group(1)
         if k == "tabla_productos":
             return tabla_productos()
+        if k == "tabla_aplicabilidad_iso13485":
+            return tabla_aplicabilidad_iso13485()
         v = ficha.get(k)
         return f"[[PENDIENTE ficha:{k}]]" if es_pendiente(v) else fmt_valor(v)
     return RE_VAR.sub(sust, cuerpo)
@@ -302,11 +340,12 @@ def cmd_generar(args) -> None:
         salida.mkdir(exist_ok=True)
         n = 0
         for p in sorted(d.glob("*.md")):
-            if p.name == "ESTADO.md":
+            if p.name in ("ESTADO.md", "AUTOAUDITORIA.md"):
                 continue
             fm, cuerpo = leer_md(p)
             texto = resolver_variables(cuerpo, ficha).lstrip()
             texto = re.sub(r"^> Nota para el agente:.*$", "", texto, flags=re.M)
+            texto = RE_CUBRE.sub("", texto)
             destino = salida / p.name
             destino.write_text(texto, encoding="utf-8")
             if pandoc:
@@ -316,42 +355,91 @@ def cmd_generar(args) -> None:
 
 
 # ---------------------------------------------------------------- trazabilidad
-def cmd_trazabilidad(_args) -> None:
-    reqs = yaml.safe_load(REQUISITOS.read_text(encoding="utf-8"))
-    ids = {r["id"]: r for r in reqs}
-    cobertura: dict[str, list[str]] = {i: [] for i in ids}
-    desconocidos, problemas = [], []
+def plantillas_info() -> list[tuple[Path, dict, str]]:
+    out = []
     for p in sorted(PLANTILLAS.rglob("*.md")):
         fm, cuerpo = leer_md(p)
-        if not fm:
-            continue
-        for r in fm.get("requisitos", []) or []:
+        if fm:
+            out.append((p, fm, cuerpo))
+    return out
+
+
+def cmd_trazabilidad(_args) -> None:
+    reqs = cargar_requisitos()
+    ids = {r["id"]: r for r in reqs}
+    cobertura: dict[str, list[str]] = {i: [] for i in ids}   # documentos que declaran el requisito
+    campos_de: dict[str, list[str]] = {i: [] for i in ids}   # "DOC (campo, texto)" para nivel: campo
+    desconocidos, problemas = [], []
+    tiene_tabla = False
+    for _p, fm, cuerpo in plantillas_info():
+        did = fm["id"]
+        decl = fm.get("requisitos", []) or []
+        for r in decl:
             if r in cobertura:
-                cobertura[r].append(fm["id"])
+                cobertura[r].append(did)
             else:
-                desconocidos.append(f"{fm['id']}: {r}")
+                desconocidos.append(f"{did}: {r}")
+        cub = cobertura_doc(fm, cuerpo)
+        for r, lugares in cub.items():
+            if r not in ids:
+                desconocidos.append(f"{did}: cubre {r}")
+                continue
+            campos_de[r].append(f"{did} ({', '.join(sorted(set(lugares)))})")
+            if r not in decl:
+                problemas.append(f"{did}: cubre {r} pero no lo declara en `requisitos`")
+        for r in decl:
+            if r in ids and ids[r].get("nivel") == "campo" and r not in cub:
+                problemas.append(f"{did}: declara {r} (nivel campo) pero ningún campo ni texto lo cubre")
+        if "tabla_aplicabilidad_iso13485" in cuerpo:
+            tiene_tabla = True
         if fm.get("tipo") != "formulario":
-            decl = {c["id"] for c in fm.get("campos", []) or []}
+            decl_c = {c["id"] for c in fm.get("campos", []) or []}
             marc = set(RE_PEND.findall(cuerpo))
-            for c in decl - marc:
-                problemas.append(f"{fm['id']}: campo {c} sin marcador PENDIENTE en el cuerpo")
-            for c in marc - decl:
-                problemas.append(f"{fm['id']}: marcador {c} sin campo en la cabecera")
+            for c in decl_c - marc:
+                problemas.append(f"{did}: campo {c} sin marcador PENDIENTE en el cuerpo")
+            for c in marc - decl_c:
+                problemas.append(f"{did}: marcador {c} sin campo en la cabecera")
+    for i, r in ids.items():
+        if r.get("aplicabilidad") in ("adaptada", "no_aplica") and not r.get("justificacion"):
+            problemas.append(f"requisitos.yaml {i}: aplicabilidad '{r['aplicabilidad']}' sin justificación")
     # catálogo de normas: las plantillas citadas deben existir
     normas_ruta = RAIZ / "normativa" / "normas.yaml"
-    ids_plantillas = {leer_md(p)[0].get("id") for p in PLANTILLAS.rglob("*.md")}
+    ids_plantillas = {fm.get("id") for _p, fm, _c in plantillas_info()}
     if normas_ruta.exists():
         for n in yaml.safe_load(normas_ruta.read_text(encoding="utf-8")) or []:
             for pl in n.get("plantillas", []) or []:
                 if pl not in ids_plantillas:
                     problemas.append(f"normas.yaml {n['id']}: plantilla inexistente {pl}")
 
+    def cubierto(i: str) -> bool:
+        r = ids[i]
+        if r.get("nivel") == "campo":
+            if r.get("aplicabilidad") == "no_aplica":
+                return tiene_tabla
+            return bool(campos_de[i])
+        return bool(cobertura[i])
+
     titulos = {"legal": "Requisitos legales (vinculantes)", "norma": "Normas técnicas (estado de la técnica)",
                "guia": "Guías regulatorias y de buenas prácticas", "reporting": "Guías de comunicación de resultados"}
     L = ["# Matriz de trazabilidad requisito → documento", "",
-         "Generada con `python3 herramientas/mdr.py trazabilidad`. No editar a mano.", ""]
+         "Generada con `python3 herramientas/mdr.py trazabilidad`. No editar a mano.", "",
+         "Los requisitos de ISO 13485 se comprueban a nivel de campo: cada subcláusula debe estar cubierta por un "
+         "campo concreto (`cubre` en la cabecera) o por texto fijo del procedimiento (ancla `<!-- cubre: … -->`).", ""]
+    iso = [(i, r) for i, r in ids.items() if i.startswith("ISO13485-")]
+    if iso:
+        L += ["## ISO 13485 por subcláusulas", "",
+              "| Requisito | Fuente | Resumen | Aplicabilidad in-house | Cubierto por (documento y campo) |",
+              "|---|---|---|---|---|"]
+        for i, r in iso:
+            ap = ETIQ_APLIC.get(r.get("aplicabilidad", "aplica"), r.get("aplicabilidad"))
+            if r.get("aplicabilidad") == "no_aplica":
+                docs = "INS-01 §2.1 (justificado)" if tiene_tabla else "**SIN JUSTIFICAR**"
+            else:
+                docs = "; ".join(campos_de[i]) or "**SIN CUBRIR**"
+            L.append(f"| {i} | {r['fuente']} | {r['resumen']} | {ap} | {docs} |")
+        L.append("")
     for tipo, titulo in titulos.items():
-        filas = [(i, r) for i, r in ids.items() if r.get("tipo", "legal") == tipo]
+        filas = [(i, r) for i, r in ids.items() if r.get("tipo", "legal") == tipo and not i.startswith("ISO13485-")]
         if not filas:
             continue
         L += [f"## {titulo}", "", "| Requisito | Fuente | Resumen | Capa | Documentos |", "|---|---|---|---|---|"]
@@ -360,9 +448,9 @@ def cmd_trazabilidad(_args) -> None:
             L.append(f"| {i} | {r['fuente']} | {r['resumen']} | {r['capa']} | {docs} |")
         L.append("")
     (RAIZ / "normativa" / "MATRIZ_TRAZABILIDAD.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    sin = [i for i, v in cobertura.items() if not v]
-    print(f"Requisitos: {len(ids)} · sin cubrir: {len(sin)} · ids desconocidos: {len(desconocidos)} · "
-          f"problemas de plantilla: {len(problemas)}")
+    sin = [i for i in ids if not cubierto(i)]
+    print(f"Requisitos: {len(ids)} (ISO 13485 por subcláusula: {len(iso)}) · sin cubrir: {len(sin)} · "
+          f"ids desconocidos: {len(desconocidos)} · problemas de plantilla: {len(problemas)}")
     for x in sin:
         print("  SIN CUBRIR:", x)
     for x in desconocidos:
@@ -371,6 +459,140 @@ def cmd_trazabilidad(_args) -> None:
         print("  PLANTILLA:", x)
     if sin or desconocidos or problemas:
         sys.exit(1)
+
+
+# ---------------------------------------------------------------- autoauditoría
+CLASE_PROPUESTA = {"SIN EVIDENCIA": "Mayor (propuesta)", "INCOMPLETO": "Menor (propuesta)",
+                   "NO APLICA DISCUTIBLE": "Menor (propuesta); revisar §4.2.2"}
+ORDEN_ESTADO = ["SIN EVIDENCIA", "INCOMPLETO", "NO APLICA DISCUTIBLE", "POR CONFIRMAR",
+                "DOCUMENTADO", "NO APLICA"]
+
+
+def evidencias_expediente(dirs: list[Path]) -> dict[str, list[tuple[str, str, str]]]:
+    """{requisito: [(doc, lugar, estado)]} leyendo los documentos rellenados de los expedientes."""
+    out: dict[str, list[tuple[str, str, str]]] = {}
+    for d in dirs:
+        for p in sorted(d.glob("*.md")):
+            if p.name in ("ESTADO.md", "AUTOAUDITORIA.md"):
+                continue
+            fm, cuerpo = leer_md(p)
+            if not fm:
+                continue
+            pend = set(RE_PEND.findall(cuerpo))
+            rev = set(RE_REV.findall(cuerpo))
+            na = {m[0]: m[1] for m in RE_NA.findall(cuerpo)}
+            formulario = fm.get("tipo") == "formulario"
+            for r, lugares in cobertura_doc(fm, cuerpo).items():
+                for lugar in lugares:
+                    if lugar == "texto":
+                        estado = "formulario" if formulario else "texto fijo"
+                    elif lugar in pend:
+                        estado = "pendiente"
+                    elif lugar in rev:
+                        estado = "revisar"
+                    elif lugar in na:
+                        estado = "no aplica: " + (na[lugar] or "sin motivo")
+                    else:
+                        estado = "completo"
+                    out.setdefault(r, []).append((fm.get("id", p.stem), lugar, estado))
+    return out
+
+
+def evaluar_requisito(r: dict, ev: list[tuple[str, str, str]]) -> str:
+    if r.get("aplicabilidad") == "no_aplica":
+        return "NO APLICA"
+    campos = [e for e in ev if e[2] not in ("texto fijo", "formulario")]
+    if not ev:
+        return "SIN EVIDENCIA"
+    if campos and all(e[2].startswith("no aplica") for e in campos):
+        return "NO APLICA DISCUTIBLE"
+    if campos:
+        pend = [e for e in campos if e[2] == "pendiente"]
+        if len(pend) == len(campos):
+            return "SIN EVIDENCIA"
+        if pend:
+            return "INCOMPLETO"
+        if any(e[2] == "revisar" for e in campos):
+            return "POR CONFIRMAR"
+    return "DOCUMENTADO"
+
+
+def autoauditoria(slug: str | None) -> tuple[str, dict]:
+    dirs = [DIR_INST] + ([DIR_COMS / slug] if slug else [])
+    reqs = [r for r in cargar_requisitos() if r["id"].startswith("ISO13485-")]
+    if not slug:
+        reqs = [r for r in reqs if r.get("capa") in ("institucional", "ambas")]
+    ev = evidencias_expediente([d for d in dirs if d.exists()])
+    filas = [(r, evaluar_requisito(r, ev.get(r["id"], [])), ev.get(r["id"], [])) for r in reqs]
+    nombre = slug or "institucional"
+    cuenta = {e: sum(1 for f in filas if f[1] == e) for e in ORDEN_ESTADO}
+    L = [f"# Autoauditoría ISO 13485 · {nombre}", "",
+         "Simulacro generado con `mdr.py autoauditoria`. Compara cada subcláusula de ISO 13485 con los campos "
+         "del expediente que la cubren. **No sustituye la auditoría interna (PR-15)**: no la hace una persona "
+         "independiente ni comprueba registros sobre el terreno. Las clases propuestas son orientativas; las "
+         "decide quien audita.", "",
+         "| Estado | Nº | Significado |", "|---|---|---|",
+         f"| SIN EVIDENCIA | {cuenta['SIN EVIDENCIA']} | Ningún campo que cubra el requisito está rellenado (o falta el documento) |",
+         f"| INCOMPLETO | {cuenta['INCOMPLETO']} | Parte de los campos que lo cubren siguen pendientes |",
+         f"| NO APLICA DISCUTIBLE | {cuenta['NO APLICA DISCUTIBLE']} | Se ha marcado NO APLICA un campo de un requisito que aplica |",
+         f"| POR CONFIRMAR | {cuenta['POR CONFIRMAR']} | Rellenado por el agente, falta la confirmación humana (REVISAR) |",
+         f"| DOCUMENTADO | {cuenta['DOCUMENTADO']} | Documentado; falta comprobar que se aplica (registros) |",
+         f"| NO APLICA | {cuenta['NO APLICA']} | Excluido con justificación en INS-01 §2.1 |", ""]
+    if not slug:
+        L += ["Solo se evalúan los requisitos institucionales. Para un producto: `mdr.py autoauditoria <slug>`.", ""]
+    L += ["## Resultado por subcláusula", "",
+          "| Requisito | Aplicabilidad | Estado | Evidencia en el expediente |", "|---|---|---|---|"]
+    for r, est, e in sorted(filas, key=lambda f: ORDEN_ESTADO.index(f[1])):
+        evid = "; ".join(f"{d}·{lugar} ({s})" for d, lugar, s in e) or "—"
+        L.append(f"| {r['fuente'].replace('ISO 13485 ', '')} | "
+                 f"{ETIQ_APLIC.get(r.get('aplicabilidad', 'aplica'))} | {est} | {evid} |")
+    L.append("")
+    hall = [(r, est, e) for r, est, e in filas if est in CLASE_PROPUESTA]
+    L += ["## Registro provisional de no conformidades", ""]
+    if not hall:
+        L += ["Sin hallazgos documentales. Queda verificar la implantación (sección siguiente).", ""]
+    for n, (r, est, e) in enumerate(hall, 1):
+        if not e:
+            obj = "No hay en el expediente ningún documento que cubra este requisito."
+        elif est == "NO APLICA DISCUTIBLE":
+            obj = "; ".join(f"{d}, campo {lugar}: {s}" for d, lugar, s in e if s.startswith("no aplica"))
+        else:
+            obj = "; ".join(f"{d}, campo {lugar}: {s}" for d, lugar, s in e
+                            if s == "pendiente" or s.startswith("no aplica"))
+        L += [f"### AUTO-{n:02d} · {r['fuente']} · {CLASE_PROPUESTA[est]}", "",
+              f"- **Situación:** el expediente no documenta lo que exige {r['fuente']}"
+              + (" o declara que no aplica sin que la exclusión esté prevista." if est == "NO APLICA DISCUTIBLE" else "."),
+              f"- **Requisito:** {r['resumen']}.",
+              f"- **Evidencia objetiva:** {obj}",
+              f"- **Pregunta del auditor:** {r.get('pregunta_auditor') or '—'}", ""]
+    ver = [(r, est) for r, est, _ in filas if est in ("DOCUMENTADO", "POR CONFIRMAR")]
+    if ver:
+        L += ["## Verificación de la implantación", "",
+              "Lo documentado hay que demostrarlo con registros. Preguntas para la entrevista:", ""]
+        L += [f"- **{r['fuente']}** ({est.lower()}): {r.get('pregunta_auditor')}" for r, est in ver
+              if r.get("pregunta_auditor")]
+        L.append("")
+    return "\n".join(L), cuenta
+
+
+def cmd_autoauditoria(args) -> None:
+    if not DIR_INST.exists():
+        sys.exit("Falta el expediente institucional (mdr.py nuevo-institucional): el SGC se audita desde ahí.")
+    if args.destino in (None, "todo"):
+        slugs = sorted(p.name for p in DIR_COMS.iterdir() if p.is_dir()) if DIR_COMS.exists() else []
+        destinos = slugs or [None]
+    elif args.destino == "institucional":
+        destinos = [None]
+    else:
+        if not (DIR_COMS / args.destino).exists():
+            sys.exit(f"No existe la comunicación {args.destino}.")
+        destinos = [args.destino]
+    for slug in destinos:
+        informe, cuenta = autoauditoria(slug)
+        destino = (DIR_COMS / slug) if slug else DIR_INST
+        (destino / "AUTOAUDITORIA.md").write_text(informe + "\n", encoding="utf-8")
+        print(f"{destino.relative_to(RAIZ)}/AUTOAUDITORIA.md: "
+              + " · ".join(f"{e.lower()} {n}" for e, n in cuenta.items()))
 
 
 # ---------------------------------------------------------------- main
@@ -386,6 +608,9 @@ def main() -> None:
         p.add_argument("destino", nargs="?", default=None, help="institucional | <slug> | (vacío = todo)")
         p.set_defaults(f=f)
     sub.add_parser("trazabilidad").set_defaults(f=cmd_trazabilidad)
+    p = sub.add_parser("autoauditoria", help="simulacro de auditoría ISO 13485 sobre un expediente")
+    p.add_argument("destino", nargs="?", default=None)
+    p.set_defaults(f=cmd_autoauditoria)
     args = ap.parse_args()
     args.f(args)
 

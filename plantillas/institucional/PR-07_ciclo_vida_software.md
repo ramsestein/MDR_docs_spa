@@ -4,9 +4,10 @@ titulo: Ciclo de vida del software sanitario
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-b, SGC-g, MDR-5.5-g, AEMPS-5.2, ISO13485-7.1, ISO13485-7.3, ISO13485-7.5, IEC62304-4, IEC62304-6, IEC62304-8, IEC62304-9]
+requisitos: [SGC-b, SGC-g, MDR-5.5-g, AEMPS-5.2, IEC62304-4, IEC62304-6, IEC62304-8, IEC62304-9, ISO13485-5.5.1, ISO13485-7.1, ISO13485-7.3.2, ISO13485-7.5.1, ISO13485-7.5.3, ISO13485-7.5.4, ISO13485-7.5.9, ISO13485-8.2.6, ISO13485-8.3.4]
 campos:
   - id: PR07.modelo_desarrollo
+    cubre: [ISO13485-7.3.2, ISO13485-7.1]
     pregunta: "¿Qué metodología de desarrollo se usa (ágil, iterativa)? ¿Cómo se integran en ella los entregables de IEC 62304?"
     obligatorio: true
     evidencias: [guías de desarrollo, estándar interno]
@@ -19,11 +20,23 @@ campos:
     obligatorio: true
     evidencias: []
   - id: PR07.liberacion
+    cubre: [ISO13485-7.5.1, ISO13485-8.2.6, ISO13485-5.5.1]
     pregunta: "¿Cómo se libera una versión a producción (criterios, firma, registro, posibilidad de volver atrás)?"
     obligatorio: true
     evidencias: []
   - id: PR07.mantenimiento
+    cubre: [ISO13485-7.5.4, ISO13485-8.3.4]
     pregunta: "¿Cómo se gestionan los defectos y parches en producción, incluidos los de seguridad?"
+    obligatorio: true
+    evidencias: []
+  - id: PR07.instalacion
+    cubre: [ISO13485-7.5.3]
+    pregunta: "¿Qué comprobaciones se hacen al desplegar una versión en producción (prueba de humo, comparación de salidas con el entorno de validación, comprobación del hash) y dónde se registran (ISO 13485 §7.5.3)?"
+    obligatorio: true
+    evidencias: []
+  - id: PR07.trazabilidad
+    cubre: [ISO13485-7.5.9]
+    pregunta: "¿Cómo se registra qué versión del producto, y con qué datos de entrada, generó cada salida mostrada para cada paciente (registros de ejecución con versión y hash)? ¿Cuánto tiempo se conservan (ISO 13485 §7.5.9)?"
     obligatorio: true
     evidencias: []
 ---
@@ -79,6 +92,14 @@ Para modelos de aprendizaje automático, los procesos de ingeniería de datos y 
 [[PENDIENTE PR07.mantenimiento]]
 
 Cada producto concreta su plan de mantenimiento en COM-25.
+
+## 6. Despliegue en producción (ISO 13485 §7.5.3)
+
+[[PENDIENTE PR07.instalacion]]
+
+## 7. Trazabilidad de las salidas (ISO 13485 §7.5.9)
+
+[[PENDIENTE PR07.trazabilidad]]
 
 ## Fuentes
 

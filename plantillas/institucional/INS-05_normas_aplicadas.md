@@ -4,7 +4,7 @@ titulo: Declaración de normas y guías aplicadas
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-b, MDR-ANEXO-I, ISO13485-4.1]
+requisitos: [SGC-b, MDR-ANEXO-I]
 campos:
   - id: INS05.tabla
     pregunta: "Para cada norma o guía del catálogo (normativa/normas.yaml), ¿el hospital la aplica total, parcialmente o no, con qué versión y con qué justificación si es parcial o no se aplica?"

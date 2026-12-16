@@ -23,7 +23,7 @@ La lista de normas armonizadas cambia unas dos veces al año. Antes de firmar un
 
 | Área | Norma o guía principal | Complementarias | Plantillas |
 |---|---|---|---|
-| Sistema de calidad | ISO 13485 | ISO 9001; ISO/TR 80002-2 (validación de herramientas) | INS-01, PR-01 a PR-12 |
+| Sistema de calidad | ISO 13485 | ISO 9001; ISO/TR 80002-2 (validación de herramientas); ISO 19011 (auditoría) | INS-01, PR-01 a PR-04, PR-07 a PR-12, PR-15, PR-16, COM-05, REG-01 a REG-12 |
 | Gestión de riesgos | ISO 14971 + ISO/TR 24971 | **ISO/TS 24971-2:2026** (ML; no aplica a LLM ni IA generativa); AAMI TIR34971 / BS AAMI 34971:2023 | PR-05, COM-12 a COM-14 |
 | Ciclo de vida del software | IEC 62304:2006+A1:2015 | IEC 82304-1 (producto de software de salud); ISO/IEC 5338 (ciclo de vida de IA) | PR-07, COM-20 a COM-25 |
 | Datos para IA | IEC PAS 63621:2026 | ISO/IEC 5259 (calidad de datos) | PR-13, COM-30 |
@@ -52,7 +52,7 @@ IEC 62304, IEC 62366-1, IEC 81001-5-1 e ISO 14971 no son normas de sistema de ge
 
 ## 4. Recomendación de prioridad para un hospital que empieza
 
-1. Aplicar ISO 13485, ISO 14971 e IEC 62304 como base del SGC, aunque sin certificar.
+1. Aplicar ISO 13485, ISO 14971 e IEC 62304 como base del SGC, aunque sin certificar. Las plantillas están alineadas con ISO 13485 subcláusula a subcláusula (`normativa/requisitos.yaml`), y `mdr.py autoauditoria` permite un simulacro antes de la primera auditoría interna (PR-15). Esto prepara el terreno para una certificación, pero no la sustituye: hasta tener el certificado, lo correcto es decir que el SGC "toma ISO 13485 como referencia", no que es "conforme".
 2. Asegurar la cobertura del ENS para los sistemas donde corren los productos.
 3. Añadir ISO/TS 24971-2, IEC PAS 63621 y GMLP para los productos con IA.
 4. Plantear la certificación ISO 13485 de la unidad cuando haya varios productos en servicio o se prevea el paso a marcado CE.

@@ -4,22 +4,30 @@ titulo: Control de documentos, registros y archivo
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [AEMPS-5.2, MDR-5.5-g, MDR-5.5-d, ISO13485-4.2]
+requisitos: [AEMPS-5.2, MDR-5.5-g, MDR-5.5-d, ISO13485-4.2.1, ISO13485-4.2.4, ISO13485-4.2.5]
 campos:
   - id: PR01.repositorio
+    cubre: [ISO13485-4.2.1, ISO13485-4.2.5]
     pregunta: "¿Dónde se guardan los documentos y registros del SGC y de cada producto (gestor documental, repositorio Git, intranet)? ¿Quién tiene acceso?"
     obligatorio: true
     evidencias: [descripción del gestor documental]
   - id: PR01.aprobacion
+    cubre: [ISO13485-4.2.4]
     pregunta: "¿Cómo se elabora, revisa, aprueba y versiona un documento? ¿Quién firma cada tipo?"
     obligatorio: true
     evidencias: [procedimiento documental existente]
   - id: PR01.conservacion
-    pregunta: "¿Durante cuánto tiempo se conservan los documentos y registros tras retirar un producto?"
+    cubre: [ISO13485-4.2.5]
+    pregunta: "¿Durante cuánto tiempo se conservan los documentos y registros tras retirar un producto? Mínimo de ISO 13485 §4.2.5: la vida útil del producto definida por el hospital y nunca menos de 2 años desde la liberación de la última versión. Amplíalo si la AEMPS o la normativa del hospital lo exigen."
     obligatorio: true
     evidencias: [política de archivo]
   - id: PR01.entrega_15dias
     pregunta: "¿Cómo se garantiza que la documentación se puede entregar a la AEMPS en 15 días (quién la recopila, en qué formato)?"
+    obligatorio: true
+    evidencias: []
+  - id: PR01.obsoletos
+    cubre: [ISO13485-4.2.4]
+    pregunta: "¿Cómo se evita usar versiones obsoletas de documentos y de instrucciones de uso, y dónde se conserva al menos una copia de cada documento obsoleto durante la vida útil del producto?"
     obligatorio: true
     evidencias: []
 ---
@@ -54,6 +62,10 @@ El archivo de cada producto contiene, como mínimo:
 ## 6. Entrega a la AEMPS
 
 [[PENDIENTE PR01.entrega_15dias]]
+
+## 7. Documentos obsoletos (ISO 13485 §4.2.4)
+
+[[PENDIENTE PR01.obsoletos]]
 
 ## Fuentes
 

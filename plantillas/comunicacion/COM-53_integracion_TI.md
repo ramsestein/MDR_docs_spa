@@ -4,7 +4,7 @@ titulo: Gestión de riesgos de la integración en la infraestructura TI del hosp
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [IEC80001-1-PROD, ENS-SIS, AEMPS-5.1, MDR-ANEXO-I]
+requisitos: [IEC80001-1-PROD, ENS-SIS, AEMPS-5.1, MDR-ANEXO-I, ISO13485-4.1.4]
 campos:
   - id: COM53.conexiones
     pregunta: "¿Con qué sistemas y redes se conecta el producto (HCE, monitores, LIS, PACS, bus de integración, nube) y por qué interfaces o estándares (HL7 v2, FHIR, DICOM, API propia)?"
@@ -19,6 +19,7 @@ campos:
     obligatorio: true
     evidencias: [análisis de riesgos de integración]
   - id: COM53.cambios_entorno
+    cubre: [ISO13485-4.1.4]
     pregunta: "¿Cómo se entera el equipo del producto de los cambios en los sistemas de origen (actualización de la HCE, nuevos códigos de laboratorio) que puedan afectar a sus entradas?"
     obligatorio: true
     evidencias: [procedimiento de gestión de cambios TI]

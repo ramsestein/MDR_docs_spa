@@ -4,17 +4,20 @@ titulo: Plan de mantenimiento del software y resolución de problemas
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [IEC62304-6, IEC62304-9, IEC62304-8, IEC82304-1-8, IEC81001-5-1-REL, SGC-g, MDR-5.5-h]
+requisitos: [IEC62304-6, IEC62304-9, IEC62304-8, IEC82304-1-8, IEC81001-5-1-REL, SGC-g, MDR-5.5-h, ISO13485-7.3.9, ISO13485-7.5.4, ISO13485-8.2.1, ISO13485-8.3.4]
 campos:
   - id: COM25.fuentes_problemas
+    cubre: [ISO13485-7.5.4, ISO13485-8.2.1]
     pregunta: "¿Por qué vías llegan los problemas del producto (usuarios, monitorización automática, incidentes, avisos de vulnerabilidad de componentes)? ¿Dónde se registran?"
     obligatorio: true
     evidencias: [gestor de incidencias]
   - id: COM25.evaluacion
+    cubre: [ISO13485-7.5.4]
     pregunta: "¿Cómo se evalúa cada problema: si afecta a la seguridad, si es un incidente que hay que notificar (PR-10), qué versiones afecta?"
     obligatorio: true
     evidencias: []
   - id: COM25.modificaciones
+    cubre: [ISO13485-8.3.4, ISO13485-7.3.9]
     pregunta: "¿Cómo se implementa una modificación (análisis de impacto, gestión de riesgos, verificación y regresión, liberación según PR-07, registro en COM-61)?"
     obligatorio: true
     evidencias: [PR-02, PR-07]

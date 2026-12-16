@@ -4,7 +4,7 @@ titulo: Requisitos específicos para productos con inteligencia artificial
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-g, SGC-e, AIA-4, AIA-5, AIA-6.1, AIA-50]
+requisitos: [SGC-g, SGC-e, AIA-4, AIA-5, AIA-6.1, AIA-50, ISO13485-7.3.9]
 campos:
   - id: PR13.gobierno_datos
     pregunta: "¿Qué reglas de gobierno de datos se aplican al entrenamiento y la validación (origen, calidad, representatividad, separación de conjuntos, anonimización o seudonimización)?"
@@ -15,6 +15,7 @@ campos:
     obligatorio: true
     evidencias: []
   - id: PR13.reentrenamiento
+    cubre: [ISO13485-7.3.9]
     pregunta: "¿Se permiten modelos que aprenden en uso? ¿Cómo se gestiona el reentrenamiento (siempre como cambio controlado, con modelo bloqueado por versión)?"
     obligatorio: true
     evidencias: []

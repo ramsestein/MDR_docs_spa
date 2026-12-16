@@ -32,8 +32,20 @@ normativa/                  # requisitos.yaml (legales + cláusulas de normas y 
 expedientes/                # instancias de trabajo (copias rellenadas de las plantillas)
   institucional/
   comunicaciones/<slug>/
-herramientas/mdr.py         # crear expedientes, ver estado, generar documentos finales
+herramientas/mdr.py         # crear expedientes, ver estado, generar documentos finales, trazabilidad, autoauditoría
 ```
+
+El SGC sigue ISO 13485 **subcláusula a subcláusula**: `normativa/requisitos.yaml` recoge cada una con su aplicabilidad in-house (aplica, adaptada o no aplica, con justificación) y la pregunta que haría un auditor. Las piezas clave son:
+
+| Pieza | Para qué |
+|---|---|
+| INS-01 §2.1 | Tabla de aplicabilidad de ISO 13485 (se genera sola; es la justificación de exclusiones del §4.2.2) |
+| PR-15 + REG-09, REG-10 | Auditoría interna: programa, plan, informe y registro de no conformidades |
+| PR-16 | Producto no conforme, concesiones y avisos de seguridad |
+| COM-05 | Índice del expediente del producto (§4.2.3 y §7.3.10) |
+| REG-08 | Acta de revisión por la dirección con las 12 entradas obligatorias |
+| REG-11 | Dependencias de datos y sistemas de cada producto |
+| REG-12 | Inventario y validación de herramientas (SGC, producción, seguimiento y medición) |
 
 Nunca edites `plantillas/` para rellenar un caso real: trabaja siempre sobre `expedientes/`.
 
@@ -63,6 +75,12 @@ Reglas:
 3. Registra en la sección **Fuentes** de cada documento de dónde sale cada dato (documento subido, conversación con fecha, etc.).
 4. `NO APLICA` sin motivo es un error.
 5. No borres la cabecera YAML ni cambies los ids.
+
+### 3.3 Cobertura de requisitos (no la rompas)
+
+- Cada campo puede declarar en su cabecera `cubre: [ISO13485-x.y.z]`: es la prueba de qué subcláusula documenta.
+- El texto fijo de un procedimiento que cubre un requisito lleva un ancla `<!-- cubre: ISO13485-x.y.z -->`. No borres las anclas al rellenar.
+- `mdr.py trazabilidad` falla si una subcláusula aplicable no tiene ningún campo ni texto que la cubra, si una plantilla cubre un requisito que no declara, o si una exclusión no tiene justificación. Ejecútalo tras tocar cualquier plantilla.
 
 ## 4. Flujo de trabajo
 
@@ -105,6 +123,23 @@ Tras cada ronda, ejecuta `mdr.py estado` y resume a la persona:
 
 `mdr.py generar <slug>` crea `salida/` con los documentos resueltos (variables sustituidas, sin cabeceras) en Markdown y, si hay pandoc, en DOCX. Los marcadores pendientes se mantienen visibles: **un documento con pendientes no está listo para firmar**.
 
+### Paso 4. Simulacro de auditoría
+
+Cuando el expediente institucional esté avanzado, y siempre antes de presentar una comunicación a la AEMPS o de la revisión anual:
+
+```bash
+python3 herramientas/mdr.py autoauditoria             # institucional + cada comunicación
+python3 herramientas/mdr.py autoauditoria <slug>      # un producto (incluye los requisitos institucionales)
+```
+
+Genera `AUTOAUDITORIA.md` en el expediente con el estado de cada subcláusula de ISO 13485 y un registro provisional de no conformidades. Después actúa como **auditor**:
+
+1. Recorre los hallazgos por orden (SIN EVIDENCIA, INCOMPLETO, NO APLICA DISCUTIBLE). Para cada uno, haz a la persona la `pregunta del auditor` y pide la evidencia (documento o registro). Si la aporta, rellena el campo; si no, el hallazgo se mantiene.
+2. Para lo DOCUMENTADO, pide al menos un registro real que demuestre que se aplica (un acta, un REG cumplimentado, un commit con su revisión). Documentado no es implantado.
+3. Clasifica cada hallazgo que quede: **mayor** si falta un requisito del sistema, el proceso está roto o el fallo se repite en la muestra; **menor** si es un fallo aislado en un proceso que funciona; **oportunidad de mejora** si no incumple nada. Pregunta guía: ¿es el sistema o es un mal día?
+4. Escribe cada hallazgo como situación, requisito y evidencia objetiva, sin opiniones, y pásalo al formato de REG-10.
+5. Recuerda a la persona que el simulacro **no sustituye la auditoría interna** (PR-15): esa la hace alguien independiente de la unidad que desarrolla.
+
 ## 5. Reglas de contenido
 
 - **No inventes.** Ni métricas, ni fechas, ni nombres, ni normas aplicadas, ni resultados. Si falta, queda pendiente.
@@ -114,4 +149,16 @@ Tras cada ronda, ejecuta `mdr.py estado` y resume a la persona:
 - **Normas.** Ninguna norma es obligatoria para in-house, pero los RGSF exigen el estado de la técnica. Usa `normativa/normas.yaml` para saber qué norma está armonizada (presunción de conformidad) y cuál se aplica como estado de la técnica, y refleja la versión en INS-05. No cites borradores (p. ej. la 2.ª edición de IEC 62304) como si estuvieran vigentes.
 - **Certificaciones.** Son voluntarias para in-house, salvo el ENS en el sector público. Si la persona pregunta, remite a `normativa/certificaciones.md`.
 - **Cambios.** Cualquier cambio tras la comunicación (reentrenamiento, nueva variable, nueva población, cambio de umbral) se registra en COM-61 y puede requerir actualizar la comunicación a la AEMPS (RD art. 9.10).
+- **Lenguaje de conformidad.** Di que la documentación está "alineada con ISO 13485" o que "toma ISO 13485 como referencia". No digas "conforme con ISO 13485" ni "certificado" salvo que el hospital tenga el certificado: la conformidad es de lo que se implanta, no de las plantillas.
+- **Trampas que un auditor busca primero.** Vigílalas al rellenar y señálalas si las ves:
+  - una exclusión o un NO APLICA cuya justificación no es cierta para todos los productos (§4.2.2);
+  - un representante de la dirección sin autoridad real para impedir una liberación (§5.5.2);
+  - una revisión por la dirección sin las notificaciones a la AEMPS o sin los cambios normativos entre sus entradas (§5.6.2);
+  - una comunicación oral de un clínico tratada como "consulta" en vez de como reclamación (§8.2.2);
+  - una validación hecha con una versión distinta de la liberada, o sin la población y el entorno reales (§7.3.7);
+  - un artefacto desplegado (SQL, contenedor, modelo convertido) sin prueba de equivalencia con el validado (§7.3.8);
+  - herramientas de construcción, despliegue o medición sin validar o sin revalidar tras una actualización (§4.1.6, §7.5.6, §7.6);
+  - una fuente de datos que puede cambiar sin que el equipo del producto se entere (§4.1.4);
+  - CAPA cerradas sin revisión de eficacia o cuya única acción es "formar al personal" (§8.5.2);
+  - criterios de aceptación o umbrales de seguimiento fijados después de ver los datos (§7.3.3, §8.1).
 - **Idioma:** español. Referencias en formato APA.

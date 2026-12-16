@@ -4,9 +4,10 @@ titulo: Análisis y control de riesgos
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-e, MDR-ANEXO-I, AEMPS-5.2, ISO14971-5, ISO14971-6-7, ISOTS24971-2, IEC62304-7]
+requisitos: [SGC-e, MDR-ANEXO-I, AEMPS-5.2, ISO14971-5, ISO14971-6-7, ISOTS24971-2, IEC62304-7, ISO13485-7.1]
 campos:
   - id: COM13.peligros
+    cubre: [ISO13485-7.1]
     pregunta: "Completa la tabla de peligros. Como mínimo: falso negativo, falso positivo, datos de entrada erróneos o ausentes, paciente equivocado, deriva, sesgo de automatización, uso fuera de finalidad, caída del sistema y ciberseguridad. ¿Hay un análisis de riesgos existente que pueda subir?"
     obligatorio: true
     evidencias: [análisis de riesgos existente, FMEA]

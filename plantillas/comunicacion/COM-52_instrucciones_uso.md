@@ -4,9 +4,10 @@ titulo: Instrucciones de uso e identificación del producto
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [MDR-ANEXO-I, AEMPS-5.3, AIA-50, IEC82304-1-7, GMLP-9, MDCG2019-16-OPER]
+requisitos: [MDR-ANEXO-I, AEMPS-5.3, AIA-50, IEC82304-1-7, GMLP-9, MDCG2019-16-OPER, ISO13485-7.2.3, ISO13485-7.5.8]
 campos:
   - id: COM52.identificacion
+    cubre: [ISO13485-7.5.8]
     pregunta: "¿Cómo se identifica el producto dentro de la propia aplicación (pantalla 'Acerca de' con nombre, versión, fabricante = hospital, indicación de producto in-house, acceso a las IFU)?"
     obligatorio: true
     evidencias: [captura de pantalla]
@@ -27,6 +28,7 @@ campos:
     obligatorio: true
     evidencias: [COM-22]
   - id: COM52.incidentes
+    cubre: [ISO13485-7.2.3]
     pregunta: "¿Cómo debe notificar el usuario un problema o incidente?"
     obligatorio: true
     evidencias: [PR-10]

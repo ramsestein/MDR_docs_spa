@@ -4,17 +4,19 @@ titulo: Comunicación con la AEMPS y con los usuarios
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-j, MDR-5.5-d, RD-9.8, RD-9.10, AEMPS-12-A, AEMPS-12-B, AEMPS-12-CE, AEMPS-TASA]
+requisitos: [SGC-j, MDR-5.5-d, RD-9.8, RD-9.10, AEMPS-12-A, AEMPS-12-B, AEMPS-12-CE, AEMPS-TASA, ISO13485-7.2.3, ISO13485-8.3.3]
 campos:
   - id: PR09.alta_aplicacion
     pregunta: "¿El hospital ya está dado de alta en la aplicación de la AEMPS de fabricación in-house? ¿Quién es el coordinador?"
     obligatorio: true
     evidencias: [correo de confirmación de alta]
   - id: PR09.flujo_comunicacion
+    cubre: [ISO13485-7.2.3]
     pregunta: "¿Cuál es el flujo interno para presentar una comunicación (quién prepara, quién revisa, quién paga la tasa, quién presenta)?"
     obligatorio: true
     evidencias: []
   - id: PR09.usuarios
+    cubre: [ISO13485-7.2.3, ISO13485-8.3.3]
     pregunta: "¿Cómo se informa a los usuarios clínicos de nuevas versiones, avisos de seguridad o retirada de un producto?"
     obligatorio: true
     evidencias: []

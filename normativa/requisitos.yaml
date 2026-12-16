@@ -218,19 +218,569 @@
 # Ver normativa/normas.yaml para versión y estado de armonización.
 # =====================================================================
 
-# --- UNE-EN ISO 13485 (armonizada) ---
-- {id: ISO13485-4.1, tipo: norma, fuente: "ISO 13485 §4.1", resumen: "Requisitos generales del SGC, procesos externalizados y validación del software usado en el SGC (§4.1.6)", capa: institucional}
-- {id: ISO13485-4.2, tipo: norma, fuente: "ISO 13485 §4.2", resumen: "Documentación: manual, expediente del producto (§4.2.3), control de documentos y registros", capa: ambas}
-- {id: ISO13485-5, tipo: norma, fuente: "ISO 13485 §5", resumen: "Responsabilidad de la dirección: política, objetivos, responsabilidades, representante, revisión por la dirección", capa: institucional}
-- {id: ISO13485-6, tipo: norma, fuente: "ISO 13485 §6", resumen: "Recursos: competencia y formación, infraestructura, ambiente de trabajo", capa: institucional}
-- {id: ISO13485-7.1, tipo: norma, fuente: "ISO 13485 §7.1", resumen: "Planificación de la realización del producto, incluida la gestión de riesgos", capa: ambas}
-- {id: ISO13485-7.2, tipo: norma, fuente: "ISO 13485 §7.2", resumen: "Determinación y revisión de requisitos del producto; comunicación con usuarios", capa: comunicacion}
-- {id: ISO13485-7.3, tipo: norma, fuente: "ISO 13485 §7.3", resumen: "Diseño y desarrollo: planificación, entradas, salidas, revisión, verificación, validación, transferencia, cambios y expediente de diseño", capa: ambas}
-- {id: ISO13485-7.4, tipo: norma, fuente: "ISO 13485 §7.4", resumen: "Compras y control de proveedores", capa: institucional}
-- {id: ISO13485-7.5, tipo: norma, fuente: "ISO 13485 §7.5", resumen: "Producción y servicio: validación de procesos y del software de producción (§7.5.6), identificación y trazabilidad (§7.5.8-7.5.9)", capa: ambas}
-- {id: ISO13485-8.2, tipo: norma, fuente: "ISO 13485 §8.2", resumen: "Retroalimentación, tratamiento de reclamaciones, notificación a autoridades, auditoría interna, seguimiento de procesos y producto", capa: institucional}
-- {id: ISO13485-8.3, tipo: norma, fuente: "ISO 13485 §8.3", resumen: "Control del producto no conforme, también tras la puesta en servicio", capa: institucional}
-- {id: ISO13485-8.4-8.5, tipo: norma, fuente: "ISO 13485 §8.4-8.5", resumen: "Análisis de datos y mejora (acciones correctivas y preventivas)", capa: institucional}
+# --- UNE-EN ISO 13485 (armonizada), por subcláusulas ---
+# nivel: campo  -> la cobertura se comprueba a nivel de campo o de ancla en el cuerpo (ver AGENTS.md §3.4).
+# aplicabilidad: aplica | adaptada | no_aplica (con justificación). Alimenta la tabla de INS-01 §2.1 (ISO 13485 §4.2.2).
+# pregunta_auditor: lo que preguntaría un auditor; la usa `mdr.py autoauditoria`.
+- id: ISO13485-4.1.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §4.1.1"
+  resumen: "Documentar el SGC y mantener su eficacia; documentar el papel o papeles que asume la organización según los requisitos regulatorios"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué papel regulatorio asume el hospital (fabricante in-house, art. 5.5 MDR) y dónde está escrito? ¿Coinciden el manual, la declaración pública y las comunicaciones a la AEMPS?"
+- id: ISO13485-4.1.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §4.1.2"
+  resumen: "Determinar los procesos del SGC y aplicar un enfoque basado en riesgo a su control"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Cómo se gradúa el control de cada proceso según el riesgo para el paciente (clase del producto, clase de seguridad del software)?"
+- id: ISO13485-4.1.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §4.1.3"
+  resumen: "Secuencia e interacción de procesos; criterios, métodos, recursos, seguimiento y registros de cada proceso"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "Enséñeme el mapa de procesos y, para uno de ellos, sus criterios, sus registros y cómo se sigue su eficacia."
+- id: ISO13485-4.1.4
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §4.1.4"
+  resumen: "Gestionar los cambios en los procesos: evaluar su impacto en el SGC y en los productos antes de implantarlos"
+  capa: ambas
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Cómo se entera el equipo de un cambio en una fuente de datos, una plataforma o un sistema del que depende un producto, y cómo se evalúa antes de aplicarlo?"
+- id: ISO13485-4.1.5
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §4.1.5"
+  resumen: "Procesos externalizados: la responsabilidad no se externaliza; control proporcional al riesgo y acuerdos de calidad por escrito"
+  capa: institucional
+  aplicabilidad: adaptada
+  justificacion: "El RD 192/2023 (art. 9.4) prohíbe subcontratar la fabricación in-house. Solo se contratan servicios y componentes (nube, librerías, modelos de terceros), que se controlan como proveedores con acuerdo escrito (§7.4). Las unidades de la misma entidad jurídica que intervienen (sistemas, gestión de datos) no son externalización, pero sus interfaces se documentan."
+  pregunta_auditor: "¿Qué unidades internas y qué terceros intervienen en el ciclo de vida del producto? ¿Dónde están escritas sus responsabilidades y los acuerdos con los proveedores críticos?"
+- id: ISO13485-4.1.6
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §4.1.6"
+  resumen: "Validar el software usado en el SGC antes de su uso y tras cambios, de forma proporcional al riesgo"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué herramientas de software usa el SGC (gestor documental, repositorio, gestor de incidencias) y dónde está el registro de su validación y de la revalidación tras cada actualización?"
+- id: ISO13485-4.2.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §4.2.1"
+  resumen: "Documentación del SGC: política y objetivos, manual, procedimientos y registros exigidos, y la que exija la normativa"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Dónde está la estructura documental del SGC y cómo se localiza un procedimiento o un registro concreto?"
+- id: ISO13485-4.2.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §4.2.2"
+  resumen: "Manual de calidad: alcance, justificación de exclusiones y no aplicaciones, procedimientos, interacción de procesos y estructura documental"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué requisitos se declaran no aplicables y con qué justificación? ¿Es cierta esa justificación para todos los productos del alcance?"
+- id: ISO13485-4.2.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §4.2.3"
+  resumen: "Expediente de cada producto: descripción, finalidad, etiquetado e instrucciones, especificaciones, fabricación, seguimiento y medición, instalación y servicio"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "Elijo un producto: enséñeme su expediente. ¿Contiene o referencia todo lo que demuestra su conformidad, sin tener que buscar en otros sistemas?"
+- id: ISO13485-4.2.4
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §4.2.4"
+  resumen: "Control de documentos: aprobación, revisión, estado de revisión, disponibilidad, documentos externos, obsoletos (se conserva una copia durante la vida útil)"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Cómo se evita usar una versión obsoleta de un procedimiento o de unas instrucciones de uso? ¿Dónde se conserva la copia obsoleta?"
+- id: ISO13485-4.2.5
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §4.2.5"
+  resumen: "Control de registros: identificación, integridad, recuperación, conservación (vida útil y al menos 2 años desde la liberación) y protección de datos de salud"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Cuánto tiempo se conservan los registros de un producto retirado y cómo se protegen los datos de salud que contienen?"
+- id: ISO13485-5.1-5.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §5.1-5.2"
+  resumen: "Compromiso de la dirección (con evidencias) y enfoque al cliente: requisitos del usuario y regulatorios determinados y cumplidos"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué evidencias hay del compromiso de la dirección (recursos asignados, revisiones hechas, objetivos aprobados)?"
+- id: ISO13485-5.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §5.3"
+  resumen: "Política de calidad: compromiso de cumplir requisitos y de mantener la eficacia del SGC, marco para objetivos, comunicada y revisada"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿La política se compromete a cumplir los requisitos regulatorios y a mantener la eficacia del SGC (no solo a 'mejorar continuamente')? ¿Cómo la conoce el equipo?"
+- id: ISO13485-5.4
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §5.4"
+  resumen: "Objetivos de calidad medibles, incluidos los necesarios para cumplir requisitos regulatorios y de producto; planificación y mantenimiento de la integridad del SGC en los cambios"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué objetivos de calidad hay, cómo se miden y cuál es su valor actual?"
+- id: ISO13485-5.5.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §5.5.1"
+  resumen: "Responsabilidades y autoridades documentadas; independencia y autoridad de quien verifica y libera"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Quién puede liberar una versión y quién puede impedirlo? ¿Es independiente de quien la desarrolla?"
+- id: ISO13485-5.5.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §5.5.2"
+  resumen: "Representante de la dirección con responsabilidad y autoridad sobre el SGC, que informa a la dirección y promueve la conciencia de los requisitos regulatorios"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Quién es el representante de la dirección? ¿Alguna vez se ha anulado una decisión suya de no liberar? ¿Quién podría hacerlo?"
+- id: ISO13485-5.5.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §5.5.3"
+  resumen: "Comunicación interna, incluida la de la eficacia del SGC"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Cómo se comunica al equipo y a los usuarios clínicos el estado del SGC, los cambios y los resultados de las revisiones?"
+- id: ISO13485-5.6.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §5.6.1"
+  resumen: "Revisión por la dirección a intervalos planificados y documentados, con registros"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "Enséñeme las actas de las dos últimas revisiones por la dirección."
+- id: ISO13485-5.6.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §5.6.2"
+  resumen: "Entradas mínimas de la revisión: feedback, reclamaciones, notificaciones a autoridades, auditorías, seguimiento de procesos y producto, CAPA, seguimiento de revisiones previas, cambios, recomendaciones de mejora y requisitos regulatorios nuevos o modificados"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "Leo la lista de entradas obligatorias junto al acta: ¿dónde se trataron las notificaciones a la AEMPS y los cambios normativos?"
+- id: ISO13485-5.6.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §5.6.3"
+  resumen: "Salidas registradas: mejoras para mantener la eficacia, mejora del producto, cambios por nuevos requisitos regulatorios y recursos"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué decisiones salieron de la última revisión y en qué estado están?"
+- id: ISO13485-6.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §6.1"
+  resumen: "Determinar y proporcionar los recursos para el SGC y los requisitos regulatorios y del usuario"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Cómo se decide y se asigna el personal y la infraestructura que necesita cada producto?"
+- id: ISO13485-6.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §6.2"
+  resumen: "Competencia, formación y concienciación, con evaluación de la eficacia de la formación proporcional al riesgo del trabajo"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "Para la persona que liberó la última versión: ¿qué competencia se exige, qué formación tiene y cómo se comprobó que la formación fue eficaz?"
+- id: ISO13485-6.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §6.3"
+  resumen: "Infraestructura (incluidos hardware y software) documentada, que evita confusiones de producto, con requisitos de mantenimiento"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Cómo se evita desplegar una versión equivocada o mezclar entornos (desarrollo, validación, producción)? ¿Cómo se mantienen los servidores?"
+- id: ISO13485-6.4.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §6.4.1"
+  resumen: "Requisitos del entorno de trabajo cuando puede afectar a la calidad del producto"
+  capa: institucional
+  aplicabilidad: adaptada
+  justificacion: "El entorno físico de trabajo no afecta a la conformidad de un producto de software. Se aplica al entorno informático: separación y control de los entornos de desarrollo, validación y producción."
+  pregunta_auditor: "¿Qué controles separan los entornos de desarrollo, validación y producción?"
+- id: ISO13485-6.4.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §6.4.2"
+  resumen: "Control de la contaminación del producto, del entorno y del personal; requisitos para productos estériles"
+  capa: institucional
+  aplicabilidad: no_aplica
+  justificacion: "El producto es software: no puede contaminarse ni contaminar, y no se suministra estéril."
+  pregunta_auditor: "¿Es cierto que ningún producto del alcance tiene un componente físico?"
+- id: ISO13485-7.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.1"
+  resumen: "Planificación de la realización del producto con un proceso documentado de gestión de riesgos (ISO 14971) que cubre todo el ciclo"
+  capa: ambas
+  aplicabilidad: aplica
+  pregunta_auditor: "¿El expediente de riesgos cubre todo el ciclo de vida, incluido el uso real, o solo el diseño?"
+- id: ISO13485-7.2.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.2.1"
+  resumen: "Determinar los requisitos del usuario, los no declarados pero necesarios, los regulatorios y la formación del usuario necesaria para un uso seguro"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué formación necesita el usuario para usar el producto con seguridad y dónde se determinó?"
+- id: ISO13485-7.2.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.2.2"
+  resumen: "Revisar los requisitos antes de comprometerse a suministrar el producto, resolver diferencias y registrar la revisión"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Quién acordó los requisitos con el servicio clínico y dónde está el registro de esa revisión?"
+- id: ISO13485-7.2.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.2.3"
+  resumen: "Comunicación con los usuarios (información, consultas, feedback, reclamaciones, avisos) y con las autoridades"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Por qué canal recibe el usuario información de una nueva versión o de un aviso de seguridad, y por cuál comunica un problema?"
+- id: ISO13485-7.3.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.3.1-7.3.2"
+  resumen: "Procedimiento y planificación del diseño: etapas, revisiones, verificación, validación, transferencia, responsabilidades y trazabilidad de salidas a entradas"
+  capa: ambas
+  aplicabilidad: aplica
+  justificacion: "No se puede excluir: el hospital diseña y desarrolla el producto."
+  pregunta_auditor: "Enséñeme el plan de diseño de este producto y dónde se ve la trazabilidad de cada salida a su entrada."
+- id: ISO13485-7.3.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.3.3"
+  resumen: "Entradas del diseño (funcionales, de rendimiento, usabilidad, seguridad, regulatorias, salidas de la gestión de riesgos), revisadas y aprobadas"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Dónde están las entradas del diseño aprobadas, con criterios de aceptación fijados antes de evaluar?"
+- id: ISO13485-7.3.4
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.3.4"
+  resumen: "Salidas del diseño: cumplen las entradas, contienen o referencian los criterios de aceptación y se aprueban antes de liberarse"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué salidas tiene el diseño (código, modelo, umbral, interfaz) y quién las aprobó?"
+- id: ISO13485-7.3.5
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.3.5"
+  resumen: "Revisiones del diseño en las etapas planificadas, con representantes de las funciones implicadas y registros"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué revisiones de diseño se hicieron, quién participó y dónde están las actas?"
+- id: ISO13485-7.3.6
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.3.6"
+  resumen: "Verificación del diseño según plan, con métodos, criterios de aceptación y justificación del tamaño muestral"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Cada requisito tiene una prueba con resultado frente a un criterio fijado de antemano?"
+- id: ISO13485-7.3.7
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.3.7"
+  resumen: "Validación del diseño con producto representativo, incluida la evaluación clínica o del rendimiento, completada antes de liberar"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Se validó exactamente la versión que se libera (mismo hash), en el entorno y con la población reales?"
+- id: ISO13485-7.3.8
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.3.8"
+  resumen: "Transferencia del diseño: las salidas se verifican como adecuadas para producción antes de convertirse en especificaciones finales"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Cómo se demostró que el artefacto desplegado (p. ej. la consulta SQL o el contenedor de producción) da los mismos resultados que el validado?"
+- id: ISO13485-7.3.9
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.3.9"
+  resumen: "Control de cambios del diseño: evaluar su efecto en funciones, seguridad, requisitos regulatorios, gestión de riesgos y productos en uso; verificar, validar y aprobar antes de implantar"
+  capa: ambas
+  aplicabilidad: aplica
+  pregunta_auditor: "En el último cambio: ¿qué efecto se evaluó sobre el análisis de riesgos y sobre los pacientes ya atendidos con la versión anterior?"
+- id: ISO13485-7.3.10
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.3.10"
+  resumen: "Expediente de diseño y desarrollo por producto, con los registros de conformidad y de cambios"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Dónde está el expediente de diseño completo, incluidas todas las versiones y sus cambios?"
+- id: ISO13485-7.4.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.4.1"
+  resumen: "Evaluación y selección de proveedores según su capacidad y el riesgo de lo que suministran; seguimiento y reevaluación"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué proveedores son críticos (nube, APIs de modelos, datasets) y dónde está su evaluación?"
+- id: ISO13485-7.4.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.4.2"
+  resumen: "Información de compra, incluido el acuerdo de que el proveedor notifique los cambios antes de implantarlos"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "Si el proveedor de un modelo o de la nube cambia su servicio, ¿cómo y cuándo se entera el hospital?"
+- id: ISO13485-7.4.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.4.3"
+  resumen: "Verificación del producto comprado, proporcional al riesgo"
+  capa: ambas
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Cómo se verifica una librería o un modelo de terceros antes de incorporarlo?"
+- id: ISO13485-7.5.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.5.1"
+  resumen: "Control de la producción: procedimientos, infraestructura cualificada, seguimiento, liberación y registro por lote o versión"
+  capa: ambas
+  aplicabilidad: adaptada
+  justificacion: "En software la 'producción' es la construcción y el despliegue de cada versión; el registro por lote es el registro de cada versión liberada."
+  pregunta_auditor: "Enséñeme el registro de la versión en producción: qué se construyó, cómo, con qué pruebas y quién la liberó."
+- id: ISO13485-7.5.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.5.2"
+  resumen: "Limpieza del producto"
+  capa: institucional
+  aplicabilidad: no_aplica
+  justificacion: "El producto es software: no requiere limpieza."
+  pregunta_auditor: ""
+- id: ISO13485-7.5.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.5.3"
+  resumen: "Actividades de instalación, con criterios de aceptación y registros"
+  capa: comunicacion
+  aplicabilidad: adaptada
+  justificacion: "La instalación es el despliegue en el entorno de producción del hospital y su integración con los sistemas de información."
+  pregunta_auditor: "¿Qué comprobaciones se hacen tras desplegar en producción y dónde quedan registradas?"
+- id: ISO13485-7.5.4
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.5.4"
+  resumen: "Actividades de servicio; análisis de los registros de servicio para detectar reclamaciones"
+  capa: comunicacion
+  aplicabilidad: adaptada
+  justificacion: "El servicio es el soporte y el mantenimiento del software en uso. Los tickets de soporte se analizan para detectar reclamaciones (§8.2.2)."
+  pregunta_auditor: "¿Se revisan los tickets de soporte para decidir si alguno es una reclamación?"
+- id: ISO13485-7.5.5
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.5.5"
+  resumen: "Requisitos particulares para productos estériles"
+  capa: institucional
+  aplicabilidad: no_aplica
+  justificacion: "Ningún producto del alcance es estéril: es software."
+  pregunta_auditor: ""
+- id: ISO13485-7.5.6
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.5.6"
+  resumen: "Validación de procesos cuyo resultado no puede verificarse después, y del software usado en producción, proporcional al riesgo, con revalidación tras cambios"
+  capa: ambas
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué herramientas construyen, convierten o despliegan el producto (CI/CD, conversión del modelo, plataforma de despliegue) y dónde está su validación y su revalidación tras actualizaciones?"
+- id: ISO13485-7.5.7
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.5.7"
+  resumen: "Validación de la esterilización y de los sistemas de barrera estéril"
+  capa: institucional
+  aplicabilidad: no_aplica
+  justificacion: "Ningún producto del alcance se esteriliza: es software."
+  pregunta_auditor: ""
+- id: ISO13485-7.5.8
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.5.8"
+  resumen: "Identificación del producto y de su estado; sistema UDI cuando lo exija la normativa; identificación de productos devueltos"
+  capa: comunicacion
+  aplicabilidad: adaptada
+  justificacion: "El UDI no es exigible a los productos in-house (MDR art. 5.5: solo se aplican los RGSF del anexo I). Se aplica la identificación inequívoca de cada versión (nombre, versión, hash) visible para el usuario. No hay productos físicos devueltos."
+  pregunta_auditor: "¿Cómo sabe el usuario qué versión está usando y cómo sabe el equipo qué versión exacta está en producción?"
+- id: ISO13485-7.5.9
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.5.9"
+  resumen: "Trazabilidad con el alcance que exija la normativa (requisitos adicionales para implantables)"
+  capa: ambas
+  aplicabilidad: aplica
+  justificacion: "Los requisitos para implantables (§7.5.9.2) no aplican."
+  pregunta_auditor: "Para una salida mostrada a un paciente concreto, ¿puede saberse qué versión del producto y qué datos de entrada la generaron?"
+- id: ISO13485-7.5.10
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.5.10"
+  resumen: "Propiedad del cliente, incluida la información confidencial de salud"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué datos de pacientes trata el producto y cómo se protegen?"
+- id: ISO13485-7.5.11
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.5.11"
+  resumen: "Preservación del producto durante el procesamiento, almacenamiento y distribución"
+  capa: institucional
+  aplicabilidad: adaptada
+  justificacion: "Para software, preservar es mantener la integridad de los artefactos liberados (control de versiones, hash, copias de seguridad)."
+  pregunta_auditor: "¿Cómo se garantiza que el artefacto en producción no se ha alterado desde su liberación?"
+- id: ISO13485-7.6
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §7.6"
+  resumen: "Control de los equipos de seguimiento y medición; validación del software usado en seguimiento y medición; evaluar resultados previos si un equipo no es conforme"
+  capa: ambas
+  aplicabilidad: adaptada
+  justificacion: "No hay equipos físicos de medición propios. Se aplica al software que mide el rendimiento del producto en uso (scripts de métricas, cuadros de seguimiento), que se valida; y si se descubre que medía mal, se reevalúan las conclusiones previas."
+  pregunta_auditor: "¿Quién validó el script que calcula las métricas del seguimiento? Si tuviera un error, ¿qué decisiones pasadas habría que revisar?"
+- id: ISO13485-8.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.1"
+  resumen: "Planificar el seguimiento, la medición, el análisis y la mejora, incluidas las técnicas estadísticas"
+  capa: ambas
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué método estadístico decide si un producto sigue rindiendo como se validó, y se fijó antes de mirar los datos?"
+- id: ISO13485-8.2.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.2.1"
+  resumen: "Procedimiento de feedback con datos de producción y postproducción, como entrada a la gestión de riesgos"
+  capa: ambas
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Cómo llega el feedback de los clínicos a la gestión de riesgos del producto?"
+- id: ISO13485-8.2.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.2.2"
+  resumen: "Tratamiento de reclamaciones: recibir, decidir si es reclamación, investigar (o justificar no hacerlo), decidir la notificación, tratar el producto afectado y decidir correcciones o CAPA"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "Un clínico dice de palabra que la alerta 'no tiene sentido': ¿es una reclamación? ¿Quién lo decide y dónde queda registrado?"
+- id: ISO13485-8.2.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.2.3"
+  resumen: "Procedimiento de notificación a las autoridades según los criterios regulatorios, con registros"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Con qué criterio se decide notificar a la AEMPS, y dónde queda registrada la decisión de no notificar?"
+- id: ISO13485-8.2.4
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.2.4"
+  resumen: "Auditoría interna planificada según la importancia de los procesos y los resultados previos, con auditores que no auditan su propio trabajo"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "Enséñeme el programa de auditorías internas, el último informe y quién lo hizo. ¿Era independiente de la unidad auditada?"
+- id: ISO13485-8.2.5
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.2.5"
+  resumen: "Seguimiento y medición de los procesos"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué indicadores tienen los procesos del SGC y qué se hace cuando no se alcanzan?"
+- id: ISO13485-8.2.6
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.2.6"
+  resumen: "Seguimiento y medición del producto; no liberar hasta completar lo planificado; registrar la identidad de quien autoriza la liberación"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Quién autorizó la liberación de la versión en producción y con qué evidencia de que se cumplían los criterios?"
+- id: ISO13485-8.3.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.3.1"
+  resumen: "Procedimiento de control del producto no conforme: identificar, documentar, segregar, evaluar e investigar"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "Si una versión falla una prueba o se descubre un defecto, ¿cómo se impide que llegue o siga en producción?"
+- id: ISO13485-8.3.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.3.2"
+  resumen: "Producto no conforme antes de la entrega: eliminar la no conformidad, impedir su uso o aceptarlo por concesión justificada y autorizada"
+  capa: ambas
+  aplicabilidad: aplica
+  pregunta_auditor: "Las anomalías conocidas de la versión liberada: ¿quién las aceptó, con qué justificación y con qué análisis de riesgo?"
+- id: ISO13485-8.3.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.3.3"
+  resumen: "Producto no conforme detectado tras la entrega y procedimiento de avisos de seguridad, aplicable en cualquier momento"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "Si hoy hubiera que avisar a todos los usuarios de un producto, ¿quién lo haría, cómo y en cuánto tiempo?"
+- id: ISO13485-8.3.4
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.3.4"
+  resumen: "Reproceso con procedimiento que considera efectos adversos y verificación posterior"
+  capa: institucional
+  aplicabilidad: adaptada
+  justificacion: "En software, corregir una versión es un cambio controlado (§7.3.9) con la misma verificación y aprobación que la versión original."
+  pregunta_auditor: "¿Un parche urgente pasa por la misma verificación y aprobación que una versión normal?"
+- id: ISO13485-8.4
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.4"
+  resumen: "Análisis de datos con entradas mínimas: feedback, conformidad del producto, tendencias de procesos y producto, proveedores, auditorías e informes de servicio"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿El análisis de datos incluye a los proveedores y los tickets de soporte? Enséñeme el último."
+- id: ISO13485-8.5.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.5.1"
+  resumen: "Identificar e implantar los cambios necesarios para mantener la eficacia del SGC y la seguridad y el rendimiento del producto"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué cambios del SGC se han hecho en el último año y de qué entrada salieron?"
+- id: ISO13485-8.5.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.5.2"
+  resumen: "Acción correctiva: causa raíz, verificación de que la acción no afecta negativamente al cumplimiento regulatorio ni a la seguridad y el rendimiento, y revisión de su eficacia"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "En las CAPA cerradas: ¿cuántas registran la revisión de eficacia y la comprobación de que no afectan a la seguridad del producto?"
+- id: ISO13485-8.5.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 13485 §8.5.3"
+  resumen: "Acción preventiva sobre causas de no conformidades potenciales"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué acción preventiva se ha abierto a partir de una tendencia, antes de que ocurriera un problema?"
 
 # --- UNE-EN ISO 14971 (armonizada) + ISO/TS 24971-2 ---
 - {id: ISO14971-4, tipo: norma, fuente: "ISO 14971 §4", resumen: "Proceso, responsabilidad de la dirección, política de aceptabilidad, competencia, plan y expediente de gestión de riesgos", capa: ambas}

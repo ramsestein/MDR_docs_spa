@@ -4,17 +4,19 @@ titulo: Plan de desarrollo del software
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-g, AEMPS-5.2, MDR-ANEXO-I, IEC62304-4, IEC62304-5.1, IEC62304-8, ISO13485-7.3]
+requisitos: [SGC-g, AEMPS-5.2, MDR-ANEXO-I, IEC62304-4, IEC62304-5.1, IEC62304-8, ISO13485-7.3.2, ISO13485-7.3.5, ISO13485-7.3.10, ISO13485-7.5.11]
 campos:
   - id: COM20.clase_seguridad
     pregunta: "¿Qué clase de seguridad de software (IEC 62304: A, B o C) tiene y por qué? (C si un fallo puede contribuir a una lesión grave o la muerte, incluso con medidas externas.)"
     obligatorio: true
     evidencias: [COM-13]
   - id: COM20.ciclo
+    cubre: [ISO13485-7.3.2]
     pregunta: "¿Cómo se ha organizado el desarrollo de este producto (fases, hitos, revisiones de diseño)?"
     obligatorio: true
     evidencias: [plan de proyecto, historial del repositorio]
   - id: COM20.configuracion
+    cubre: [ISO13485-7.3.10, ISO13485-7.5.11]
     pregunta: "¿Dónde está el código, cómo se versiona y cómo se identifica cada versión liberada (etiquetas, hash)?"
     obligatorio: true
     evidencias: [URL del repositorio interno]
@@ -22,6 +24,11 @@ campos:
     pregunta: "¿Qué normas o guías específicas se han seguido para este producto?"
     obligatorio: false
     evidencias: []
+  - id: COM20.revisiones
+    cubre: [ISO13485-7.3.5]
+    pregunta: "¿Qué revisiones del diseño se han hecho (p. ej. tras requisitos, tras verificación, antes de liberar), quién participó (al menos una persona que no haya desarrollado esa parte, y un perfil clínico) y dónde están las actas (ISO 13485 §7.3.5)?"
+    obligatorio: true
+    evidencias: [actas de revisión]
 ---
 
 # Plan de desarrollo del software
@@ -47,6 +54,10 @@ Equipo: responsable técnico {{equipo.responsable_tecnico}}; responsable clínic
 ## 4. Normas y guías aplicadas
 
 [[PENDIENTE COM20.normas]]
+
+## 5. Revisiones del diseño (ISO 13485 §7.3.5)
+
+[[PENDIENTE COM20.revisiones]]
 
 ## Fuentes
 

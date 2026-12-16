@@ -4,7 +4,7 @@ titulo: Informe de validación clínica
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-f, AEMPS-5.3, MDR-ANEXO-I, MDCG2020-1-CLI, GMLP-7, GMLP-8, IEC82304-1-6]
+requisitos: [SGC-f, AEMPS-5.3, MDR-ANEXO-I, MDCG2020-1-CLI, GMLP-7, GMLP-8, IEC82304-1-6, ISO13485-7.3.7]
 campos:
   - id: COM41.poblacion
     pregunta: "¿Qué población se incluyó finalmente (n, características) y se parece a la prevista?"
@@ -19,6 +19,7 @@ campos:
     obligatorio: true
     evidencias: []
   - id: COM41.conclusion
+    cubre: [ISO13485-7.3.7]
     pregunta: "¿Se cumplen los criterios de aceptación? ¿La evidencia sustenta la finalidad prevista tal como está escrita?"
     obligatorio: true
     evidencias: []

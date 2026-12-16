@@ -2,6 +2,81 @@
 
 Generada con `python3 herramientas/mdr.py trazabilidad`. No editar a mano.
 
+Los requisitos de ISO 13485 se comprueban a nivel de campo: cada subcláusula debe estar cubierta por un campo concreto (`cubre` en la cabecera) o por texto fijo del procedimiento (ancla `<!-- cubre: … -->`).
+
+## ISO 13485 por subcláusulas
+
+| Requisito | Fuente | Resumen | Aplicabilidad in-house | Cubierto por (documento y campo) |
+|---|---|---|---|---|
+| ISO13485-4.1.1 | ISO 13485 §4.1.1 | Documentar el SGC y mantener su eficacia; documentar el papel o papeles que asume la organización según los requisitos regulatorios | Aplica | INS-01 (INS01.roles) |
+| ISO13485-4.1.2 | ISO 13485 §4.1.2 | Determinar los procesos del SGC y aplicar un enfoque basado en riesgo a su control | Aplica | INS-01 (INS01.procesos) |
+| ISO13485-4.1.3 | ISO 13485 §4.1.3 | Secuencia e interacción de procesos; criterios, métodos, recursos, seguimiento y registros de cada proceso | Aplica | INS-01 (INS01.procesos, texto) |
+| ISO13485-4.1.4 | ISO 13485 §4.1.4 | Gestionar los cambios en los procesos: evaluar su impacto en el SGC y en los productos antes de implantarlos | Aplica | COM-53 (COM53.cambios_entorno); PR-02 (PR02.cambios_entorno); REG-11 (texto) |
+| ISO13485-4.1.5 | ISO 13485 §4.1.5 | Procesos externalizados: la responsabilidad no se externaliza; control proporcional al riesgo y acuerdos de calidad por escrito | Aplica adaptada | PR-04 (PR04.acuerdos_proveedores, PR04.frontera_subcontratacion, PR04.interfaces_internas) |
+| ISO13485-4.1.6 | ISO 13485 §4.1.6 | Validar el software usado en el SGC antes de su uso y tras cambios, de forma proporcional al riesgo | Aplica | PR-04 (PR04.validacion_herramientas); REG-12 (texto) |
+| ISO13485-4.2.1 | ISO 13485 §4.2.1 | Documentación del SGC: política y objetivos, manual, procedimientos y registros exigidos, y la que exija la normativa | Aplica | INS-01 (texto); PR-01 (PR01.repositorio) |
+| ISO13485-4.2.2 | ISO 13485 §4.2.2 | Manual de calidad: alcance, justificación de exclusiones y no aplicaciones, procedimientos, interacción de procesos y estructura documental | Aplica | INS-01 (INS01.exclusiones, texto) |
+| ISO13485-4.2.3 | ISO 13485 §4.2.3 | Expediente de cada producto: descripción, finalidad, etiquetado e instrucciones, especificaciones, fabricación, seguimiento y medición, instalación y servicio | Aplica | COM-05 (COM05.ubicacion, texto) |
+| ISO13485-4.2.4 | ISO 13485 §4.2.4 | Control de documentos: aprobación, revisión, estado de revisión, disponibilidad, documentos externos, obsoletos (se conserva una copia durante la vida útil) | Aplica | PR-01 (PR01.aprobacion, PR01.obsoletos) |
+| ISO13485-4.2.5 | ISO 13485 §4.2.5 | Control de registros: identificación, integridad, recuperación, conservación (vida útil y al menos 2 años desde la liberación) y protección de datos de salud | Aplica | PR-01 (PR01.conservacion, PR01.repositorio) |
+| ISO13485-5.1-5.2 | ISO 13485 §5.1-5.2 | Compromiso de la dirección (con evidencias) y enfoque al cliente: requisitos del usuario y regulatorios determinados y cumplidos | Aplica | INS-01 (INS01.politica); PR-03 (texto) |
+| ISO13485-5.3 | ISO 13485 §5.3 | Política de calidad: compromiso de cumplir requisitos y de mantener la eficacia del SGC, marco para objetivos, comunicada y revisada | Aplica | INS-01 (INS01.politica) |
+| ISO13485-5.4 | ISO 13485 §5.4 | Objetivos de calidad medibles, incluidos los necesarios para cumplir requisitos regulatorios y de producto; planificación y mantenimiento de la integridad del SGC en los cambios | Aplica | PR-03 (PR03.objetivos) |
+| ISO13485-5.5.1 | ISO 13485 §5.5.1 | Responsabilidades y autoridades documentadas; independencia y autoridad de quien verifica y libera | Aplica | COM-24 (COM24.autorizacion); INS-01 (INS01.organizacion); PR-07 (PR07.liberacion) |
+| ISO13485-5.5.2 | ISO 13485 §5.5.2 | Representante de la dirección con responsabilidad y autoridad sobre el SGC, que informa a la dirección y promueve la conciencia de los requisitos regulatorios | Aplica | INS-01 (INS01.representante) |
+| ISO13485-5.5.3 | ISO 13485 §5.5.3 | Comunicación interna, incluida la de la eficacia del SGC | Aplica | PR-03 (PR03.comunicacion_interna) |
+| ISO13485-5.6.1 | ISO 13485 §5.6.1 | Revisión por la dirección a intervalos planificados y documentados, con registros | Aplica | PR-03 (PR03.revision); REG-08 (texto) |
+| ISO13485-5.6.2 | ISO 13485 §5.6.2 | Entradas mínimas de la revisión: feedback, reclamaciones, notificaciones a autoridades, auditorías, seguimiento de procesos y producto, CAPA, seguimiento de revisiones previas, cambios, recomendaciones de mejora y requisitos regulatorios nuevos o modificados | Aplica | PR-03 (texto); REG-08 (texto) |
+| ISO13485-5.6.3 | ISO 13485 §5.6.3 | Salidas registradas: mejoras para mantener la eficacia, mejora del producto, cambios por nuevos requisitos regulatorios y recursos | Aplica | PR-03 (PR03.decisiones, texto); REG-08 (texto) |
+| ISO13485-6.1 | ISO 13485 §6.1 | Determinar y proporcionar los recursos para el SGC y los requisitos regulatorios y del usuario | Aplica | PR-03 (texto); PR-04 (PR04.perfiles) |
+| ISO13485-6.2 | ISO 13485 §6.2 | Competencia, formación y concienciación, con evaluación de la eficacia de la formación proporcional al riesgo del trabajo | Aplica | PR-04 (PR04.formacion, PR04.perfiles); REG-05 (texto) |
+| ISO13485-6.3 | ISO 13485 §6.3 | Infraestructura (incluidos hardware y software) documentada, que evita confusiones de producto, con requisitos de mantenimiento | Aplica | PR-04 (PR04.infraestructura) |
+| ISO13485-6.4.1 | ISO 13485 §6.4.1 | Requisitos del entorno de trabajo cuando puede afectar a la calidad del producto | Aplica adaptada | PR-04 (PR04.infraestructura) |
+| ISO13485-6.4.2 | ISO 13485 §6.4.2 | Control de la contaminación del producto, del entorno y del personal; requisitos para productos estériles | No aplica | INS-01 §2.1 (justificado) |
+| ISO13485-7.1 | ISO 13485 §7.1 | Planificación de la realización del producto con un proceso documentado de gestión de riesgos (ISO 14971) que cubre todo el ciclo | Aplica | COM-13 (COM13.peligros); PR-05 (PR05.metodos, PR05.politica_aceptabilidad); PR-07 (PR07.modelo_desarrollo) |
+| ISO13485-7.2.1 | ISO 13485 §7.2.1 | Determinar los requisitos del usuario, los no declarados pero necesarios, los regulatorios y la formación del usuario necesaria para un uso seguro | Aplica | COM-21 (COM21.requisitos_uso) |
+| ISO13485-7.2.2 | ISO 13485 §7.2.2 | Revisar los requisitos antes de comprometerse a suministrar el producto, resolver diferencias y registrar la revisión | Aplica | COM-21 (COM21.revision) |
+| ISO13485-7.2.3 | ISO 13485 §7.2.3 | Comunicación con los usuarios (información, consultas, feedback, reclamaciones, avisos) y con las autoridades | Aplica | COM-52 (COM52.incidentes); PR-09 (PR09.flujo_comunicacion, PR09.usuarios); PR-16 (PR16.avisos) |
+| ISO13485-7.3.2 | ISO 13485 §7.3.1-7.3.2 | Procedimiento y planificación del diseño: etapas, revisiones, verificación, validación, transferencia, responsabilidades y trazabilidad de salidas a entradas | Aplica | COM-20 (COM20.ciclo); PR-07 (PR07.modelo_desarrollo) |
+| ISO13485-7.3.3 | ISO 13485 §7.3.3 | Entradas del diseño (funcionales, de rendimiento, usabilidad, seguridad, regulatorias, salidas de la gestión de riesgos), revisadas y aprobadas | Aplica | COM-21 (COM21.funcionales, COM21.rendimiento, COM21.revision, COM21.riesgos) |
+| ISO13485-7.3.4 | ISO 13485 §7.3.4 | Salidas del diseño: cumplen las entradas, contienen o referencian los criterios de aceptación y se aprueban antes de liberarse | Aplica | COM-23 (COM23.trazabilidad); COM-24 (COM24.identificacion) |
+| ISO13485-7.3.5 | ISO 13485 §7.3.5 | Revisiones del diseño en las etapas planificadas, con representantes de las funciones implicadas y registros | Aplica | COM-20 (COM20.revisiones) |
+| ISO13485-7.3.6 | ISO 13485 §7.3.6 | Verificación del diseño según plan, con métodos, criterios de aceptación y justificación del tamaño muestral | Aplica | COM-23 (COM23.estrategia, COM23.resultados, COM23.trazabilidad) |
+| ISO13485-7.3.7 | ISO 13485 §7.3.7 | Validación del diseño con producto representativo, incluida la evaluación clínica o del rendimiento, completada antes de liberar | Aplica | COM-40 (COM40.diseno, COM40.objetivos, COM40.producto_representativo); COM-41 (COM41.conclusion) |
+| ISO13485-7.3.8 | ISO 13485 §7.3.8 | Transferencia del diseño: las salidas se verifican como adecuadas para producción antes de convertirse en especificaciones finales | Aplica | COM-23 (COM23.equivalencia) |
+| ISO13485-7.3.9 | ISO 13485 §7.3.9 | Control de cambios del diseño: evaluar su efecto en funciones, seguridad, requisitos regulatorios, gestión de riesgos y productos en uso; verificar, validar y aprobar antes de implantar | Aplica | COM-25 (COM25.modificaciones); COM-61 (COM61.historial); PR-02 (PR02.aprobacion_cambios, PR02.cambio_significativo, PR02.evaluacion_cambio); PR-13 (PR13.reentrenamiento) |
+| ISO13485-7.3.10 | ISO 13485 §7.3.10 | Expediente de diseño y desarrollo por producto, con los registros de conformidad y de cambios | Aplica | COM-05 (COM05.ubicacion, texto); COM-20 (COM20.configuracion); COM-61 (COM61.historial) |
+| ISO13485-7.4.1 | ISO 13485 §7.4.1 | Evaluación y selección de proveedores según su capacidad y el riesgo de lo que suministran; seguimiento y reevaluación | Aplica | PR-04 (PR04.proveedores); REG-06 (texto) |
+| ISO13485-7.4.2 | ISO 13485 §7.4.2 | Información de compra, incluido el acuerdo de que el proveedor notifique los cambios antes de implantarlos | Aplica | PR-04 (PR04.acuerdos_proveedores); REG-06 (texto) |
+| ISO13485-7.4.3 | ISO 13485 §7.4.3 | Verificación del producto comprado, proporcional al riesgo | Aplica | COM-22 (COM22.soup); PR-04 (PR04.verificacion_compras) |
+| ISO13485-7.5.1 | ISO 13485 §7.5.1 | Control de la producción: procedimientos, infraestructura cualificada, seguimiento, liberación y registro por lote o versión | Aplica adaptada | COM-24 (COM24.criterios); PR-07 (PR07.liberacion) |
+| ISO13485-7.5.2 | ISO 13485 §7.5.2 | Limpieza del producto | No aplica | INS-01 §2.1 (justificado) |
+| ISO13485-7.5.3 | ISO 13485 §7.5.3 | Actividades de instalación, con criterios de aceptación y registros | Aplica adaptada | COM-22 (COM22.entorno); PR-07 (PR07.instalacion) |
+| ISO13485-7.5.4 | ISO 13485 §7.5.4 | Actividades de servicio; análisis de los registros de servicio para detectar reclamaciones | Aplica adaptada | COM-25 (COM25.evaluacion, COM25.fuentes_problemas); PR-07 (PR07.mantenimiento) |
+| ISO13485-7.5.5 | ISO 13485 §7.5.5 | Requisitos particulares para productos estériles | No aplica | INS-01 §2.1 (justificado) |
+| ISO13485-7.5.6 | ISO 13485 §7.5.6 | Validación de procesos cuyo resultado no puede verificarse después, y del software usado en producción, proporcional al riesgo, con revalidación tras cambios | Aplica | COM-23 (COM23.equivalencia); PR-04 (PR04.validacion_herramientas); REG-12 (texto) |
+| ISO13485-7.5.7 | ISO 13485 §7.5.7 | Validación de la esterilización y de los sistemas de barrera estéril | No aplica | INS-01 §2.1 (justificado) |
+| ISO13485-7.5.8 | ISO 13485 §7.5.8 | Identificación del producto y de su estado; sistema UDI cuando lo exija la normativa; identificación de productos devueltos | Aplica adaptada | COM-24 (COM24.identificacion); COM-52 (COM52.identificacion) |
+| ISO13485-7.5.9 | ISO 13485 §7.5.9 | Trazabilidad con el alcance que exija la normativa (requisitos adicionales para implantables) | Aplica | PR-07 (PR07.trazabilidad) |
+| ISO13485-7.5.10 | ISO 13485 §7.5.10 | Propiedad del cliente, incluida la información confidencial de salud | Aplica | COM-70 (COM70.medidas); PR-14 (PR14.marco_seguridad) |
+| ISO13485-7.5.11 | ISO 13485 §7.5.11 | Preservación del producto durante el procesamiento, almacenamiento y distribución | Aplica adaptada | COM-20 (COM20.configuracion); PR-04 (PR04.infraestructura) |
+| ISO13485-7.6 | ISO 13485 §7.6 | Control de los equipos de seguimiento y medición; validación del software usado en seguimiento y medición; evaluar resultados previos si un equipo no es conforme | Aplica adaptada | PR-04 (PR04.validacion_herramientas); REG-12 (texto) |
+| ISO13485-8.1 | ISO 13485 §8.1 | Planificar el seguimiento, la medición, el análisis y la mejora, incluidas las técnicas estadísticas | Aplica | COM-60 (COM60.contraste, COM60.indicadores, COM60.umbrales); PR-12 (PR12.indicadores) |
+| ISO13485-8.2.1 | ISO 13485 §8.2.1 | Procedimiento de feedback con datos de producción y postproducción, como entrada a la gestión de riesgos | Aplica | COM-25 (COM25.fuentes_problemas); COM-60 (COM60.experiencia); PR-06 (PR06.experiencia_clinica); PR-08 (PR08.fuentes_datos) |
+| ISO13485-8.2.2 | ISO 13485 §8.2.2 | Tratamiento de reclamaciones: recibir, decidir si es reclamación, investigar (o justificar no hacerlo), decidir la notificación, tratar el producto afectado y decidir correcciones o CAPA | Aplica | PR-10 (PR10.deteccion, PR10.reclamaciones); REG-01 (texto) |
+| ISO13485-8.2.3 | ISO 13485 §8.2.3 | Procedimiento de notificación a las autoridades según los criterios regulatorios, con registros | Aplica | PR-10 (PR10.criterios_notificacion, PR10.evaluacion); REG-01 (texto) |
+| ISO13485-8.2.4 | ISO 13485 §8.2.4 | Auditoría interna planificada según la importancia de los procesos y los resultados previos, con auditores que no auditan su propio trabajo | Aplica | PR-15 (PR15.auditores, PR15.programa, PR15.seguimiento, texto); REG-09 (texto); REG-10 (texto) |
+| ISO13485-8.2.5 | ISO 13485 §8.2.5 | Seguimiento y medición de los procesos | Aplica | PR-12 (PR12.indicadores) |
+| ISO13485-8.2.6 | ISO 13485 §8.2.6 | Seguimiento y medición del producto; no liberar hasta completar lo planificado; registrar la identidad de quien autoriza la liberación | Aplica | COM-24 (COM24.autorizacion, COM24.criterios); PR-07 (PR07.liberacion) |
+| ISO13485-8.3.1 | ISO 13485 §8.3.1 | Procedimiento de control del producto no conforme: identificar, documentar, segregar, evaluar e investigar | Aplica | PR-16 (PR16.deteccion) |
+| ISO13485-8.3.2 | ISO 13485 §8.3.2 | Producto no conforme antes de la entrega: eliminar la no conformidad, impedir su uso o aceptarlo por concesión justificada y autorizada | Aplica | COM-24 (COM24.concesion); PR-16 (PR16.concesion) |
+| ISO13485-8.3.3 | ISO 13485 §8.3.3 | Producto no conforme detectado tras la entrega y procedimiento de avisos de seguridad, aplicable en cualquier momento | Aplica | PR-09 (PR09.usuarios); PR-10 (PR10.medidas_inmediatas); PR-16 (PR16.avisos, PR16.tras_entrega) |
+| ISO13485-8.3.4 | ISO 13485 §8.3.4 | Reproceso con procedimiento que considera efectos adversos y verificación posterior | Aplica adaptada | COM-25 (COM25.modificaciones); PR-07 (PR07.mantenimiento); PR-16 (texto) |
+| ISO13485-8.4 | ISO 13485 §8.4 | Análisis de datos con entradas mínimas: feedback, conformidad del producto, tendencias de procesos y producto, proveedores, auditorías e informes de servicio | Aplica | PR-12 (PR12.analisis_datos, texto) |
+| ISO13485-8.5.1 | ISO 13485 §8.5.1 | Identificar e implantar los cambios necesarios para mantener la eficacia del SGC y la seguridad y el rendimiento del producto | Aplica | PR-03 (PR03.decisiones); PR-12 (texto) |
+| ISO13485-8.5.2 | ISO 13485 §8.5.2 | Acción correctiva: causa raíz, verificación de que la acción no afecta negativamente al cumplimiento regulatorio ni a la seguridad y el rendimiento, y revisión de su eficacia | Aplica | PR-11 (PR11.analisis_causa, PR11.eficacia, PR11.no_afecta); REG-02 (texto) |
+| ISO13485-8.5.3 | ISO 13485 §8.5.3 | Acción preventiva sobre causas de no conformidades potenciales | Aplica | PR-11 (PR11.origenes, PR11.preventiva); REG-02 (texto) |
+
 ## Requisitos legales (vinculantes)
 
 | Requisito | Fuente | Resumen | Capa | Documentos |
@@ -12,22 +87,22 @@ Generada con `python3 herramientas/mdr.py trazabilidad`. No editar a mano.
 | MDR-5.5-c | MDR art. 5.5.c | Justificación de que las necesidades del grupo de pacientes no pueden satisfacerse (o no con el nivel de rendimiento adecuado) con un producto equivalente del mercado | comunicacion | COM-02, COM-60, PR-08, REG-03, REG-07 |
 | MDR-5.5-d | MDR art. 5.5.d | Facilitar a la autoridad competente, cuando lo solicite, información sobre el uso de los productos | institucional | PR-01, PR-09 |
 | MDR-5.5-e | MDR art. 5.5.e | Declaración pública: nombre y dirección del centro, datos para identificar los productos, declaración de cumplimiento de los RGSF (o cuáles no se cumplen plenamente y por qué) | institucional | INS-04 |
-| MDR-5.5-f | MDR art. 5.5.f | Documentación sobre instalaciones, proceso de fabricación, diseño y datos de rendimiento, incluida la finalidad prevista, suficientemente detallada para que la autoridad compruebe el cumplimiento de los RGSF | comunicacion | COM-01, COM-03, COM-10 |
+| MDR-5.5-f | MDR art. 5.5.f | Documentación sobre instalaciones, proceso de fabricación, diseño y datos de rendimiento, incluida la finalidad prevista, suficientemente detallada para que la autoridad compruebe el cumplimiento de los RGSF | comunicacion | COM-01, COM-03, COM-05, COM-10 |
 | MDR-5.5-g | MDR art. 5.5.g | Medidas para que todos los productos se fabriquen conforme a la documentación | ambas | COM-24, INS-01, PR-01, PR-07 |
 | MDR-5.5-h | MDR art. 5.5.h | Revisar la experiencia adquirida con el uso clínico y adoptar las acciones correctivas necesarias | ambas | COM-25, COM-60, PR-06, PR-08, PR-10, PR-11, REG-03 |
 | MDR-ANEXO-I | MDR anexo I | Requisitos generales de seguridad y funcionamiento (incl. 17 sistemas electrónicos programables y 23 información) | comunicacion | COM-11, COM-13, COM-14, COM-20, COM-21, COM-22, COM-23, COM-41, COM-50, COM-51, COM-52, COM-53, INS-05 |
-| SGC-a | MDR art. 10.9.a (modelo MDCG 2023-1) | Estrategia de cumplimiento normativo, incluida la gestión de las modificaciones | institucional | COM-61, INS-01, PR-02, REG-04 |
+| SGC-a | MDR art. 10.9.a (modelo MDCG 2023-1) | Estrategia de cumplimiento normativo, incluida la gestión de las modificaciones | institucional | COM-61, INS-01, PR-02, REG-04, REG-11 |
 | SGC-b | MDR art. 10.9.b | Identificación de los RGSF aplicables y de las opciones para cumplirlos | ambas | COM-11, INS-05, PR-07 |
-| SGC-c | MDR art. 10.9.c | Responsabilidad de la dirección | institucional | INS-01, INS-02, PR-03 |
-| SGC-d | MDR art. 10.9.d | Gestión de recursos, incluida la selección y el control de proveedores | institucional | COM-22, PR-04, REG-05, REG-06 |
+| SGC-c | MDR art. 10.9.c | Responsabilidad de la dirección | institucional | INS-01, INS-02, PR-03, REG-08 |
+| SGC-d | MDR art. 10.9.d | Gestión de recursos, incluida la selección y el control de proveedores | institucional | COM-22, PR-04, REG-05, REG-06, REG-12 |
 | SGC-e | MDR art. 10.9.e; anexo I sección 3 | Gestión de riesgos | ambas | COM-12, COM-13, COM-14, COM-50, PR-05, PR-13 |
 | SGC-f | MDR art. 10.9.f | Evaluación clínica (adaptada: validación clínica y seguimiento de la experiencia clínica) | ambas | COM-40, COM-41, COM-42, PR-06 |
 | SGC-g | MDR art. 10.9.g | Realización del producto: planificación, diseño, desarrollo, producción y servicio | ambas | COM-20, COM-21, COM-22, COM-23, COM-24, COM-25, COM-30, COM-31, COM-32, COM-50, PR-07, PR-13 |
 | SGC-i | MDR art. 10.9.i | Seguimiento tras la puesta en servicio | ambas | COM-60, PR-08, REG-03 |
 | SGC-j | MDR art. 10.9.j | Comunicación con la autoridad competente y los usuarios | institucional | PR-09 |
-| SGC-k | MDR art. 10.9.k | Notificación de incidentes graves y acciones correctivas de seguridad | institucional | INS-03, PR-10, REG-01 |
-| SGC-l | MDR art. 10.9.l | Acciones correctivas y preventivas y verificación de su eficacia | institucional | PR-11, REG-02 |
-| SGC-m | MDR art. 10.9.m | Seguimiento y medición, análisis de datos y mejora | institucional | PR-03, PR-12 |
+| SGC-k | MDR art. 10.9.k | Notificación de incidentes graves y acciones correctivas de seguridad | institucional | INS-03, PR-10, PR-16, REG-01 |
+| SGC-l | MDR art. 10.9.l | Acciones correctivas y preventivas y verificación de su eficacia | institucional | PR-11, PR-16, REG-02, REG-10 |
+| SGC-m | MDR art. 10.9.m | Seguimiento y medición, análisis de datos y mejora | institucional | PR-03, PR-12, PR-15, REG-08, REG-09, REG-10 |
 | RD-9.1 | RD 192/2023 art. 9.1 | Solo hospitales (RD 1277/2003) pueden fabricar in-house | institucional | INS-01 |
 | RD-9.3 | RD 192/2023 art. 9.3 | Prohibido fabricar in-house productos de clase IIb, III e implantables | comunicacion | COM-04, COM-10, PR-02 |
 | RD-9.4 | RD 192/2023 art. 9.4 | Prohibida la subcontratación de cualquier actividad de fabricación | ambas | COM-04, PR-02, PR-04, REG-06 |
@@ -38,7 +113,7 @@ Generada con `python3 herramientas/mdr.py trazabilidad`. No editar a mano.
 | RD-35.2 | RD 192/2023 art. 35.2 | Los profesionales notifican los incidentes graves a la AEMPS | institucional | PR-10, REG-01 |
 | RD-35.3 | RD 192/2023 art. 35.3 | El centro designa responsable de vigilancia y lo comunica a autoridades sanitarias y AEMPS | institucional | INS-03, PR-10 |
 | AEMPS-5.1 | Instrucción AEMPS, apdo. 5.1 | Documentación de la instalación (para software: infraestructura, entornos, equipos) | ambas | COM-03, COM-22, COM-51, COM-53, PR-04 |
-| AEMPS-5.2 | Instrucción AEMPS, apdo. 5.2 | Documentación del proceso de fabricación: procedimientos del SGC, gestión de riesgos, diseño y validación del software, trazabilidad, proveedores, archivo | ambas | COM-03, COM-12, COM-13, COM-20, COM-22, COM-23, COM-24, INS-01, PR-01, PR-04, PR-05, PR-07 |
+| AEMPS-5.2 | Instrucción AEMPS, apdo. 5.2 | Documentación del proceso de fabricación: procedimientos del SGC, gestión de riesgos, diseño y validación del software, trazabilidad, proveedores, archivo | ambas | COM-03, COM-05, COM-12, COM-13, COM-20, COM-22, COM-23, COM-24, INS-01, PR-01, PR-04, PR-05, PR-07 |
 | AEMPS-5.3 | Instrucción AEMPS, apdo. 5.3 | Datos de diseño y rendimiento: descripción, finalidad, principio de funcionamiento, RGSF y normas, datos preclínicos/clínicos, ciberseguridad, etiquetado e instrucciones | comunicacion | COM-01, COM-03, COM-10, COM-11, COM-30, COM-31, COM-40, COM-41, COM-51, COM-52 |
 | AEMPS-5.4 | Instrucción AEMPS, apdo. 5.4 | Seguimiento de la experiencia clínica: incidentes, reclamaciones, CAPA, vigilancia continua de equivalentes con marcado CE y evaluación anual del beneficio y de la necesidad de seguir fabricando | ambas | COM-03, COM-60, PR-06, PR-08, REG-01, REG-03, REG-07 |
 | AEMPS-VIG | Instrucción AEMPS, apdo. 5 (vigilancia) | Incidentes graves por NotificaPS indicando que es in-house; acciones correctivas de seguridad previstas comunicadas antes a psvigilancia@aemps.es | institucional | PR-10, REG-01 |
@@ -60,18 +135,6 @@ Generada con `python3 herramientas/mdr.py trazabilidad`. No editar a mano.
 
 | Requisito | Fuente | Resumen | Capa | Documentos |
 |---|---|---|---|---|
-| ISO13485-4.1 | ISO 13485 §4.1 | Requisitos generales del SGC, procesos externalizados y validación del software usado en el SGC (§4.1.6) | institucional | INS-01, INS-05, PR-04 |
-| ISO13485-4.2 | ISO 13485 §4.2 | Documentación: manual, expediente del producto (§4.2.3), control de documentos y registros | ambas | INS-01, PR-01 |
-| ISO13485-5 | ISO 13485 §5 | Responsabilidad de la dirección: política, objetivos, responsabilidades, representante, revisión por la dirección | institucional | INS-01, PR-03 |
-| ISO13485-6 | ISO 13485 §6 | Recursos: competencia y formación, infraestructura, ambiente de trabajo | institucional | PR-04 |
-| ISO13485-7.1 | ISO 13485 §7.1 | Planificación de la realización del producto, incluida la gestión de riesgos | ambas | PR-07 |
-| ISO13485-7.2 | ISO 13485 §7.2 | Determinación y revisión de requisitos del producto; comunicación con usuarios | comunicacion | COM-21 |
-| ISO13485-7.3 | ISO 13485 §7.3 | Diseño y desarrollo: planificación, entradas, salidas, revisión, verificación, validación, transferencia, cambios y expediente de diseño | ambas | COM-20, COM-40, PR-02, PR-07 |
-| ISO13485-7.4 | ISO 13485 §7.4 | Compras y control de proveedores | institucional | PR-04 |
-| ISO13485-7.5 | ISO 13485 §7.5 | Producción y servicio: validación de procesos y del software de producción (§7.5.6), identificación y trazabilidad (§7.5.8-7.5.9) | ambas | COM-24, PR-07 |
-| ISO13485-8.2 | ISO 13485 §8.2 | Retroalimentación, tratamiento de reclamaciones, notificación a autoridades, auditoría interna, seguimiento de procesos y producto | institucional | PR-08, PR-10, PR-12 |
-| ISO13485-8.3 | ISO 13485 §8.3 | Control del producto no conforme, también tras la puesta en servicio | institucional | PR-10 |
-| ISO13485-8.4-8.5 | ISO 13485 §8.4-8.5 | Análisis de datos y mejora (acciones correctivas y preventivas) | institucional | PR-11, PR-12 |
 | ISO14971-4 | ISO 14971 §4 | Proceso, responsabilidad de la dirección, política de aceptabilidad, competencia, plan y expediente de gestión de riesgos | ambas | COM-12, PR-05 |
 | ISO14971-5 | ISO 14971 §5 | Análisis de riesgos: uso previsto y mal uso previsible, características de seguridad, peligros y situaciones peligrosas, estimación | comunicacion | COM-10, COM-13 |
 | ISO14971-6-7 | ISO 14971 §6-7 | Evaluación y control del riesgo (diseño, protección, información), verificación de eficacia, riesgos derivados de las medidas | comunicacion | COM-13 |

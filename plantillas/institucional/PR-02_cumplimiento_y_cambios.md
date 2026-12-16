@@ -4,7 +4,7 @@ titulo: Estrategia de cumplimiento normativo y gestión de cambios
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-a, RD-9.3, RD-9.4, RD-9.6-7, RD-9.8, RD-9.10, AEMPS-12-B, AEMPS-12-CE, MDR-5.5-a, ISO13485-7.3]
+requisitos: [SGC-a, RD-9.3, RD-9.4, RD-9.6-7, RD-9.8, RD-9.10, AEMPS-12-B, AEMPS-12-CE, MDR-5.5-a, ISO13485-4.1.4, ISO13485-7.3.9]
 campos:
   - id: PR02.puerta_entrada
     pregunta: "¿Quién y cómo confirma, antes de iniciar una comunicación, que el producto es sanitario, de clase I o IIa y elegible para in-house? ¿Queda registrado?"
@@ -15,13 +15,25 @@ campos:
     obligatorio: true
     evidencias: []
   - id: PR02.cambio_significativo
+    cubre: [ISO13485-7.3.9]
     pregunta: "¿Qué criterios definen un cambio significativo (que obliga a revalidar o a actualizar la comunicación a la AEMPS)? Hay una propuesta por defecto; ajústala."
     obligatorio: true
     evidencias: []
   - id: PR02.aprobacion_cambios
+    cubre: [ISO13485-7.3.9]
     pregunta: "¿Quién aprueba un cambio y su puesta en producción?"
     obligatorio: true
     evidencias: []
+  - id: PR02.evaluacion_cambio
+    cubre: [ISO13485-7.3.9]
+    pregunta: "¿Qué se evalúa antes de aprobar un cambio? Como mínimo (ISO 13485 §7.3.9): su efecto en las funciones, el rendimiento, la usabilidad y la seguridad; en los requisitos regulatorios (¿hay que actualizar la comunicación a la AEMPS?); en el análisis de riesgos (COM-13); en los componentes; y en los pacientes ya atendidos con la versión anterior."
+    obligatorio: true
+    evidencias: []
+  - id: PR02.cambios_entorno
+    cubre: [ISO13485-4.1.4]
+    pregunta: "¿Cómo se gestionan los cambios en los procesos, plataformas y fuentes de datos de los que dependen los productos (p. ej. cambios de tablas o códigos en el almacén de datos, actualización de la HCE o de la plataforma de despliegue)? ¿Quién avisa al equipo del producto y con qué antelación? Las dependencias se registran en REG-11."
+    obligatorio: true
+    evidencias: [procedimiento de cambios de la unidad de datos, REG-11]
 ---
 
 # PR-02 · Estrategia de cumplimiento normativo y gestión de cambios
@@ -63,6 +75,16 @@ No significativos: cambios estéticos sin efecto en la información clínica, o 
 [[PENDIENTE PR02.aprobacion_cambios]]
 
 Cada cambio se registra en REG-04 y en el COM-61 del producto. Las modificaciones se comunican en la aplicación de la AEMPS, que decide si requieren una nueva comunicación (con tasa). El cese de un producto también se comunica.
+
+## 4. Evaluación de cada cambio (ISO 13485 §7.3.9)
+
+[[PENDIENTE PR02.evaluacion_cambio]]
+
+## 5. Cambios en el entorno y en las dependencias (ISO 13485 §4.1.4)
+
+[[PENDIENTE PR02.cambios_entorno]]
+
+Cada producto registra sus dependencias de datos y sistemas en REG-11.
 
 ## Fuentes
 
