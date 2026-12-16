@@ -35,7 +35,7 @@ expedientes/                # instancias de trabajo (copias rellenadas de las pl
 herramientas/mdr.py         # crear expedientes, ver estado, generar documentos finales, trazabilidad, autoauditoría
 ```
 
-El SGC sigue ISO 13485 **subcláusula a subcláusula**: `normativa/requisitos.yaml` recoge cada una con su aplicabilidad in-house (aplica, adaptada o no aplica, con justificación) y la pregunta que haría un auditor. Las piezas clave son:
+ISO 13485, ISO 14971 e IEC 62304 están desglosadas **por entregables** en `normativa/requisitos.yaml` (`nivel: campo`): cada uno con su aplicabilidad in-house (aplica, adaptada, aplica si procede o no aplica, con justificación), la pregunta que haría un auditor y, en IEC 62304, las clases de seguridad que lo exigen (`clases_62304`). Las piezas clave son:
 
 | Pieza | Para qué |
 |---|---|
@@ -46,6 +46,8 @@ El SGC sigue ISO 13485 **subcláusula a subcláusula**: `normativa/requisitos.ya
 | REG-08 | Acta de revisión por la dirección con las 12 entradas obligatorias |
 | REG-11 | Dependencias de datos y sistemas de cada producto |
 | REG-12 | Inventario y validación de herramientas (SGC, producción, seguimiento y medición) |
+| COM-20 §1 | Tabla de actividades de IEC 62304 exigidas según la clase de seguridad del producto (se genera desde la ficha) |
+| COM-12 a COM-14 | Expediente de gestión de riesgos de ISO 14971: plan, características de seguridad, prioridad de las opciones de control, riesgos derivados, completitud, riesgo residual global e informe |
 
 Nunca edites `plantillas/` para rellenar un caso real: trabaja siempre sobre `expedientes/`.
 
@@ -80,7 +82,9 @@ Reglas:
 
 - Cada campo puede declarar en su cabecera `cubre: [ISO13485-x.y.z]`: es la prueba de qué subcláusula documenta.
 - El texto fijo de un procedimiento que cubre un requisito lleva un ancla `<!-- cubre: ISO13485-x.y.z -->`. No borres las anclas al rellenar.
-- `mdr.py trazabilidad` falla si una subcláusula aplicable no tiene ningún campo ni texto que la cubra, si una plantilla cubre un requisito que no declara, o si una exclusión no tiene justificación. Ejecútalo tras tocar cualquier plantilla.
+- La aplicabilidad `condicional` ("aplica si procede", p. ej. software heredado) admite un NO APLICA con motivo; las demás no.
+- La clase de seguridad del software (`producto.clase_seguridad_software` en la ficha) decide qué actividades de IEC 62304 se exigen: `mdr.py estado` avisa de los campos que pueden marcarse NO APLICA por la clase, y `autoauditoria` no los cuenta. No rebajes la clase para ahorrar trabajo: se justifica en COM-20 a partir del análisis de riesgos.
+- `mdr.py trazabilidad` falla si un entregable aplicable no tiene ningún campo ni texto que lo cubra, si una plantilla cubre un requisito que no declara, o si una exclusión no tiene justificación. Ejecútalo tras tocar cualquier plantilla.
 
 ## 4. Flujo de trabajo
 
@@ -132,7 +136,7 @@ python3 herramientas/mdr.py autoauditoria             # institucional + cada com
 python3 herramientas/mdr.py autoauditoria <slug>      # un producto (incluye los requisitos institucionales)
 ```
 
-Genera `AUTOAUDITORIA.md` en el expediente con el estado de cada subcláusula de ISO 13485 y un registro provisional de no conformidades. Después actúa como **auditor**:
+Genera `AUTOAUDITORIA.md` en el expediente con el estado de cada entregable de ISO 13485, ISO 14971 e IEC 62304 y un registro provisional de no conformidades. Después actúa como **auditor**:
 
 1. Recorre los hallazgos por orden (SIN EVIDENCIA, INCOMPLETO, NO APLICA DISCUTIBLE). Para cada uno, haz a la persona la `pregunta del auditor` y pide la evidencia (documento o registro). Si la aporta, rellena el campo; si no, el hallazgo se mantiene.
 2. Para lo DOCUMENTADO, pide al menos un registro real que demuestre que se aplica (un acta, un REG cumplimentado, un commit con su revisión). Documentado no es implantado.
@@ -160,5 +164,9 @@ Genera `AUTOAUDITORIA.md` en el expediente con el estado de cada subcláusula de
   - herramientas de construcción, despliegue o medición sin validar o sin revalidar tras una actualización (§4.1.6, §7.5.6, §7.6);
   - una fuente de datos que puede cambiar sin que el equipo del producto se entere (§4.1.4);
   - CAPA cerradas sin revisión de eficacia o cuya única acción es "formar al personal" (§8.5.2);
-  - criterios de aceptación o umbrales de seguimiento fijados después de ver los datos (§7.3.3, §8.1).
+  - criterios de aceptación o umbrales de seguimiento fijados después de ver los datos (§7.3.3, §8.1);
+  - riesgos controlados solo con advertencias sin justificar por qué no se cambió el diseño (ISO 14971 §7.1);
+  - un informe de gestión de riesgos firmado después de liberar la versión (ISO 14971 §9);
+  - una versión liberada que no se puede reconstruir desde lo archivado (IEC 62304 §5.8);
+  - código de un proyecto de investigación reutilizado sin evaluarlo como software heredado (IEC 62304 §4.4).
 - **Idioma:** español. Referencias en formato APA.

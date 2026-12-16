@@ -2,10 +2,12 @@
 id: REG-04
 titulo: Solicitud y aprobación de cambio
 tipo: formulario
-requisitos: [SGC-a, RD-9.10, AEMPS-12-CE]
+requisitos: [SGC-a, RD-9.10, AEMPS-12-CE, IEC62304-8.2]
 ---
 
 # REG-04 · Solicitud y aprobación de cambio
+
+<!-- cubre: IEC62304-8.2 -->
 
 | Campo | Valor |
 |---|---|

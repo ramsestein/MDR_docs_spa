@@ -4,20 +4,26 @@ titulo: Gestión de riesgos
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-e, AEMPS-5.2, ISO14971-4, ISO14971-10, ISOTS24971-2, ISO13485-7.1]
+requisitos: [SGC-e, AEMPS-5.2, ISOTS24971-2, ISO13485-7.1, ISO14971-4.1-4.2, ISO14971-4.3]
 campos:
   - id: PR05.politica_aceptabilidad
-    cubre: [ISO13485-7.1]
+    cubre: [ISO13485-7.1, ISO14971-4.1-4.2]
     pregunta: "¿Cuál es la política de aceptabilidad del riesgo (matriz de probabilidad y severidad, criterios de aceptación, análisis beneficio-riesgo)?"
     obligatorio: true
     evidencias: [matriz de riesgos existente]
   - id: PR05.metodos
-    cubre: [ISO13485-7.1]
+    cubre: [ISO13485-7.1, ISO14971-4.1-4.2]
     pregunta: "¿Qué métodos de análisis se usan (análisis preliminar de peligros, FMEA, análisis de uso indebido)?"
     obligatorio: true
     evidencias: []
   - id: PR05.responsables
-    pregunta: "¿Quién participa en el análisis de riesgos (debe haber perfil clínico y técnico) y quién lo aprueba?"
+    cubre: [ISO14971-4.3]
+    pregunta: "¿Quién participa en el análisis de riesgos (debe haber perfil clínico y técnico), con qué competencia (conocimiento del producto, de su uso clínico y de las técnicas de gestión de riesgos) y quién lo aprueba? ¿Dónde consta esa competencia (ISO 14971 §4.3)?"
+    obligatorio: true
+    evidencias: []
+  - id: PR05.revision_proceso
+    cubre: [ISO14971-4.1-4.2]
+    pregunta: "¿Cada cuánto revisa la dirección que el proceso de gestión de riesgos sigue siendo adecuado (p. ej. en la revisión por la dirección, PR-03) y con qué datos (ISO 14971 §4.2)?"
     obligatorio: true
     evidencias: []
 ---
@@ -51,6 +57,10 @@ Peligros que deben analizarse siempre en software o IA:
 ## 4. Ciclo
 
 Plan (COM-12) → análisis y control (COM-13) → riesgo residual y beneficio-riesgo → informe (COM-14) → actualización con los datos de seguimiento (COM-60) y los incidentes.
+
+## 5. Revisión del proceso por la dirección (ISO 14971 §4.2)
+
+[[PENDIENTE PR05.revision_proceso]]
 
 ## Fuentes
 

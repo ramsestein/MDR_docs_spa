@@ -4,18 +4,20 @@ titulo: Ciclo de vida del software sanitario
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-b, SGC-g, MDR-5.5-g, AEMPS-5.2, IEC62304-4, IEC62304-6, IEC62304-8, IEC62304-9, ISO13485-5.5.1, ISO13485-7.1, ISO13485-7.3.2, ISO13485-7.5.1, ISO13485-7.5.3, ISO13485-7.5.4, ISO13485-7.5.9, ISO13485-8.2.6, ISO13485-8.3.4]
+requisitos: [SGC-b, SGC-g, MDR-5.5-g, AEMPS-5.2, ISO13485-5.5.1, ISO13485-7.1, ISO13485-7.3.2, ISO13485-7.5.1, ISO13485-7.5.3, ISO13485-7.5.4, ISO13485-7.5.9, ISO13485-8.2.6, ISO13485-8.3.4, IEC62304-5.1, IEC62304-5.5, IEC62304-5.6, IEC62304-6.1]
 campos:
   - id: PR07.modelo_desarrollo
-    cubre: [ISO13485-7.3.2, ISO13485-7.1]
+    cubre: [ISO13485-7.3.2, ISO13485-7.1, IEC62304-5.1]
     pregunta: "¿Qué metodología de desarrollo se usa (ágil, iterativa)? ¿Cómo se integran en ella los entregables de IEC 62304?"
     obligatorio: true
     evidencias: [guías de desarrollo, estándar interno]
   - id: PR07.herramientas
+    cubre: [IEC62304-5.1]
     pregunta: "¿Qué herramientas se usan (control de versiones, revisión de código, CI/CD, gestión de incidencias, registro de experimentos de ML)?"
     obligatorio: true
     evidencias: []
   - id: PR07.verificacion
+    cubre: [IEC62304-5.5, IEC62304-5.6]
     pregunta: "¿Qué tipos de verificación se exigen (pruebas unitarias, integración, sistema, regresión) y con qué cobertura mínima según la clase de seguridad?"
     obligatorio: true
     evidencias: []
@@ -25,7 +27,7 @@ campos:
     obligatorio: true
     evidencias: []
   - id: PR07.mantenimiento
-    cubre: [ISO13485-7.5.4, ISO13485-8.3.4]
+    cubre: [ISO13485-7.5.4, ISO13485-8.3.4, IEC62304-6.1]
     pregunta: "¿Cómo se gestionan los defectos y parches en producción, incluidos los de seguridad?"
     obligatorio: true
     evidencias: []

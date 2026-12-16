@@ -4,28 +4,30 @@ titulo: Plan de mantenimiento del software y resolución de problemas
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [IEC62304-6, IEC62304-9, IEC62304-8, IEC82304-1-8, IEC81001-5-1-REL, SGC-g, MDR-5.5-h, ISO13485-7.3.9, ISO13485-7.5.4, ISO13485-8.2.1, ISO13485-8.3.4]
+requisitos: [IEC82304-1-8, IEC81001-5-1-REL, SGC-g, MDR-5.5-h, ISO13485-7.3.9, ISO13485-7.5.4, ISO13485-8.2.1, ISO13485-8.3.4, IEC62304-6.1, IEC62304-6.2, IEC62304-6.3, IEC62304-7.4, IEC62304-9.1-9.4, IEC62304-9.5-9.8]
 campos:
   - id: COM25.fuentes_problemas
-    cubre: [ISO13485-7.5.4, ISO13485-8.2.1]
+    cubre: [ISO13485-7.5.4, ISO13485-8.2.1, IEC62304-6.1, IEC62304-9.1-9.4]
     pregunta: "¿Por qué vías llegan los problemas del producto (usuarios, monitorización automática, incidentes, avisos de vulnerabilidad de componentes)? ¿Dónde se registran?"
     obligatorio: true
     evidencias: [gestor de incidencias]
   - id: COM25.evaluacion
-    cubre: [ISO13485-7.5.4]
+    cubre: [ISO13485-7.5.4, IEC62304-6.2, IEC62304-9.1-9.4]
     pregunta: "¿Cómo se evalúa cada problema: si afecta a la seguridad, si es un incidente que hay que notificar (PR-10), qué versiones afecta?"
     obligatorio: true
     evidencias: []
   - id: COM25.modificaciones
-    cubre: [ISO13485-8.3.4, ISO13485-7.3.9]
-    pregunta: "¿Cómo se implementa una modificación (análisis de impacto, gestión de riesgos, verificación y regresión, liberación según PR-07, registro en COM-61)?"
+    cubre: [ISO13485-8.3.4, ISO13485-7.3.9, IEC62304-6.2, IEC62304-6.3, IEC62304-7.4, IEC62304-9.5-9.8]
+    pregunta: "¿Cómo se implementa una modificación (análisis de impacto y de seguridad, gestión de riesgos, verificación y regresión, liberación según PR-07, registro en COM-61) y cómo se verifica que el problema quedó resuelto sin introducir otros (IEC 62304 §6.3, §7.4 y §9.7)?"
     obligatorio: true
     evidencias: [PR-02, PR-07]
   - id: COM25.soup_actualizaciones
+    cubre: [IEC62304-6.1]
     pregunta: "¿Cómo se vigilan y actualizan los SOUP, las librerías y el modelo base (avisos de seguridad, fin de soporte, plazos)?"
     obligatorio: true
     evidencias: [SBOM, COM-22]
   - id: COM25.tendencias
+    cubre: [IEC62304-9.5-9.8]
     pregunta: "¿Cómo se analizan las tendencias de problemas para detectar fallos sistemáticos?"
     obligatorio: true
     evidencias: []

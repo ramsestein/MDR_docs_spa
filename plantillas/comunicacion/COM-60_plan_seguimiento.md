@@ -4,20 +4,20 @@ titulo: Plan de seguimiento del producto en uso
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-i, MDR-5.5-h, AEMPS-5.4, MDR-5.5-c, GMLP-10, IEC82304-1-8, ISO14971-10, ISO13485-8.1, ISO13485-8.2.1]
+requisitos: [SGC-i, MDR-5.5-h, AEMPS-5.4, MDR-5.5-c, GMLP-10, IEC82304-1-8, ISO13485-8.1, ISO13485-8.2.1, ISO14971-10]
 campos:
   - id: COM60.indicadores
-    cubre: [ISO13485-8.1]
+    cubre: [ISO13485-8.1, ISO14971-10]
     pregunta: "¿Qué indicadores se monitorizan en uso real (rendimiento, calibración, subgrupos, distribución de entradas, uso, disponibilidad) y con qué periodicidad?"
     obligatorio: true
     evidencias: [panel de monitorización]
   - id: COM60.umbrales
-    cubre: [ISO13485-8.1]
+    cubre: [ISO13485-8.1, ISO14971-10]
     pregunta: "¿Qué umbrales disparan una revisión, la suspensión del producto o una CAPA?"
     obligatorio: true
     evidencias: []
   - id: COM60.experiencia
-    cubre: [ISO13485-8.2.1]
+    cubre: [ISO13485-8.2.1, ISO14971-10]
     pregunta: "¿Cómo se recoge la experiencia de los usuarios y la revisión de casos (feedback, auditoría de falsos negativos)?"
     obligatorio: true
     evidencias: []

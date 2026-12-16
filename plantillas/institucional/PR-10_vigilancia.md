@@ -4,10 +4,10 @@ titulo: Vigilancia de incidentes y acciones correctivas de seguridad
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-k, RD-35.2, RD-35.3, AEMPS-VIG, MDR-5.5-h, ISO13485-8.2.2, ISO13485-8.2.3, ISO13485-8.3.3]
+requisitos: [SGC-k, RD-35.2, RD-35.3, AEMPS-VIG, MDR-5.5-h, ISO13485-8.2.2, ISO13485-8.2.3, ISO13485-8.3.3, IEC62304-9.1-9.4]
 campos:
   - id: PR10.deteccion
-    cubre: [ISO13485-8.2.2]
+    cubre: [ISO13485-8.2.2, IEC62304-9.1-9.4]
     pregunta: "¿Cómo detecta y comunica internamente un usuario un posible incidente con el software (canal, formulario, plazo)?"
     obligatorio: true
     evidencias: [procedimiento de notificación de incidentes del centro]

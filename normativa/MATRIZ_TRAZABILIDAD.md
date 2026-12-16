@@ -2,9 +2,9 @@
 
 Generada con `python3 herramientas/mdr.py trazabilidad`. No editar a mano.
 
-Los requisitos de ISO 13485 se comprueban a nivel de campo: cada subcláusula debe estar cubierta por un campo concreto (`cubre` en la cabecera) o por texto fijo del procedimiento (ancla `<!-- cubre: … -->`).
+Los requisitos de ISO 13485, ISO 14971 e IEC 62304 se comprueban a nivel de campo: cada entregable debe estar cubierto por un campo concreto (`cubre` en la cabecera) o por texto fijo del procedimiento (ancla `<!-- cubre: … -->`).
 
-## ISO 13485 por subcláusulas
+## ISO 13485 por entregables
 
 | Requisito | Fuente | Resumen | Aplicabilidad in-house | Cubierto por (documento y campo) |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ Los requisitos de ISO 13485 se comprueban a nivel de campo: cada subcláusula de
 | ISO13485-7.2.3 | ISO 13485 §7.2.3 | Comunicación con los usuarios (información, consultas, feedback, reclamaciones, avisos) y con las autoridades | Aplica | COM-52 (COM52.incidentes); PR-09 (PR09.flujo_comunicacion, PR09.usuarios); PR-16 (PR16.avisos) |
 | ISO13485-7.3.2 | ISO 13485 §7.3.1-7.3.2 | Procedimiento y planificación del diseño: etapas, revisiones, verificación, validación, transferencia, responsabilidades y trazabilidad de salidas a entradas | Aplica | COM-20 (COM20.ciclo); PR-07 (PR07.modelo_desarrollo) |
 | ISO13485-7.3.3 | ISO 13485 §7.3.3 | Entradas del diseño (funcionales, de rendimiento, usabilidad, seguridad, regulatorias, salidas de la gestión de riesgos), revisadas y aprobadas | Aplica | COM-21 (COM21.funcionales, COM21.rendimiento, COM21.revision, COM21.riesgos) |
-| ISO13485-7.3.4 | ISO 13485 §7.3.4 | Salidas del diseño: cumplen las entradas, contienen o referencian los criterios de aceptación y se aprueban antes de liberarse | Aplica | COM-23 (COM23.trazabilidad); COM-24 (COM24.identificacion) |
+| ISO13485-7.3.4 | ISO 13485 §7.3.4 | Salidas del diseño: cumplen las entradas, contienen o referencian los criterios de aceptación y se aprueban antes de liberarse | Aplica | COM-22 (COM22.arquitectura); COM-23 (COM23.trazabilidad); COM-24 (COM24.identificacion) |
 | ISO13485-7.3.5 | ISO 13485 §7.3.5 | Revisiones del diseño en las etapas planificadas, con representantes de las funciones implicadas y registros | Aplica | COM-20 (COM20.revisiones) |
 | ISO13485-7.3.6 | ISO 13485 §7.3.6 | Verificación del diseño según plan, con métodos, criterios de aceptación y justificación del tamaño muestral | Aplica | COM-23 (COM23.estrategia, COM23.resultados, COM23.trazabilidad) |
 | ISO13485-7.3.7 | ISO 13485 §7.3.7 | Validación del diseño con producto representativo, incluida la evaluación clínica o del rendimiento, completada antes de liberar | Aplica | COM-40 (COM40.diseno, COM40.objetivos, COM40.producto_representativo); COM-41 (COM41.conclusion) |
@@ -59,7 +59,7 @@ Los requisitos de ISO 13485 se comprueban a nivel de campo: cada subcláusula de
 | ISO13485-7.5.8 | ISO 13485 §7.5.8 | Identificación del producto y de su estado; sistema UDI cuando lo exija la normativa; identificación de productos devueltos | Aplica adaptada | COM-24 (COM24.identificacion); COM-52 (COM52.identificacion) |
 | ISO13485-7.5.9 | ISO 13485 §7.5.9 | Trazabilidad con el alcance que exija la normativa (requisitos adicionales para implantables) | Aplica | PR-07 (PR07.trazabilidad) |
 | ISO13485-7.5.10 | ISO 13485 §7.5.10 | Propiedad del cliente, incluida la información confidencial de salud | Aplica | COM-70 (COM70.medidas); PR-14 (PR14.marco_seguridad) |
-| ISO13485-7.5.11 | ISO 13485 §7.5.11 | Preservación del producto durante el procesamiento, almacenamiento y distribución | Aplica adaptada | COM-20 (COM20.configuracion); PR-04 (PR04.infraestructura) |
+| ISO13485-7.5.11 | ISO 13485 §7.5.11 | Preservación del producto durante el procesamiento, almacenamiento y distribución | Aplica adaptada | COM-20 (COM20.configuracion); COM-24 (COM24.construccion); PR-04 (PR04.infraestructura) |
 | ISO13485-7.6 | ISO 13485 §7.6 | Control de los equipos de seguimiento y medición; validación del software usado en seguimiento y medición; evaluar resultados previos si un equipo no es conforme | Aplica adaptada | PR-04 (PR04.validacion_herramientas); REG-12 (texto) |
 | ISO13485-8.1 | ISO 13485 §8.1 | Planificar el seguimiento, la medición, el análisis y la mejora, incluidas las técnicas estadísticas | Aplica | COM-60 (COM60.contraste, COM60.indicadores, COM60.umbrales); PR-12 (PR12.indicadores) |
 | ISO13485-8.2.1 | ISO 13485 §8.2.1 | Procedimiento de feedback con datos de producción y postproducción, como entrada a la gestión de riesgos | Aplica | COM-25 (COM25.fuentes_problemas); COM-60 (COM60.experiencia); PR-06 (PR06.experiencia_clinica); PR-08 (PR08.fuentes_datos) |
@@ -76,6 +76,52 @@ Los requisitos de ISO 13485 se comprueban a nivel de campo: cada subcláusula de
 | ISO13485-8.5.1 | ISO 13485 §8.5.1 | Identificar e implantar los cambios necesarios para mantener la eficacia del SGC y la seguridad y el rendimiento del producto | Aplica | PR-03 (PR03.decisiones); PR-12 (texto) |
 | ISO13485-8.5.2 | ISO 13485 §8.5.2 | Acción correctiva: causa raíz, verificación de que la acción no afecta negativamente al cumplimiento regulatorio ni a la seguridad y el rendimiento, y revisión de su eficacia | Aplica | PR-11 (PR11.analisis_causa, PR11.eficacia, PR11.no_afecta); REG-02 (texto) |
 | ISO13485-8.5.3 | ISO 13485 §8.5.3 | Acción preventiva sobre causas de no conformidades potenciales | Aplica | PR-11 (PR11.origenes, PR11.preventiva); REG-02 (texto) |
+
+## ISO 14971 por entregables
+
+| Requisito | Fuente | Resumen | Aplicabilidad in-house | Cubierto por (documento y campo) |
+|---|---|---|---|---|
+| ISO14971-4.1-4.2 | ISO 14971 §4.1-4.2 | Proceso documentado de gestión de riesgos durante todo el ciclo de vida; la dirección define la política para fijar los criterios de aceptabilidad y revisa la idoneidad del proceso | Aplica | PR-05 (PR05.metodos, PR05.politica_aceptabilidad, PR05.revision_proceso) |
+| ISO14971-4.3 | ISO 14971 §4.3 | Competencia de quienes gestionan los riesgos (conocimiento del producto, su uso clínico y las técnicas de gestión de riesgos), con registros | Aplica | COM-12 (COM12.equipo); PR-05 (PR05.responsables) |
+| ISO14971-4.4 | ISO 14971 §4.4 | Plan de gestión de riesgos por producto: alcance y fases, responsabilidades, revisiones, criterios de aceptabilidad (incluido el riesgo residual global), verificación de las medidas y recogida de información de producción y postproducción | Aplica | COM-12 (COM12.actividades, COM12.alcance, COM12.criterios, COM12.equipo) |
+| ISO14971-4.5 | ISO 14971 §4.5 | Expediente de gestión de riesgos con trazabilidad de cada peligro a su análisis, evaluación, control, verificación y riesgo residual | Aplica | COM-12 (texto) |
+| ISO14971-5.2 | ISO 14971 §5.2 | Uso previsto y uso indebido razonablemente previsible | Aplica | COM-10 (COM10.uso_indebido_previsible) |
+| ISO14971-5.3 | ISO 14971 §5.3 | Características cualitativas y cuantitativas del producto que pueden afectar a la seguridad | Aplica | COM-13 (COM13.caracteristicas_seguridad) |
+| ISO14971-5.4-5.5 | ISO 14971 §5.4-5.5 | Identificación de peligros, secuencias de sucesos y situaciones peligrosas, y estimación del riesgo de cada una | Aplica | COM-13 (COM13.peligros, COM13.riesgos_ml) |
+| ISO14971-6 | ISO 14971 §6 | Evaluación de cada riesgo frente a los criterios de aceptabilidad del plan | Aplica | COM-13 (COM13.peligros) |
+| ISO14971-7.1 | ISO 14971 §7.1 | Análisis de opciones de control en orden de prioridad: diseño intrínsecamente seguro, medidas de protección, información para la seguridad | Aplica | COM-13 (COM13.opciones_control) |
+| ISO14971-7.2 | ISO 14971 §7.2 | Implantación de las medidas de control y verificación de su implantación y de su eficacia | Aplica | COM-13 (COM13.verificacion_controles) |
+| ISO14971-7.3-7.4 | ISO 14971 §7.3-7.4 | Evaluación del riesgo residual de cada peligro y, si no es aceptable, análisis beneficio-riesgo | Aplica | COM-13 (COM13.peligros); COM-14 (COM14.beneficio, COM14.riesgo_residual) |
+| ISO14971-7.5-7.6 | ISO 14971 §7.5-7.6 | Riesgos introducidos por las propias medidas de control y comprobación de que se han considerado todas las situaciones peligrosas | Aplica | COM-13 (COM13.riesgos_derivados) |
+| ISO14971-8 | ISO 14971 §8 | Evaluación del riesgo residual global frente al beneficio e información a los usuarios de los riesgos residuales significativos | Aplica | COM-14 (COM14.beneficio, COM14.conclusion, COM14.riesgo_residual); COM-52 (COM52.advertencias) |
+| ISO14971-9 | ISO 14971 §9 | Revisión de la gestión de riesgos antes de la liberación e informe de gestión de riesgos aprobado | Aplica | COM-14 (COM14.conclusion) |
+| ISO14971-10 | ISO 14971 §10 | Sistema para recoger y revisar información de producción y postproducción (incluido el estado de la técnica) y actuar sobre el expediente de riesgos | Aplica | COM-60 (COM60.experiencia, COM60.indicadores, COM60.umbrales); PR-08 (PR08.fuentes_datos) |
+
+## IEC 62304 por entregables
+
+| Requisito | Fuente | Resumen | Aplicabilidad in-house | Clases (IEC 62304) | Cubierto por (documento y campo) |
+|---|---|---|---|---|---|
+| IEC62304-4.3 | IEC 62304 §4.3 | Clasificación de seguridad del software (A, B o C) según el daño al que puede contribuir, con su justificación | Aplica | A, B, C | COM-20 (COM20.clase_seguridad, texto) |
+| IEC62304-4.4 | IEC 62304 §4.4 | Software heredado (no desarrollado con esta norma): evaluación de riesgos, anomalías conocidas y documentación de la brecha | Aplica si procede | A, B, C | COM-20 (COM20.legado) |
+| IEC62304-5.1 | IEC 62304 §5.1 | Plan de desarrollo: procesos, entregables, trazabilidad, verificación, gestión de riesgos, documentación y configuración (integración y elementos de soporte en B y C; normas, métodos y herramientas en C) | Aplica | A, B, C | COM-20 (COM20.ciclo, COM20.configuracion, COM20.normas); PR-07 (PR07.herramientas, PR07.modelo_desarrollo) |
+| IEC62304-5.2 | IEC 62304 §5.2 | Requisitos del software documentados y verificados, incluidos los de control de riesgos (B y C) y la reevaluación del análisis de riesgos | Aplica | A, B, C | COM-21 (COM21.funcionales, COM21.rendimiento, COM21.revision, COM21.riesgos, COM21.seguridad_datos) |
+| IEC62304-5.3 | IEC 62304 §5.3 | Arquitectura: elementos, interfaces, requisitos funcionales y de entorno de cada SOUP, verificación de la arquitectura (segregación para control de riesgos en C) | Aplica | B, C | COM-22 (COM22.arquitectura, COM22.soup, COM22.verificacion_arquitectura) |
+| IEC62304-5.4 | IEC 62304 §5.4 | Descomposición en unidades (B y C) y diseño detallado de cada unidad e interfaz (C) | Aplica | B, C | COM-22 (COM22.diseno_detallado, COM22.unidades) |
+| IEC62304-5.5 | IEC 62304 §5.5 | Implementación de unidades y su verificación con criterios de aceptación (verificación en B y C; criterios adicionales en C) | Aplica | A, B, C | COM-23 (COM23.estrategia); PR-07 (PR07.verificacion) |
+| IEC62304-5.6 | IEC 62304 §5.6 | Integración de unidades y pruebas de integración, con regresión y registro de resultados | Aplica | B, C | COM-23 (COM23.estrategia); PR-07 (PR07.verificacion) |
+| IEC62304-5.7 | IEC 62304 §5.7 | Pruebas del sistema de software frente a cada requisito, gestión de anomalías, repetición tras cambios y registro de resultados | Aplica | A, B, C | COM-23 (COM23.estrategia, COM23.resultados, COM23.trazabilidad) |
+| IEC62304-5.8 | IEC 62304 §5.8 | Liberación: verificación completa, anomalías residuales conocidas documentadas y evaluadas, versión documentada, cómo se construyó, archivo y entrega fiable | Aplica | A, B, C | COM-24 (COM24.concesion, COM24.construccion, COM24.criterios, COM24.identificacion, COM24.notas) |
+| IEC62304-6.1 | IEC 62304 §6.1 | Plan de mantenimiento: recepción y evaluación del feedback, criterios para decidir si un problema es de seguridad, uso de los procesos de problemas y cambios, gestión de las actualizaciones de SOUP | Aplica | A, B, C | COM-25 (COM25.fuentes_problemas, COM25.soup_actualizaciones); PR-07 (PR07.mantenimiento) |
+| IEC62304-6.2 | IEC 62304 §6.2 | Análisis de problemas y de solicitudes de modificación: seguimiento del feedback, informes de problema, análisis de impacto, aprobación y comunicación a usuarios y autoridades | Aplica | A, B, C | COM-25 (COM25.evaluacion, COM25.modificaciones) |
+| IEC62304-6.3 | IEC 62304 §6.3 | Implementación de modificaciones con el proceso de desarrollo y nueva liberación | Aplica | A, B, C | COM-25 (COM25.modificaciones) |
+| IEC62304-7.1 | IEC 62304 §7.1 | Análisis del software que puede contribuir a situaciones peligrosas, incluidas las anomalías publicadas de los SOUP, y de sus causas | Aplica | B, C | COM-13 (COM13.peligros); COM-22 (COM22.soup) |
+| IEC62304-7.2-7.3 | IEC 62304 §7.2-7.3 | Medidas de control de riesgos implementadas en software (como requisitos) y verificación de cada una, con trazabilidad | Aplica | B, C | COM-13 (COM13.verificacion_controles); COM-21 (COM21.riesgos); COM-23 (COM23.trazabilidad) |
+| IEC62304-7.4 | IEC 62304 §7.4 | Gestión de riesgos de los cambios del software: si afectan a la seguridad, a las medidas existentes o introducen nuevas causas | Aplica | A, B, C | COM-25 (COM25.modificaciones); PR-02 (PR02.evaluacion_cambio) |
+| IEC62304-8.1 | IEC 62304 §8.1 | Identificación de la configuración: elementos de configuración, SOUP (nombre, fabricante, versión) y documentación de la configuración del sistema | Aplica | A, B, C | COM-20 (COM20.configuracion); COM-22 (COM22.soup); COM-24 (COM24.identificacion) |
+| IEC62304-8.2 | IEC 62304 §8.2 | Control de cambios de los elementos de configuración: aprobación, implementación, verificación y trazabilidad | Aplica | A, B, C | PR-02 (PR02.aprobacion_cambios); REG-04 (texto) |
+| IEC62304-8.3 | IEC 62304 §8.3 | Registro del estado de la configuración e historial de cambios | Aplica | A, B, C | COM-61 (COM61.historial) |
+| IEC62304-9.1-9.4 | IEC 62304 §9.1-9.4 | Informes de problema (tipo, alcance, criticidad), investigación de causas y de su relevancia para la seguridad, aviso a las partes afectadas y uso del control de cambios | Aplica | A, B, C | COM-25 (COM25.evaluacion, COM25.fuentes_problemas); PR-10 (PR10.deteccion) |
+| IEC62304-9.5-9.8 | IEC 62304 §9.5-9.8 | Registros de problemas, análisis de tendencias, verificación de la resolución y contenido de la documentación de pruebas | Aplica | A, B, C | COM-23 (COM23.resultados); COM-25 (COM25.modificaciones, COM25.tendencias) |
 
 ## Requisitos legales (vinculantes)
 
@@ -135,23 +181,7 @@ Los requisitos de ISO 13485 se comprueban a nivel de campo: cada subcláusula de
 
 | Requisito | Fuente | Resumen | Capa | Documentos |
 |---|---|---|---|---|
-| ISO14971-4 | ISO 14971 §4 | Proceso, responsabilidad de la dirección, política de aceptabilidad, competencia, plan y expediente de gestión de riesgos | ambas | COM-12, PR-05 |
-| ISO14971-5 | ISO 14971 §5 | Análisis de riesgos: uso previsto y mal uso previsible, características de seguridad, peligros y situaciones peligrosas, estimación | comunicacion | COM-10, COM-13 |
-| ISO14971-6-7 | ISO 14971 §6-7 | Evaluación y control del riesgo (diseño, protección, información), verificación de eficacia, riesgos derivados de las medidas | comunicacion | COM-13 |
-| ISO14971-8-9 | ISO 14971 §8-9 | Evaluación del riesgo residual global, beneficio-riesgo e informe de gestión de riesgos | comunicacion | COM-14 |
-| ISO14971-10 | ISO 14971 §10 | Actividades de producción y postproducción: recogida y revisión de información | ambas | COM-60, PR-05, PR-08 |
 | ISOTS24971-2 | ISO/TS 24971-2:2026 | Riesgos específicos de ML (datos, sesgo, sobreajuste, deriva, interpretabilidad, interacción humano-IA) aplicados a cada cláusula de la ISO 14971 | comunicacion | COM-13, PR-05 |
-| IEC62304-4 | IEC 62304 §4 | Requisitos generales: SGC, gestión de riesgos y clasificación de seguridad del software (A/B/C) | comunicacion | COM-20, PR-07 |
-| IEC62304-5.1 | IEC 62304 §5.1 | Plan de desarrollo del software (normas, métodos, herramientas, integración, verificación, configuración, documentación) | comunicacion | COM-20 |
-| IEC62304-5.2 | IEC 62304 §5.2 | Análisis de requisitos del software, incluidos los de control de riesgos, y su verificación | comunicacion | COM-21 |
-| IEC62304-5.3 | IEC 62304 §5.3 | Diseño de la arquitectura: elementos, interfaces, SOUP (requisitos funcionales y de hardware/software), segregación | comunicacion | COM-22 |
-| IEC62304-5.4-5.5 | IEC 62304 §5.4-5.5 | Diseño detallado (clases B y C) e implementación y verificación de unidades con criterios de aceptación | comunicacion | COM-22, COM-23 |
-| IEC62304-5.6-5.7 | IEC 62304 §5.6-5.7 | Pruebas de integración y de sistema, regresión y registro de resultados | comunicacion | COM-23 |
-| IEC62304-5.8 | IEC 62304 §5.8 | Liberación: verificación completa, anomalías residuales conocidas evaluadas, versión documentada y archivada, entrega fiable | comunicacion | COM-24 |
-| IEC62304-6 | IEC 62304 §6 | Proceso de mantenimiento: plan, análisis de problemas y modificaciones, implementación de modificaciones | ambas | COM-25, PR-07 |
-| IEC62304-7 | IEC 62304 §7 | Gestión de riesgos del software: contribución a situaciones peligrosas, riesgos de SOUP, verificación de medidas, cambios | comunicacion | COM-12, COM-13 |
-| IEC62304-8 | IEC 62304 §8 | Gestión de la configuración: identificación de elementos y SOUP, control de cambios, historial | ambas | COM-20, COM-25, COM-61, PR-07 |
-| IEC62304-9 | IEC 62304 §9 | Resolución de problemas: informes, investigación, tendencias, verificación de la resolución | ambas | COM-25, PR-07 |
 | IEC82304-1-4 | IEC 82304-1 §4 | Requisitos de uso del producto, evaluación inicial de riesgos y su verificación | comunicacion | COM-21 |
 | IEC82304-1-6 | IEC 82304-1 §6 | Validación del producto de software de salud frente a los requisitos de uso (plan, ejecución, informe) | comunicacion | COM-40, COM-41 |
 | IEC82304-1-7 | IEC 82304-1 §7 | Identificación del producto y documentos de acompañamiento (instrucciones de uso, descripción técnica) | comunicacion | COM-52 |

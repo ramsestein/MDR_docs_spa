@@ -4,7 +4,7 @@ titulo: Instrucciones de uso e identificación del producto
 capa: comunicacion
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [MDR-ANEXO-I, AEMPS-5.3, AIA-50, IEC82304-1-7, GMLP-9, MDCG2019-16-OPER, ISO13485-7.2.3, ISO13485-7.5.8]
+requisitos: [MDR-ANEXO-I, AEMPS-5.3, AIA-50, IEC82304-1-7, GMLP-9, MDCG2019-16-OPER, ISO13485-7.2.3, ISO13485-7.5.8, ISO14971-8]
 campos:
   - id: COM52.identificacion
     cubre: [ISO13485-7.5.8]
@@ -16,6 +16,7 @@ campos:
     obligatorio: true
     evidencias: [manual de usuario, material de formación]
   - id: COM52.advertencias
+    cubre: [ISO14971-8]
     pregunta: "¿Qué advertencias, precauciones y riesgos residuales deben conocer los usuarios (de COM-13 y COM-14)?"
     obligatorio: true
     evidencias: [COM-13, COM-14]

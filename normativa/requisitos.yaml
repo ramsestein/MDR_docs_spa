@@ -782,26 +782,324 @@
   aplicabilidad: aplica
   pregunta_auditor: "¿Qué acción preventiva se ha abierto a partir de una tendencia, antes de que ocurriera un problema?"
 
-# --- UNE-EN ISO 14971 (armonizada) + ISO/TS 24971-2 ---
-- {id: ISO14971-4, tipo: norma, fuente: "ISO 14971 §4", resumen: "Proceso, responsabilidad de la dirección, política de aceptabilidad, competencia, plan y expediente de gestión de riesgos", capa: ambas}
-- {id: ISO14971-5, tipo: norma, fuente: "ISO 14971 §5", resumen: "Análisis de riesgos: uso previsto y mal uso previsible, características de seguridad, peligros y situaciones peligrosas, estimación", capa: comunicacion}
-- {id: ISO14971-6-7, tipo: norma, fuente: "ISO 14971 §6-7", resumen: "Evaluación y control del riesgo (diseño, protección, información), verificación de eficacia, riesgos derivados de las medidas", capa: comunicacion}
-- {id: ISO14971-8-9, tipo: norma, fuente: "ISO 14971 §8-9", resumen: "Evaluación del riesgo residual global, beneficio-riesgo e informe de gestión de riesgos", capa: comunicacion}
-- {id: ISO14971-10, tipo: norma, fuente: "ISO 14971 §10", resumen: "Actividades de producción y postproducción: recogida y revisión de información", capa: ambas}
+# --- UNE-EN ISO 14971 (armonizada), por entregables ---
+- id: ISO14971-4.1-4.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §4.1-4.2"
+  resumen: "Proceso documentado de gestión de riesgos durante todo el ciclo de vida; la dirección define la política para fijar los criterios de aceptabilidad y revisa la idoneidad del proceso"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Dónde está la política de aceptabilidad del riesgo aprobada por la dirección y cuándo se revisó por última vez si el proceso funciona?"
+- id: ISO14971-4.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §4.3"
+  resumen: "Competencia de quienes gestionan los riesgos (conocimiento del producto, su uso clínico y las técnicas de gestión de riesgos), con registros"
+  capa: institucional
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Quién hizo el análisis de riesgos de este producto y qué competencia clínica y técnica tenía?"
+- id: ISO14971-4.4
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §4.4"
+  resumen: "Plan de gestión de riesgos por producto: alcance y fases, responsabilidades, revisiones, criterios de aceptabilidad (incluido el riesgo residual global), verificación de las medidas y recogida de información de producción y postproducción"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿El plan fija los criterios de aceptabilidad antes del análisis y prevé cómo se recogerá la información del producto en uso?"
+- id: ISO14971-4.5
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §4.5"
+  resumen: "Expediente de gestión de riesgos con trazabilidad de cada peligro a su análisis, evaluación, control, verificación y riesgo residual"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "Elijo un peligro: enséñeme su estimación, su medida de control, la prueba que verifica la medida y su riesgo residual."
+- id: ISO14971-5.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §5.2"
+  resumen: "Uso previsto y uso indebido razonablemente previsible"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué usos indebidos previsibles se han identificado (otra población, desescalar la vigilancia, decidir sin juicio clínico)?"
+- id: ISO14971-5.3
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §5.3"
+  resumen: "Características cualitativas y cuantitativas del producto que pueden afectar a la seguridad"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué características del producto se repasaron para buscar peligros (entradas, momento de uso, quién ve la salida, dependencias, autonomía)?"
+- id: ISO14971-5.4-5.5
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §5.4-5.5"
+  resumen: "Identificación de peligros, secuencias de sucesos y situaciones peligrosas, y estimación del riesgo de cada una"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Cómo se estimó la probabilidad de cada daño y con qué datos?"
+- id: ISO14971-6
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §6"
+  resumen: "Evaluación de cada riesgo frente a los criterios de aceptabilidad del plan"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué riesgos se consideraron inaceptables antes del control y según qué criterio?"
+- id: ISO14971-7.1
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §7.1"
+  resumen: "Análisis de opciones de control en orden de prioridad: diseño intrínsecamente seguro, medidas de protección, información para la seguridad"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Por qué este riesgo se controla con una advertencia y no con un cambio de diseño?"
+- id: ISO14971-7.2
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §7.2"
+  resumen: "Implantación de las medidas de control y verificación de su implantación y de su eficacia"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué prueba demuestra que cada medida de control funciona?"
+- id: ISO14971-7.3-7.4
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §7.3-7.4"
+  resumen: "Evaluación del riesgo residual de cada peligro y, si no es aceptable, análisis beneficio-riesgo"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Queda algún riesgo residual por encima del criterio? ¿Con qué beneficio se justifica?"
+- id: ISO14971-7.5-7.6
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §7.5-7.6"
+  resumen: "Riesgos introducidos por las propias medidas de control y comprobación de que se han considerado todas las situaciones peligrosas"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Alguna medida de control introdujo un riesgo nuevo (p. ej. más alertas, fatiga de alertas)?"
+- id: ISO14971-8
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §8"
+  resumen: "Evaluación del riesgo residual global frente al beneficio e información a los usuarios de los riesgos residuales significativos"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué riesgos residuales significativos se comunican en las instrucciones de uso?"
+- id: ISO14971-9
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §9"
+  resumen: "Revisión de la gestión de riesgos antes de la liberación e informe de gestión de riesgos aprobado"
+  capa: comunicacion
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Quién firmó el informe de gestión de riesgos y antes o después de liberar la versión?"
+- id: ISO14971-10
+  tipo: norma
+  nivel: campo
+  fuente: "ISO 14971 §10"
+  resumen: "Sistema para recoger y revisar información de producción y postproducción (incluido el estado de la técnica) y actuar sobre el expediente de riesgos"
+  capa: ambas
+  aplicabilidad: aplica
+  pregunta_auditor: "¿Qué información del uso real se ha incorporado al análisis de riesgos desde la puesta en servicio?"
 - {id: ISOTS24971-2, tipo: norma, fuente: "ISO/TS 24971-2:2026", resumen: "Riesgos específicos de ML (datos, sesgo, sobreajuste, deriva, interpretabilidad, interacción humano-IA) aplicados a cada cláusula de la ISO 14971", capa: comunicacion}
 
 # --- UNE-EN 62304 (estado del arte) ---
-- {id: IEC62304-4, tipo: norma, fuente: "IEC 62304 §4", resumen: "Requisitos generales: SGC, gestión de riesgos y clasificación de seguridad del software (A/B/C)", capa: comunicacion}
-- {id: IEC62304-5.1, tipo: norma, fuente: "IEC 62304 §5.1", resumen: "Plan de desarrollo del software (normas, métodos, herramientas, integración, verificación, configuración, documentación)", capa: comunicacion}
-- {id: IEC62304-5.2, tipo: norma, fuente: "IEC 62304 §5.2", resumen: "Análisis de requisitos del software, incluidos los de control de riesgos, y su verificación", capa: comunicacion}
-- {id: IEC62304-5.3, tipo: norma, fuente: "IEC 62304 §5.3", resumen: "Diseño de la arquitectura: elementos, interfaces, SOUP (requisitos funcionales y de hardware/software), segregación", capa: comunicacion}
-- {id: IEC62304-5.4-5.5, tipo: norma, fuente: "IEC 62304 §5.4-5.5", resumen: "Diseño detallado (clases B y C) e implementación y verificación de unidades con criterios de aceptación", capa: comunicacion}
-- {id: IEC62304-5.6-5.7, tipo: norma, fuente: "IEC 62304 §5.6-5.7", resumen: "Pruebas de integración y de sistema, regresión y registro de resultados", capa: comunicacion}
-- {id: IEC62304-5.8, tipo: norma, fuente: "IEC 62304 §5.8", resumen: "Liberación: verificación completa, anomalías residuales conocidas evaluadas, versión documentada y archivada, entrega fiable", capa: comunicacion}
-- {id: IEC62304-6, tipo: norma, fuente: "IEC 62304 §6", resumen: "Proceso de mantenimiento: plan, análisis de problemas y modificaciones, implementación de modificaciones", capa: ambas}
-- {id: IEC62304-7, tipo: norma, fuente: "IEC 62304 §7", resumen: "Gestión de riesgos del software: contribución a situaciones peligrosas, riesgos de SOUP, verificación de medidas, cambios", capa: comunicacion}
-- {id: IEC62304-8, tipo: norma, fuente: "IEC 62304 §8", resumen: "Gestión de la configuración: identificación de elementos y SOUP, control de cambios, historial", capa: ambas}
-- {id: IEC62304-9, tipo: norma, fuente: "IEC 62304 §9", resumen: "Resolución de problemas: informes, investigación, tendencias, verificación de la resolución", capa: ambas}
+# --- IEC 62304:2006+A1:2015 (no armonizada; estado de la técnica), por entregables ---
+# clases_62304: clases de seguridad del software a las que se exige la actividad (resumen del anexo de la norma;
+# cuando una actividad agrupa tareas con exigencias distintas, se indica la más amplia y el detalle en el resumen).
+# Comprobar con el texto de la norma.
+- id: IEC62304-4.3
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §4.3"
+  resumen: "Clasificación de seguridad del software (A, B o C) según el daño al que puede contribuir, con su justificación"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Por qué este software es de clase A o B? ¿Se tuvieron en cuenta las medidas externas al software al clasificarlo?"
+- id: IEC62304-4.4
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §4.4"
+  resumen: "Software heredado (no desarrollado con esta norma): evaluación de riesgos, anomalías conocidas y documentación de la brecha"
+  capa: comunicacion
+  aplicabilidad: condicional
+  justificacion: "Solo si el producto reutiliza software desarrollado antes o fuera de este proceso (p. ej. código de un proyecto de investigación)."
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Qué parte del código viene de un proyecto de investigación previo y cómo se evaluó?"
+- id: IEC62304-5.1
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §5.1"
+  resumen: "Plan de desarrollo: procesos, entregables, trazabilidad, verificación, gestión de riesgos, documentación y configuración (integración y elementos de soporte en B y C; normas, métodos y herramientas en C)"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "Enséñeme el plan de desarrollo: ¿qué entregables prevé y se han producido todos?"
+- id: IEC62304-5.2
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §5.2"
+  resumen: "Requisitos del software documentados y verificados, incluidos los de control de riesgos (B y C) y la reevaluación del análisis de riesgos"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Cada medida de control de riesgos implementada en software es un requisito trazable?"
+- id: IEC62304-5.3
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §5.3"
+  resumen: "Arquitectura: elementos, interfaces, requisitos funcionales y de entorno de cada SOUP, verificación de la arquitectura (segregación para control de riesgos en C)"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [B, C]
+  pregunta_auditor: "¿Qué requisitos de entorno tiene cada SOUP crítico y dónde se verificaron?"
+- id: IEC62304-5.4
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §5.4"
+  resumen: "Descomposición en unidades (B y C) y diseño detallado de cada unidad e interfaz (C)"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [B, C]
+  pregunta_auditor: "¿Dónde está la descomposición del software en unidades?"
+- id: IEC62304-5.5
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §5.5"
+  resumen: "Implementación de unidades y su verificación con criterios de aceptación (verificación en B y C; criterios adicionales en C)"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Qué criterios de aceptación tiene la verificación de unidades (revisión de código, pruebas unitarias, análisis estático)?"
+- id: IEC62304-5.6
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §5.6"
+  resumen: "Integración de unidades y pruebas de integración, con regresión y registro de resultados"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [B, C]
+  pregunta_auditor: "¿Qué pruebas de integración se ejecutan y dónde está el registro de la última ejecución?"
+- id: IEC62304-5.7
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §5.7"
+  resumen: "Pruebas del sistema de software frente a cada requisito, gestión de anomalías, repetición tras cambios y registro de resultados"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Cada requisito del software tiene una prueba de sistema con resultado, y se repitieron tras el último cambio?"
+- id: IEC62304-5.8
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §5.8"
+  resumen: "Liberación: verificación completa, anomalías residuales conocidas documentadas y evaluadas, versión documentada, cómo se construyó, archivo y entrega fiable"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Se puede reconstruir exactamente la versión liberada a partir de lo archivado (código, dependencias, modelo, entorno)?"
+- id: IEC62304-6.1
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §6.1"
+  resumen: "Plan de mantenimiento: recepción y evaluación del feedback, criterios para decidir si un problema es de seguridad, uso de los procesos de problemas y cambios, gestión de las actualizaciones de SOUP"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Qué dice el plan de mantenimiento sobre cómo se evalúa un aviso de un usuario y cómo se actualizan los SOUP?"
+- id: IEC62304-6.2
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §6.2"
+  resumen: "Análisis de problemas y de solicitudes de modificación: seguimiento del feedback, informes de problema, análisis de impacto, aprobación y comunicación a usuarios y autoridades"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "En la última modificación: ¿quién la aprobó y se comunicó a los usuarios?"
+- id: IEC62304-6.3
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §6.3"
+  resumen: "Implementación de modificaciones con el proceso de desarrollo y nueva liberación"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Un parche pasa por las mismas actividades de desarrollo y liberación que una versión nueva?"
+- id: IEC62304-7.1
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §7.1"
+  resumen: "Análisis del software que puede contribuir a situaciones peligrosas, incluidas las anomalías publicadas de los SOUP, y de sus causas"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [B, C]
+  pregunta_auditor: "¿Qué fallos del software o de un SOUP pueden contribuir a un daño y dónde están analizados?"
+- id: IEC62304-7.2-7.3
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §7.2-7.3"
+  resumen: "Medidas de control de riesgos implementadas en software (como requisitos) y verificación de cada una, con trazabilidad"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [B, C]
+  pregunta_auditor: "Elijo una medida de control implementada en software: ¿qué requisito la recoge y qué prueba la verifica?"
+- id: IEC62304-7.4
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §7.4"
+  resumen: "Gestión de riesgos de los cambios del software: si afectan a la seguridad, a las medidas existentes o introducen nuevas causas"
+  capa: ambas
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Qué análisis de seguridad se hizo antes del último cambio del software?"
+- id: IEC62304-8.1
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §8.1"
+  resumen: "Identificación de la configuración: elementos de configuración, SOUP (nombre, fabricante, versión) y documentación de la configuración del sistema"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Qué versiones exactas de cada SOUP y del modelo están en producción?"
+- id: IEC62304-8.2
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §8.2"
+  resumen: "Control de cambios de los elementos de configuración: aprobación, implementación, verificación y trazabilidad"
+  capa: ambas
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Cada cambio del código o del modelo tiene una solicitud aprobada y trazable?"
+- id: IEC62304-8.3
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §8.3"
+  resumen: "Registro del estado de la configuración e historial de cambios"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Dónde está el historial de versiones con sus cambios?"
+- id: IEC62304-9.1-9.4
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §9.1-9.4"
+  resumen: "Informes de problema (tipo, alcance, criticidad), investigación de causas y de su relevancia para la seguridad, aviso a las partes afectadas y uso del control de cambios"
+  capa: ambas
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "Enséñeme un informe de problema: ¿se evaluó su relevancia para la seguridad?"
+- id: IEC62304-9.5-9.8
+  tipo: norma
+  nivel: campo
+  fuente: "IEC 62304 §9.5-9.8"
+  resumen: "Registros de problemas, análisis de tendencias, verificación de la resolución y contenido de la documentación de pruebas"
+  capa: comunicacion
+  aplicabilidad: aplica
+  clases_62304: [A, B, C]
+  pregunta_auditor: "¿Qué tendencia de problemas se ha detectado y cómo se verificó que la solución funcionó?"
 
 # --- UNE-EN 82304-1 ---
 - {id: IEC82304-1-4, tipo: norma, fuente: "IEC 82304-1 §4", resumen: "Requisitos de uso del producto, evaluación inicial de riesgos y su verificación", capa: comunicacion}

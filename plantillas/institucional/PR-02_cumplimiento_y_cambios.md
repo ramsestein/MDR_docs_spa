@@ -4,7 +4,7 @@ titulo: Estrategia de cumplimiento normativo y gestión de cambios
 capa: institucional
 prioridad: 2
 se_presenta_aemps: false
-requisitos: [SGC-a, RD-9.3, RD-9.4, RD-9.6-7, RD-9.8, RD-9.10, AEMPS-12-B, AEMPS-12-CE, MDR-5.5-a, ISO13485-4.1.4, ISO13485-7.3.9]
+requisitos: [SGC-a, RD-9.3, RD-9.4, RD-9.6-7, RD-9.8, RD-9.10, AEMPS-12-B, AEMPS-12-CE, MDR-5.5-a, ISO13485-4.1.4, ISO13485-7.3.9, IEC62304-7.4, IEC62304-8.2]
 campos:
   - id: PR02.puerta_entrada
     pregunta: "¿Quién y cómo confirma, antes de iniciar una comunicación, que el producto es sanitario, de clase I o IIa y elegible para in-house? ¿Queda registrado?"
@@ -20,12 +20,12 @@ campos:
     obligatorio: true
     evidencias: []
   - id: PR02.aprobacion_cambios
-    cubre: [ISO13485-7.3.9]
+    cubre: [ISO13485-7.3.9, IEC62304-8.2]
     pregunta: "¿Quién aprueba un cambio y su puesta en producción?"
     obligatorio: true
     evidencias: []
   - id: PR02.evaluacion_cambio
-    cubre: [ISO13485-7.3.9]
+    cubre: [ISO13485-7.3.9, IEC62304-7.4]
     pregunta: "¿Qué se evalúa antes de aprobar un cambio? Como mínimo (ISO 13485 §7.3.9): su efecto en las funciones, el rendimiento, la usabilidad y la seguridad; en los requisitos regulatorios (¿hay que actualizar la comunicación a la AEMPS?); en el análisis de riesgos (COM-13); en los componentes; y en los pacientes ya atendidos con la versión anterior."
     obligatorio: true
     evidencias: []

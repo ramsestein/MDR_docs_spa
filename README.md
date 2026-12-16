@@ -24,16 +24,17 @@ Cada plantilla declara en su cabecera **qué preguntas** hay que responder y **q
 2. Te pregunta lo que falta, por orden de prioridad.
 3. Te dice en cada momento qué está completo, qué espera tu confirmación y qué falta.
 4. Genera los documentos finales en Markdown y DOCX.
-5. Hace un simulacro de auditoría ISO 13485: te pregunta lo que preguntaría un auditor, clasifica los hallazgos y te deja un registro de no conformidades.
+5. Hace un simulacro de auditoría (ISO 13485, ISO 14971 e IEC 62304): te pregunta lo que preguntaría un auditor, clasifica los hallazgos y te deja un registro de no conformidades.
 
-## Alineación con ISO 13485
+## Alineación con ISO 13485, ISO 14971 e IEC 62304
 
-El sistema de calidad está **alineado con ISO 13485:2016 subcláusula a subcláusula**, con trazabilidad comprobable por herramienta:
+El sistema de calidad está **alineado con ISO 13485:2016 subcláusula a subcláusula**, y el expediente de cada producto con los **entregables de ISO 14971:2019 e IEC 62304:2006+A1:2015**, con trazabilidad comprobable por herramienta:
 
-- `normativa/requisitos.yaml` desglosa la norma en 68 subcláusulas, cada una con su aplicabilidad a la fabricación in-house de software (aplica, adaptada o no aplica, con justificación) y la pregunta que haría un auditor.
-- Cada subcláusula está cubierta por un **campo concreto** de una plantilla (o por texto fijo de un procedimiento), no solo por un documento. `mdr.py trazabilidad` falla si alguna queda sin cubrir.
+- `normativa/requisitos.yaml` desglosa ISO 13485 en 68 subcláusulas, ISO 14971 en 15 entregables e IEC 62304 en 21 actividades, cada una con su aplicabilidad a la fabricación in-house de software, la pregunta que haría un auditor y, en IEC 62304, las clases de seguridad que la exigen.
+- COM-20 genera la tabla de actividades de IEC 62304 exigidas para la clase del producto, y `mdr.py estado` avisa de lo que la clase permite marcar NO APLICA.
+- Cada entregable está cubierto por un **campo concreto** de una plantilla (o por texto fijo de un procedimiento), no solo por un documento. `mdr.py trazabilidad` falla si alguna queda sin cubrir.
 - La tabla de exclusiones del manual (INS-01 §2.1) se genera sola desde ese registro.
-- `mdr.py autoauditoria` compara el expediente rellenado con cada subcláusula y genera un registro provisional de no conformidades.
+- `mdr.py autoauditoria` compara el expediente rellenado con cada entregable de las tres normas y genera un registro provisional de no conformidades.
 
 Alineado no significa certificado: la conformidad depende de lo que cada hospital implante y demuestre con registros. Ver `normativa/certificaciones.md`.
 
@@ -46,7 +47,7 @@ python3 herramientas/mdr.py nueva-comunicacion mi-producto
 python3 herramientas/mdr.py estado                 # informe de pendientes (también en ESTADO.md)
 python3 herramientas/mdr.py generar mi-producto    # documentos finales en expedientes/.../salida/
 python3 herramientas/mdr.py trazabilidad           # comprueba que todos los requisitos están cubiertos (ISO 13485 a nivel de campo)
-python3 herramientas/mdr.py autoauditoria          # simulacro de auditoría ISO 13485 (AUTOAUDITORIA.md en cada expediente)
+python3 herramientas/mdr.py autoauditoria          # simulacro de auditoría ISO 13485 / 14971 / IEC 62304 (AUTOAUDITORIA.md)
 ```
 
 Después abre una sesión con el modelo en la raíz del repositorio y dile, por ejemplo: *"Vamos a preparar la comunicación de `mi-producto`. Te subo el protocolo."*
@@ -56,8 +57,8 @@ Después abre una sesión con el modelo en la raíz del repositorio y dile, por 
 ```
 AGENTS.md                     # instrucciones para el modelo (alcance, convenciones, flujo)
 normativa/
-  requisitos.yaml             # 163 requisitos: legales (MDR, RD 192/2023, AEMPS, AI Act, RGPD) y cláusulas de
-                              # normas y guías (ISO 13485 por subcláusulas, ISO 14971, ISO/TS 24971-2, IEC 62304, 82304-1,
+  requisitos.yaml             # 183 requisitos: legales (MDR, RD 192/2023, AEMPS, AI Act, RGPD) y cláusulas de
+                              # normas y guías (ISO 13485, ISO 14971 e IEC 62304 por entregables, ISO/TS 24971-2, IEC 62304, 82304-1,
                               # 62366-1, 81001-5-1, 80001-1, ENS, MDCG 2020-1, GMLP, TRIPOD+AI, DECIDE-AI)
   normas.yaml                 # catálogo de normas: versión, armonización MDR, certificable, plantillas
   certificaciones.md          # qué es obligatorio, qué está armonizado, qué certificar

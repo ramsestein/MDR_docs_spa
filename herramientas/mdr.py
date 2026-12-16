@@ -8,7 +8,7 @@ Uso:
   python3 herramientas/mdr.py estado [institucional|<slug>]
   python3 herramientas/mdr.py generar [institucional|<slug>]
   python3 herramientas/mdr.py trazabilidad
-  python3 herramientas/mdr.py autoauditoria [institucional|<slug>]
+  python3 herramientas/mdr.py autoauditoria [institucional|<slug>]   (ISO 13485, ISO 14971, IEC 62304)
 """
 from __future__ import annotations
 
@@ -37,7 +37,8 @@ RE_REV = re.compile(r"\[\[REVISAR\s+([\w.\-]+)\s*\]\]")
 RE_NA = re.compile(r"\[\[NO APLICA\s+([\w.\-]+)\s*(?::\s*([^\]]*))?\]\]")
 RE_VAR = re.compile(r"\{\{\s*([\w.]+)\s*\}\}")
 RE_CUBRE = re.compile(r"<!--\s*cubre:\s*([^>]*?)\s*-->")
-VARS_ESPECIALES = {"tabla_productos", "tabla_aplicabilidad_iso13485"}
+VARS_ESPECIALES = {"tabla_productos", "tabla_aplicabilidad_iso13485", "tabla_actividades_iec62304"}
+NORMAS_CAMPO = {"ISO13485": "ISO 13485", "ISO14971": "ISO 14971", "IEC62304": "IEC 62304"}
 
 
 # ---------------------------------------------------------------- utilidades
@@ -245,6 +246,20 @@ def estado_expediente(directorio: Path) -> str:
     if ficha_pend:
         L += ["## Ficha: datos pendientes", ""] + [f"- `{k}`" for k in ficha_pend] + [""]
 
+    # campos que solo cubren actividades de IEC 62304 no exigidas para la clase del producto
+    clase = combinada.get("producto.clase_seguridad_software")
+    clase = None if es_pendiente(clase) else str(clase).strip().upper()
+    no_exigidos: set[str] = set()
+    if clase:
+        reqs = {r["id"]: r for r in cargar_requisitos()}
+        for p in directorio.glob("*.md"):
+            fm, _ = leer_md(p)
+            for c in fm.get("campos", []) or []:
+                cub = c.get("cubre") or []
+                if cub and all(x.startswith("IEC62304-") and clase not in (reqs.get(x, {}).get("clases_62304") or [clase])
+                               for x in cub):
+                    no_exigidos.add(c["id"])
+
     for prio in (1, 2, 3):
         items = [(d, c) for d in docs if d.prioridad == prio for c in d.pendientes]
         if not items:
@@ -254,6 +269,8 @@ def estado_expediente(directorio: Path) -> str:
             nota = "" if oblig else " _(opcional)_"
             if usa_ia is False and d.id in ("COM-30", "COM-31", "COM-32"):
                 nota += " _(el producto no usa IA: marcar NO APLICA)_"
+            if cid in no_exigidos:
+                nota += f" _(IEC 62304 no lo exige en clase {clase}: puede marcarse NO APLICA)_"
             L.append(f"- **{cid}** ({d.id}){nota}: {preg}")
         L.append("")
 
@@ -303,7 +320,8 @@ def tabla_productos() -> str:
     return "\n".join(filas)
 
 
-ETIQ_APLIC = {"aplica": "Aplica", "adaptada": "Aplica adaptada", "no_aplica": "No aplica"}
+ETIQ_APLIC = {"aplica": "Aplica", "adaptada": "Aplica adaptada", "condicional": "Aplica si procede",
+              "no_aplica": "No aplica"}
 
 
 def tabla_aplicabilidad_iso13485() -> str:
@@ -317,6 +335,23 @@ def tabla_aplicabilidad_iso13485() -> str:
     return "\n".join(filas)
 
 
+def tabla_actividades_iec62304(clase) -> str:
+    clase = None if es_pendiente(clase) else str(clase).strip().upper()
+    filas = ["| Actividad | Clases que la exigen | ¿Exigida para este producto? |", "|---|---|---|"]
+    for r in cargar_requisitos():
+        if not r["id"].startswith("IEC62304-"):
+            continue
+        clases = r.get("clases_62304") or ["A", "B", "C"]
+        if clase is None:
+            exig = "[[PENDIENTE ficha:producto.clase_seguridad_software]]"
+        else:
+            exig = "Sí" if clase in clases else "No"
+        if r.get("aplicabilidad") == "condicional" and exig == "Sí":
+            exig = "Sí, si procede"
+        filas.append(f"| {r['fuente'].replace('IEC 62304 ', '')} · {r['resumen']} | {', '.join(clases)} | {exig} |")
+    return "\n".join(filas)
+
+
 def resolver_variables(cuerpo: str, ficha: dict) -> str:
     def sust(m):
         k = m.group(1)
@@ -324,6 +359,8 @@ def resolver_variables(cuerpo: str, ficha: dict) -> str:
             return tabla_productos()
         if k == "tabla_aplicabilidad_iso13485":
             return tabla_aplicabilidad_iso13485()
+        if k == "tabla_actividades_iec62304":
+            return tabla_actividades_iec62304(ficha.get("producto.clase_seguridad_software"))
         v = ficha.get(k)
         return f"[[PENDIENTE ficha:{k}]]" if es_pendiente(v) else fmt_valor(v)
     return RE_VAR.sub(sust, cuerpo)
@@ -400,7 +437,7 @@ def cmd_trazabilidad(_args) -> None:
             for c in marc - decl_c:
                 problemas.append(f"{did}: marcador {c} sin campo en la cabecera")
     for i, r in ids.items():
-        if r.get("aplicabilidad") in ("adaptada", "no_aplica") and not r.get("justificacion"):
+        if r.get("aplicabilidad") in ("adaptada", "no_aplica", "condicional") and not r.get("justificacion"):
             problemas.append(f"requisitos.yaml {i}: aplicabilidad '{r['aplicabilidad']}' sin justificación")
     # catálogo de normas: las plantillas citadas deben existir
     normas_ruta = RAIZ / "normativa" / "normas.yaml"
@@ -415,7 +452,7 @@ def cmd_trazabilidad(_args) -> None:
         r = ids[i]
         if r.get("nivel") == "campo":
             if r.get("aplicabilidad") == "no_aplica":
-                return tiene_tabla
+                return tiene_tabla if i.startswith("ISO13485-") else bool(r.get("justificacion"))
             return bool(campos_de[i])
         return bool(cobertura[i])
 
@@ -423,23 +460,30 @@ def cmd_trazabilidad(_args) -> None:
                "guia": "Guías regulatorias y de buenas prácticas", "reporting": "Guías de comunicación de resultados"}
     L = ["# Matriz de trazabilidad requisito → documento", "",
          "Generada con `python3 herramientas/mdr.py trazabilidad`. No editar a mano.", "",
-         "Los requisitos de ISO 13485 se comprueban a nivel de campo: cada subcláusula debe estar cubierta por un "
-         "campo concreto (`cubre` en la cabecera) o por texto fijo del procedimiento (ancla `<!-- cubre: … -->`).", ""]
-    iso = [(i, r) for i, r in ids.items() if i.startswith("ISO13485-")]
-    if iso:
-        L += ["## ISO 13485 por subcláusulas", "",
-              "| Requisito | Fuente | Resumen | Aplicabilidad in-house | Cubierto por (documento y campo) |",
-              "|---|---|---|---|---|"]
-        for i, r in iso:
+         "Los requisitos de ISO 13485, ISO 14971 e IEC 62304 se comprueban a nivel de campo: cada entregable debe "
+         "estar cubierto por un campo concreto (`cubre` en la cabecera) o por texto fijo del procedimiento "
+         "(ancla `<!-- cubre: … -->`).", ""]
+    n_campo = 0
+    for pref, nombre in NORMAS_CAMPO.items():
+        fam = [(i, r) for i, r in ids.items() if i.startswith(pref + "-") and r.get("nivel") == "campo"]
+        if not fam:
+            continue
+        n_campo += len(fam)
+        extra = " | Clases (IEC 62304)" if pref == "IEC62304" else ""
+        L += [f"## {nombre} por entregables", "",
+              f"| Requisito | Fuente | Resumen | Aplicabilidad in-house{extra} | Cubierto por (documento y campo) |",
+              "|---|---|---|---|---|" + ("---|" if extra else "")]
+        for i, r in fam:
             ap = ETIQ_APLIC.get(r.get("aplicabilidad", "aplica"), r.get("aplicabilidad"))
             if r.get("aplicabilidad") == "no_aplica":
                 docs = "INS-01 §2.1 (justificado)" if tiene_tabla else "**SIN JUSTIFICAR**"
             else:
                 docs = "; ".join(campos_de[i]) or "**SIN CUBRIR**"
-            L.append(f"| {i} | {r['fuente']} | {r['resumen']} | {ap} | {docs} |")
+            cl = f" | {', '.join(r.get('clases_62304') or [])}" if extra else ""
+            L.append(f"| {i} | {r['fuente']} | {r['resumen']} | {ap}{cl} | {docs} |")
         L.append("")
     for tipo, titulo in titulos.items():
-        filas = [(i, r) for i, r in ids.items() if r.get("tipo", "legal") == tipo and not i.startswith("ISO13485-")]
+        filas = [(i, r) for i, r in ids.items() if r.get("tipo", "legal") == tipo and r.get("nivel") != "campo"]
         if not filas:
             continue
         L += [f"## {titulo}", "", "| Requisito | Fuente | Resumen | Capa | Documentos |", "|---|---|---|---|---|"]
@@ -449,7 +493,7 @@ def cmd_trazabilidad(_args) -> None:
         L.append("")
     (RAIZ / "normativa" / "MATRIZ_TRAZABILIDAD.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     sin = [i for i in ids if not cubierto(i)]
-    print(f"Requisitos: {len(ids)} (ISO 13485 por subcláusula: {len(iso)}) · sin cubrir: {len(sin)} · "
+    print(f"Requisitos: {len(ids)} (a nivel de campo: {n_campo}) · sin cubrir: {len(sin)} · "
           f"ids desconocidos: {len(desconocidos)} · problemas de plantilla: {len(problemas)}")
     for x in sin:
         print("  SIN CUBRIR:", x)
@@ -498,14 +542,16 @@ def evidencias_expediente(dirs: list[Path]) -> dict[str, list[tuple[str, str, st
     return out
 
 
-def evaluar_requisito(r: dict, ev: list[tuple[str, str, str]]) -> str:
+def evaluar_requisito(r: dict, ev: list[tuple[str, str, str]], clase=None) -> str:
     if r.get("aplicabilidad") == "no_aplica":
+        return "NO APLICA"
+    if clase and r.get("clases_62304") and clase not in r["clases_62304"]:
         return "NO APLICA"
     campos = [e for e in ev if e[2] not in ("texto fijo", "formulario")]
     if not ev:
         return "SIN EVIDENCIA"
     if campos and all(e[2].startswith("no aplica") for e in campos):
-        return "NO APLICA DISCUTIBLE"
+        return "NO APLICA" if r.get("aplicabilidad") == "condicional" else "NO APLICA DISCUTIBLE"
     if campos:
         pend = [e for e in campos if e[2] == "pendiente"]
         if len(pend) == len(campos):
@@ -519,15 +565,20 @@ def evaluar_requisito(r: dict, ev: list[tuple[str, str, str]]) -> str:
 
 def autoauditoria(slug: str | None) -> tuple[str, dict]:
     dirs = [DIR_INST] + ([DIR_COMS / slug] if slug else [])
-    reqs = [r for r in cargar_requisitos() if r["id"].startswith("ISO13485-")]
+    reqs = [r for r in cargar_requisitos() if r.get("nivel") == "campo"]
     if not slug:
         reqs = [r for r in reqs if r.get("capa") in ("institucional", "ambas")]
     ev = evidencias_expediente([d for d in dirs if d.exists()])
-    filas = [(r, evaluar_requisito(r, ev.get(r["id"], [])), ev.get(r["id"], [])) for r in reqs]
+    clase = None
+    if slug:
+        c = aplanar(cargar_yaml(DIR_COMS / slug / "COM-00_ficha.yaml")).get("producto.clase_seguridad_software")
+        clase = None if es_pendiente(c) else str(c).strip().upper()
+    filas = [(r, evaluar_requisito(r, ev.get(r["id"], []), clase), ev.get(r["id"], [])) for r in reqs]
     nombre = slug or "institucional"
     cuenta = {e: sum(1 for f in filas if f[1] == e) for e in ORDEN_ESTADO}
-    L = [f"# Autoauditoría ISO 13485 · {nombre}", "",
-         "Simulacro generado con `mdr.py autoauditoria`. Compara cada subcláusula de ISO 13485 con los campos "
+    L = [f"# Autoauditoría ISO 13485, ISO 14971 e IEC 62304 · {nombre}", "",
+         "Simulacro generado con `mdr.py autoauditoria`. Compara cada entregable de ISO 13485, ISO 14971 e "
+         "IEC 62304 con los campos "
          "del expediente que la cubren. **No sustituye la auditoría interna (PR-15)**: no la hace una persona "
          "independiente ni comprueba registros sobre el terreno. Las clases propuestas son orientativas; las "
          "decide quien audita.", "",
@@ -537,16 +588,22 @@ def autoauditoria(slug: str | None) -> tuple[str, dict]:
          f"| NO APLICA DISCUTIBLE | {cuenta['NO APLICA DISCUTIBLE']} | Se ha marcado NO APLICA un campo de un requisito que aplica |",
          f"| POR CONFIRMAR | {cuenta['POR CONFIRMAR']} | Rellenado por el agente, falta la confirmación humana (REVISAR) |",
          f"| DOCUMENTADO | {cuenta['DOCUMENTADO']} | Documentado; falta comprobar que se aplica (registros) |",
-         f"| NO APLICA | {cuenta['NO APLICA']} | Excluido con justificación en INS-01 §2.1 |", ""]
+         f"| NO APLICA | {cuenta['NO APLICA']} | Excluido con justificación (INS-01 §2.1), por la clase de seguridad del software o porque no se da la condición |", ""]
+    if slug and not clase:
+        L += ["La clase de seguridad del software (IEC 62304) está pendiente en la ficha: se evalúan todas las "
+              "actividades como si fuera clase C.", ""]
     if not slug:
         L += ["Solo se evalúan los requisitos institucionales. Para un producto: `mdr.py autoauditoria <slug>`.", ""]
-    L += ["## Resultado por subcláusula", "",
-          "| Requisito | Aplicabilidad | Estado | Evidencia en el expediente |", "|---|---|---|---|"]
-    for r, est, e in sorted(filas, key=lambda f: ORDEN_ESTADO.index(f[1])):
-        evid = "; ".join(f"{d}·{lugar} ({s})" for d, lugar, s in e) or "—"
-        L.append(f"| {r['fuente'].replace('ISO 13485 ', '')} | "
-                 f"{ETIQ_APLIC.get(r.get('aplicabilidad', 'aplica'))} | {est} | {evid} |")
-    L.append("")
+    for pref, nombre_norma in NORMAS_CAMPO.items():
+        fam = [f for f in filas if f[0]["id"].startswith(pref + "-")]
+        if not fam:
+            continue
+        L += [f"## {nombre_norma}: resultado por entregable", "",
+              "| Requisito | Aplicabilidad | Estado | Evidencia en el expediente |", "|---|---|---|---|"]
+        for r, est, e in sorted(fam, key=lambda f: ORDEN_ESTADO.index(f[1])):
+            evid = "; ".join(f"{d}·{lugar} ({s})" for d, lugar, s in e) or "—"
+            L.append(f"| {r['fuente']} | {ETIQ_APLIC.get(r.get('aplicabilidad', 'aplica'))} | {est} | {evid} |")
+        L.append("")
     hall = [(r, est, e) for r, est, e in filas if est in CLASE_PROPUESTA]
     L += ["## Registro provisional de no conformidades", ""]
     if not hall:
