@@ -58,7 +58,7 @@ Después abre una sesión con el modelo en la raíz del repositorio y dile, por 
 AGENTS.md                     # instrucciones para el modelo (alcance, convenciones, flujo)
 normativa/
   requisitos.yaml             # 183 requisitos: legales (MDR, RD 192/2023, AEMPS, AI Act, RGPD) y cláusulas de
-                              # normas y guías (ISO 13485, ISO 14971 e IEC 62304 por entregables, ISO/TS 24971-2, IEC 62304, 82304-1,
+                              # normas y guías (ISO 13485, ISO 14971 e IEC 62304 por entregables, ISO/TS 24971-2, IEC 82304-1,
                               # 62366-1, 81001-5-1, 80001-1, ENS, MDCG 2020-1, GMLP, TRIPOD+AI, DECIDE-AI)
   normas.yaml                 # catálogo de normas: versión, armonización MDR, certificable, plantillas
   certificaciones.md          # qué es obligatorio, qué está armonizado, qué certificar
